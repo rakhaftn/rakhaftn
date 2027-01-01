@@ -78,21 +78,36 @@
 </g><text x="450" y="203" fill="#E4DFD3" font-size="28" letter-spacing="0" font-style="italic">Through study, design, and code — I forge systems that endure.</text>
 
 <style>
-:root:target * {animation:none!important}
 @media (prefers-reduced-motion: no-preference) {
-  :root > circle:not([r="33"]) {animation: stars 7s ease-in-out -2.24s infinite}
-  @keyframes stars {50% {opacity:.24}}
-  :root > circle:nth-child(odd) {animation-delay:-4s}
-  g[transform*="scale"],g[transform="translate(450 154)"] {animation: gild 9s ease-in-out -2.24s infinite}
-  @keyframes gild {50% {filter:brightness(1.2) drop-shadow(0 0 3px #C6AC7399)}}
-  .moon {animation: moon 10s ease-in-out -2.24s infinite}
-  @keyframes moon {50% {opacity:.3}}
-  .sky {animation: sky 13s ease-in-out -2.24s infinite}
-  @keyframes sky {50% {opacity:.14}}
+  :root:not(:target) .fx {display:inline}
+  .rim {animation:travel 5s linear -2.04s infinite}
+  @keyframes travel {to{stroke-dashoffset:-100}}
+  .fire {animation:bloom 4.8s ease-in-out -2.04s infinite}
+  @keyframes bloom {0%,100%{opacity:.29}50%{opacity:.78}}
+  .purple {animation:veil 12s ease-in-out -2.04s infinite}
+  @keyframes veil {0%,100%{opacity:.12;transform:translateX(-65px)}50%{opacity:.42;transform:translateX(65px)}}
+  .stars0 {animation:twinkle0 3.5s ease-in-out -0.0s infinite}
+  @keyframes twinkle0 {0%,100%{opacity:.16}50%{opacity:1}}
+  .stars1 {animation:twinkle1 3.5s ease-in-out -1.75s infinite}
+  @keyframes twinkle1 {0%,100%{opacity:.16}50%{opacity:1}}
+  .dust0 {animation:rise0 7s linear -1s infinite}
+  @keyframes rise0 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust1 {animation:rise1 8s linear -3s infinite}
+  @keyframes rise1 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust2 {animation:rise2 9s linear -5s infinite}
+  @keyframes rise2 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
 }
 </style>
-<radialGradient id="moon"><stop stop-color="#E4DFD3"/><stop offset="1" stop-color="#E4DFD3" stop-opacity="0"/></radialGradient>
-<ellipse class="moon" cx="450" cy="68" rx="106" ry="106" fill="url(#moon)" opacity="0"/>
-<radialGradient id="sky"><stop stop-color="#9189BE"/><stop offset="1" stop-color="#9189BE" stop-opacity="0"/></radialGradient>
-<ellipse class="sky" cx="450" cy="68" rx="405" ry="135" fill="url(#sky)" opacity="0"/>
+<g class="fx" display="none">
+<radialGradient id="purple"><stop stop-color="#9189BE"/><stop offset="1" stop-color="#9189BE" stop-opacity="0"/></radialGradient>
+<ellipse class="purple" cx="450" cy="68" rx="394" ry="95" fill="url(#purple)"/>
+<radialGradient id="fire"><stop stop-color="#FFF4D0"/><stop offset="1" stop-color="#FFF4D0" stop-opacity="0"/></radialGradient>
+<ellipse class="fire" cx="450" cy="68" rx="111" ry="111" fill="url(#fire)"/>
+<path class="rim" d="M7 126V30L30 7H870L893 30V222L870 245H30L7 222Z M220 154H680" fill="none" pathLength="100" stroke="#FFE7A3" stroke-width="2" stroke-dasharray="5 15" style="filter:drop-shadow(0 0 4px #FFD875)"/>
+<g class="stars0" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><polyline fill="none" stroke="#FFD875" stroke-opacity=".56" points="158,33 265,22 354,43 381,19 417,46 564,46 637,53 722,59"/><path d="M354 37l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M722 53l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M417 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M564 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M158 27l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M265 16l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M381 13l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M637 47l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
+<g class="stars1" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><polyline fill="none" stroke="#FFD875" stroke-opacity=".56" points="95,32 104,20 107,58 260,18 270,55 320,60 373,22 561,33"/><path d="M270 49l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M260 12l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M107 52l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M95 26l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M104 14l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M373 16l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M561 27l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M320 54l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
+<g class="dust0" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="542" cy="83" r="2.2"/><circle cx="180" cy="148" r="2.2"/><circle cx="635" cy="116" r="1"/><circle cx="848" cy="116" r="1.6"/><circle cx="239" cy="68" r="1"/><circle cx="719" cy="111" r="1.6"/><circle cx="478" cy="108" r="1.6"/><circle cx="791" cy="62" r="2.2"/><circle cx="714" cy="138" r="1"/><circle cx="107" cy="107" r="2.2"/></g>
+<g class="dust1" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="392" cy="69" r="1"/><circle cx="241" cy="80" r="2.2"/><circle cx="504" cy="73" r="1.6"/><circle cx="232" cy="91" r="1.6"/><circle cx="300" cy="65" r="1.6"/><circle cx="608" cy="68" r="1"/><circle cx="712" cy="125" r="1"/><circle cx="140" cy="152" r="1"/><circle cx="215" cy="108" r="1.6"/><circle cx="537" cy="83" r="1.6"/></g>
+<g class="dust2" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="105" cy="77" r="1.6"/><circle cx="47" cy="105" r="1.6"/><circle cx="847" cy="114" r="1.6"/><circle cx="478" cy="145" r="2.2"/><circle cx="847" cy="127" r="2.2"/><circle cx="780" cy="118" r="1"/><circle cx="239" cy="93" r="1"/><circle cx="104" cy="130" r="2.2"/><circle cx="600" cy="63" r="2.2"/><circle cx="366" cy="63" r="1"/></g>
+</g>
 </svg>

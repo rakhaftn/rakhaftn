@@ -4,6 +4,29 @@
 <path d="M9 29V9H29 M389 139H409V119 M82 19V129" stroke="#A99B7C" fill="none"/>
 <path d="M176 4H242 M176 144H242" stroke="#C6AC73"/>
 <path d="M201 4L209 0L217 4L209 8Z M201 144L209 140L217 144L209 148Z"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(:target) .fx {display:inline}
+  .ray {animation:sweep 4.5s linear -2.4s infinite}
+  @keyframes sweep {80%,100%{transform:translateX(627.0px)}}
+  .rim {animation:travel 5s linear -2.4s infinite}
+  @keyframes travel {to{stroke-dashoffset:-100}}
+  :root:not(:target) g[transform] {animation:blaze 4.5s ease-in-out -2.4s infinite}
+  @keyframes blaze {35%{filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
+  :root:not(:target) > path:first-of-type {animation:forge 4.5s ease-in-out -2.4s infinite}
+  @keyframes forge {35%{stroke:#FFD875;stroke-width:2}75%{stroke:#8A6A32}}
+  :root:not(:target) > path:nth-of-type(4) {animation:gem 4.5s ease-in-out -2.4s infinite}
+  @keyframes gem {35%{fill:#FFF4D0;filter:drop-shadow(0 0 4px #FFD875)}}
+}
+</style>
+<g class="fx" display="none">
+<linearGradient id="beam" x2="1" y2="0" gradientTransform="matrix(.74 0 -.26 1 .26 0)">
+<stop stop-color="#D4AF37" stop-opacity="0"/><stop offset=".42" stop-color="#FFD875" stop-opacity=".17"/>
+<stop offset=".5" stop-color="#FFF4D0" stop-opacity=".32"/><stop offset=".59" stop-color="#FFE7A3" stop-opacity=".11"/><stop offset="1" stop-color="#8A6A32" stop-opacity="0"/>
+</linearGradient>
+<rect class="ray" x="-209" width="209" height="148" fill="url(#beam)"/>
+<path class="rim" d="M4 16L16 4H402L414 16V132L402 144H16L4 132Z" fill="none" pathLength="100" stroke="#FFE7A3" stroke-width="2" stroke-dasharray="13 1 2 34" style="filter:drop-shadow(0 0 4px #FFD875)"/>
+</g>
 <g transform="translate(45 54)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
 <circle r="29" fill="#1B2030" stroke="#9189BE" stroke-width=".8"/>
 <path d="M0 -34L4 -29 0 -24 -4 -29Z M0 34L4 29 0 24 -4 29Z" fill="#C6AC73"/>
@@ -12,15 +35,4 @@
 <text x="45" y="122" font-size="27" text-anchor="middle">05</text>
 <text x="94" y="39" font-size="23" letter-spacing="2">EVOLVE</text>
 <text x="94" y="72" font-size="20" fill="#D8DCE5">Document decisions, reduce<tspan x="94" dy="25">complexity, and continuously</tspan><tspan x="94" dy="25">improve.</tspan></text>
-<style>
-:root:target * {animation:none!important}
-@media (prefers-reduced-motion: no-preference) {
-  :root > path:first-of-type {animation: edge 8s ease-in-out -2.6s infinite}
-  @keyframes edge {50% {stroke:#F0CE86;stroke-width:1.6}}
-  g[transform] {animation: shine 9s ease-in-out -2.6s infinite}
-  @keyframes shine {50% {filter:brightness(1.2) drop-shadow(0 0 3px #C6AC7399)}}
-  :root > path:nth-of-type(4) {animation: gem 7s ease-in-out -2.6s infinite}
-  @keyframes gem {50% {fill:#FFE4A0;filter:drop-shadow(0 0 4px #FFC260)}}
-}
-</style>
 </svg>

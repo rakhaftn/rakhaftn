@@ -10,30 +10,60 @@
 <path d="M8 8l10 4-6 6Z" stroke="#C6AC73" fill="#C6AC73" stroke-width="1"/>
 </g><clipPath id="seal"><circle cx="450" cy="166" r="38"/></clipPath><image x="410" y="126" width="80" height="80" clip-path="url(#seal)" xlink:href="data:image/webp;base64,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"/>
 <circle cx="450" cy="166" r="39" fill="none" stroke="#C6AC73"/><circle cx="450" cy="166" r="44" fill="none" stroke="#A99B7C"/><path d="M188 166H390l8 -5 8 5 -8 5 -8 -5 M712 166H510l-8 -5 -8 5 8 5 8 -5" stroke="#C6AC73" fill="none" stroke-width="1"/>
-<text x="462" y="284" fill="#E4DFD3" font-size="82" letter-spacing="24" >KIR</text>
+<text id="inscription" x="462" y="284" fill="#E4DFD3" font-size="82" letter-spacing="24" >KIR</text>
 <text x="450" y="321" fill="#C6AC73" font-size="26" letter-spacing="1" >SYSTEM ANALYSIS · SOFTWARE ENGINEERING</text>
 <g transform="translate(450 345)"><path d="M-175 0H-24L-13 -4 0 0 -13 4 -24 0 M175 0H24L13 -4 0 0 13 4 24 0" stroke="#C6AC73" fill="none" stroke-width="1"/>
 <path d="M0 -10Q1 -1 8 0Q1 1 0 10Q-1 1 -8 0Q-1 -1 0 -10" stroke="#C6AC73" fill="#C6AC73" stroke-width="1"/>
 </g><text x="450" y="383" fill="#E4DFD3" font-size="25" letter-spacing="0" font-style="italic">A wanderer in the realm of systems.</text>
 
 <style>
-:root:target * {animation:none!important}
 @media (prefers-reduced-motion: no-preference) {
-  .stars {animation: stars 6s ease-in-out -0.0s infinite}
-  @keyframes stars {50% {opacity:.92}}
-  .stars circle:nth-child(odd) {animation: flicker 4s ease-in-out -0.0s infinite}
-  @keyframes flicker {50% {opacity:.15}}
-  :root > g[transform], :root > circle, :root > path {animation: gild 10s ease-in-out -0.0s infinite}
-  @keyframes gild {50% {filter:brightness(1.2) drop-shadow(0 0 3px #C6AC7399)}}
-  .aura {animation: aura 8s ease-in-out -0.0s infinite}
-  @keyframes aura {50% {opacity:.19}}
-  .sky {animation: sky 13s ease-in-out -0.0s infinite}
-  @keyframes sky {50% {opacity:.14}}
+  :root:not(:target) .fx {display:inline}
+  .shine {animation:polish 3.6s linear -1.6s infinite}
+  @keyframes polish {to{transform:translateX(560px)}}
+  :root:not(:target) #inscription {fill:#D4AF37;filter:drop-shadow(0 0 5px #D4AF3788)}
+  :root:not(:target) g[transform] {animation:gild 4s ease-in-out -1.6s infinite}
+  @keyframes gild {50%{filter:brightness(1.6) drop-shadow(0 0 5px #FFD875)}}
+  .rim {animation:travel 5s linear -1.6s infinite}
+  @keyframes travel {to{stroke-dashoffset:-100}}
+  .orbit {transform-origin:450px 166px}
+  .orbit {animation:orbit 14s linear -2s infinite}
+  @keyframes orbit {to{transform:rotate(360deg)}}
+  .fire {animation:bloom 4.8s ease-in-out -1.6s infinite}
+  @keyframes bloom {0%,100%{opacity:.29}50%{opacity:.78}}
+  .purple {animation:veil 12s ease-in-out -1.6s infinite}
+  @keyframes veil {0%,100%{opacity:.12;transform:translateX(-65px)}50%{opacity:.42;transform:translateX(65px)}}
+  .stars0 {animation:twinkle0 3.5s ease-in-out -0.0s infinite}
+  @keyframes twinkle0 {0%,100%{opacity:.16}50%{opacity:1}}
+  .stars1 {animation:twinkle1 3.5s ease-in-out -1.75s infinite}
+  @keyframes twinkle1 {0%,100%{opacity:.16}50%{opacity:1}}
+  .dust0 {animation:rise0 7s linear -1s infinite}
+  @keyframes rise0 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust1 {animation:rise1 8s linear -3s infinite}
+  @keyframes rise1 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust2 {animation:rise2 9s linear -5s infinite}
+  @keyframes rise2 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
 }
 </style>
-<g fill="#E4DFD3" opacity="0" class="stars"><circle cx="77" cy="96" r="1.6"/><circle cx="137" cy="49" r="1.6"/><circle cx="222" cy="87" r="1.6"/><circle cx="293" cy="36" r="1.6"/><circle cx="369" cy="112" r="1.6"/><circle cx="544" cy="41" r="1.6"/><circle cx="614" cy="94" r="1.6"/><circle cx="721" cy="55" r="1.6"/><circle cx="786" cy="110" r="1.6"/><circle cx="842" cy="65" r="1.6"/></g>
-<radialGradient id="aura"><stop stop-color="#FFD988"/><stop offset="1" stop-color="#FFD988" stop-opacity="0"/></radialGradient>
-<ellipse class="aura" cx="450" cy="166" rx="83" ry="83" fill="url(#aura)" opacity="0"/>
-<radialGradient id="sky"><stop stop-color="#9189BE"/><stop offset="1" stop-color="#9189BE" stop-opacity="0"/></radialGradient>
-<ellipse class="sky" cx="450" cy="68" rx="405" ry="135" fill="url(#sky)" opacity="0"/>
+<g class="fx" display="none">
+<linearGradient id="metal">
+<stop stop-color="#C6AC73"/><stop offset=".32" stop-color="#D4AF37"/><stop offset=".45" stop-color="#FFD875"/><stop offset=".51" stop-color="#FFF4D0"/><stop offset=".58" stop-color="#FFE7A3"/><stop offset=".74" stop-color="#D4AF37"/><stop offset="1" stop-color="#C6AC73"/>
+</linearGradient>
+<clipPath id="letters"><use href="#inscription"/></clipPath>
+<g clip-path="url(#letters)"><rect class="shine" x="30" y="210" width="280" height="90" fill="url(#metal)"/></g>
+<path class="rim" d="M188 166H390 M510 166H712 M275 345H426 M474 345H625" pathLength="100" stroke="#FFF4D0" stroke-width="2.6" stroke-dasharray="8 17" style="filter:drop-shadow(0 0 4px #FFD875)"/>
+<radialGradient id="purple"><stop stop-color="#9189BE"/><stop offset="1" stop-color="#9189BE" stop-opacity="0"/></radialGradient>
+<ellipse class="purple" cx="450" cy="48" rx="420" ry="143" fill="url(#purple)"/>
+<radialGradient id="corona"><stop offset=".39" stop-color="#D4AF37" stop-opacity="0"/><stop offset=".51" stop-color="#FFE7A3"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+<circle class="fire" cx="450" cy="166" r="86" fill="url(#corona)"/>
+<g class="orbit" fill="none" stroke="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="450" cy="166" r="50" stroke-width="2.5" stroke-dasharray="55 12 4 86"/><circle cx="450" cy="166" r="56" stroke-dasharray="3 7 26 81"/></g>
+<g class="stars0" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><path d="M689 26l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M60 47l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M285 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M177 25l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M727 81l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M124 87l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M467 16l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M65 23l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
+<g class="stars1" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><path d="M258 41l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M552 89l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M62 83l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M238 95l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M753 81l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M464 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M494 87l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M319 12l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
+<mask id="clearSeal"><rect width="900" height="418" fill="white"/><circle cx="450" cy="166" r="40"/></mask>
+<g mask="url(#clearSeal)">
+<g class="dust0" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="822" cy="96" r="2.2"/><circle cx="477" cy="143" r="1.6"/><circle cx="204" cy="111" r="1.6"/><circle cx="149" cy="79" r="1.6"/><circle cx="144" cy="147" r="1.6"/><circle cx="663" cy="123" r="1"/><circle cx="792" cy="173" r="2.2"/><circle cx="172" cy="152" r="1"/><circle cx="610" cy="131" r="2.2"/><circle cx="678" cy="148" r="2.2"/></g>
+<g class="dust1" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="241" cy="73" r="1"/><circle cx="722" cy="114" r="1.6"/><circle cx="126" cy="115" r="1"/><circle cx="434" cy="127" r="1.6"/><circle cx="695" cy="149" r="1"/><circle cx="424" cy="146" r="1"/><circle cx="731" cy="124" r="2.2"/><circle cx="744" cy="74" r="2.2"/><circle cx="695" cy="99" r="2.2"/><circle cx="791" cy="118" r="1"/></g>
+<g class="dust2" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="518" cy="153" r="1.6"/><circle cx="700" cy="198" r="1"/><circle cx="746" cy="139" r="1"/><circle cx="279" cy="64" r="1.6"/><circle cx="455" cy="124" r="1"/><circle cx="261" cy="201" r="2.2"/><circle cx="367" cy="110" r="2.2"/><circle cx="556" cy="157" r="2.2"/><circle cx="514" cy="92" r="1.6"/><circle cx="187" cy="119" r="2.2"/></g>
+</g>
+</g>
 </svg>
