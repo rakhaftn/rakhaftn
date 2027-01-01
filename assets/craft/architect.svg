@@ -4,6 +4,29 @@
 <path d="M9 29V9H29 M389 139H409V119 M82 19V129" stroke="#A99B7C" fill="none"/>
 <path d="M176 4H242 M176 144H242" stroke="#C6AC73"/>
 <path d="M201 4L209 0L217 4L209 8Z M201 144L209 140L217 144L209 148Z"/>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(:target) .fx {display:inline}
+  .ray {animation:sweep 5.85s linear -0.81s infinite}
+  @keyframes sweep {80%,100%{transform:translateX(627.0px)}}
+  .rim {animation:frame 6.65s ease-in-out -0.81s infinite}
+  @keyframes frame {0%,84%,100%{opacity:.06}36%{opacity:1}48%{opacity:.72}}
+  :root:not(:target) g[transform] {animation:blaze 12.6s ease-in-out -5.59s infinite}
+  @keyframes blaze {30%,38%,91%{filter:none}11%,61%,67%{filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
+  :root:not(:target) > path:first-of-type {animation:forge 12.6s ease-in-out -5.59s infinite}
+  @keyframes forge {30%,38%,91%{stroke:#8A6A32;stroke-width:1}11%,61%,67%{stroke:#FFD875;stroke-width:2}}
+  :root:not(:target) > path:nth-of-type(4) {animation:gem 12.6s ease-in-out -5.59s infinite}
+  @keyframes gem {30%,38%,91%{fill:#C6AC73;filter:none}11%,61%,67%{fill:#FFF4D0;filter:drop-shadow(0 0 4px #FFD875)}}
+}
+</style>
+<g class="fx" display="none">
+<linearGradient id="beam" x2="1" y2="0" gradientTransform="matrix(.74 0 -.26 1 .26 0)">
+<stop stop-color="#D4AF37" stop-opacity="0"/><stop offset=".42" stop-color="#FFD875" stop-opacity=".17"/>
+<stop offset=".5" stop-color="#FFF4D0" stop-opacity=".32"/><stop offset=".59" stop-color="#FFE7A3" stop-opacity=".11"/><stop offset="1" stop-color="#8A6A32" stop-opacity="0"/>
+</linearGradient>
+<rect class="ray" x="-209" width="209" height="148" fill="url(#beam)"/>
+<path class="rim" d="M4 16L16 4H402L414 16V132L402 144H16L4 132Z" fill="none" stroke="#FFE7A3" stroke-width="2" style="filter:drop-shadow(0 0 4px #FFD875)"/>
+</g>
 <g transform="translate(45 54)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
 <circle r="29" fill="#1B2030" stroke="#9189BE" stroke-width=".8"/>
 <path d="M0 -34L4 -29 0 -24 -4 -29Z M0 34L4 29 0 24 -4 29Z" fill="#C6AC73"/>
@@ -12,14 +35,4 @@
 <text x="45" y="122" font-size="27" text-anchor="middle">02</text>
 <text x="94" y="39" font-size="23" letter-spacing="2">ARCHITECT</text>
 <text x="94" y="72" font-size="20" fill="#D8DCE5">Design clear structures,<tspan x="94" dy="25">reliable data flows, and</tspan><tspan x="94" dy="25">maintainable solutions.</tspan></text>
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(:target) > g[transform] {animation:radiance 19s cubic-bezier(.33,0,.22,1) 2.3s infinite}
-  @keyframes radiance {0%,12%,100% {filter:none} 4% {filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
-  :root:not(:target) > path:first-of-type {animation:gold 19s cubic-bezier(.33,0,.22,1) 2.3s infinite}
-  @keyframes gold {0%,12%,100% {stroke:#A99B7C;stroke-width:1} 4% {stroke:#FFD875;stroke-width:2}}
-  :root:not(:target) > path:nth-of-type(4) {animation:jewel 19s cubic-bezier(.33,0,.22,1) 2.3s infinite}
-  @keyframes jewel {0%,12%,100% {fill:#C6AC73;filter:none} 4% {fill:#FFF4D0;filter:drop-shadow(0 0 4px #FFD875)}}
-}
-</style>
 </svg>

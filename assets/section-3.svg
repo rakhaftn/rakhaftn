@@ -6,11 +6,19 @@
 </g><text id="inscription" x="450" y="52" fill="#C6AC73" font-size="34" letter-spacing="2" >III · THE PATH OF CRAFT</text>
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(:target) #inscription {fill:#D4AF37}
-  :root:not(:target) #inscription {animation:inscription 19s cubic-bezier(.33,0,.22,1) -13s infinite}
-  @keyframes inscription {0%,10%,30%,55%,100% {fill:#D4AF37;filter:none} 5%,42% {fill:#FFE7A3;filter:drop-shadow(0 0 5px #D4AF37)}}
-  :root:not(:target) > g > path:last-child {animation:diamond 19s cubic-bezier(.33,0,.22,1) -13s infinite}
-  @keyframes diamond {0%,10%,30%,55%,100% {fill:#C6AC73;filter:none} 5%,42% {fill:#FFF4D0;filter:drop-shadow(0 0 4px #FFD875)}}
+  :root:not(:target) .fx {display:inline}
+  #metal stop {animation:polish 4.9s linear -0.74s infinite}
+  #metal stop:nth-child(2n) {animation-delay:-1.2s}
+  #metal stop:nth-child(3n) {animation-delay:-2.4s}
+  @keyframes polish {38%{stop-color:#FFF4D0}72%{stop-color:#D4AF37}}
+  :root:not(:target) #inscription {fill:url(#metal);filter:drop-shadow(0 0 5px #D4AF3788)}
+  :root:not(:target) g[transform] {animation:gild 5.2s ease-in-out -0.74s infinite}
+  @keyframes gild {50%{filter:brightness(1.6) drop-shadow(0 0 5px #FFD875)}}
 }
 </style>
+<g class="fx" display="none">
+<linearGradient id="metal">
+<stop stop-color="#C6AC73"/><stop offset=".32" stop-color="#D4AF37"/><stop offset=".45" stop-color="#FFD875"/><stop offset=".51" stop-color="#FFF4D0"/><stop offset=".58" stop-color="#FFE7A3"/><stop offset=".74" stop-color="#D4AF37"/><stop offset="1" stop-color="#C6AC73"/>
+</linearGradient>
+</g>
 </svg>

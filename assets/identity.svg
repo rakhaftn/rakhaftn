@@ -19,34 +19,48 @@
 <style>
 @media (prefers-reduced-motion: no-preference) {
   :root:not(:target) .fx {display:inline}
-  :root:not(:target) .fire {animation:breathe 16s cubic-bezier(.33,0,.22,1) 0s infinite}
-  @keyframes breathe {0%,10%,29%,56%,100% {opacity:.12} 5%,42% {opacity:.78}}
-  :root:not(:target) .dust0 {animation:embers 16s ease-in-out 0s infinite}
-  @keyframes embers {0%,22% {opacity:0;transform:translateY(12px)} 36% {opacity:1} 56%,100% {opacity:0;transform:translateY(-48px)}}
-  :root:not(:target) .purple {animation:dusk 24s ease-in-out -3s infinite}
-  @keyframes dusk {0%,65%,100% {opacity:.12;transform:none} 32% {opacity:.38;transform:translateX(32px)}}
-  :root:not(:target) .stars0 {animation:twinkle 18s cubic-bezier(.33,0,.22,1) -2s infinite}
-  @keyframes twinkle {0%,24%,38%,60%,100% {opacity:.16} 12%,49% {opacity:1}}
-  :root:not(:target) .stars1 {animation:twinkle 19s cubic-bezier(.33,0,.22,1) -9s infinite}
-  :root:not(:target) #inscription {fill:url(#metal)}
-  :root:not(:target) #inscription {animation:glint 16s cubic-bezier(.33,0,.22,1) 0s infinite}
-  @keyframes glint {0%,10%,28%,55%,100% {filter:none} 5%,40% {filter:brightness(1.28) drop-shadow(0 0 6px #D4AF37)}}
+  #metal stop {animation:polish 5.33s linear -2.16s infinite}
+  #metal stop:nth-child(2n) {animation-delay:-1.2s}
+  #metal stop:nth-child(3n) {animation-delay:-2.4s}
+  @keyframes polish {38%{stop-color:#FFF4D0}72%{stop-color:#D4AF37}}
+  :root:not(:target) #inscription {fill:url(#metal);filter:drop-shadow(0 0 5px #D4AF3788)}
+  :root:not(:target) g[transform] {animation:gild 5.68s ease-in-out -2.16s infinite}
+  @keyframes gild {50%{filter:brightness(1.6) drop-shadow(0 0 5px #FFD875)}}
+  .orbit {transform-origin:450px 166px}
+  .orbit {animation:orbit 20.3s linear -2.7s infinite}
+  @keyframes orbit {to{transform:rotate(360deg)}}
+  .fire {animation:bloom 13.92s ease-in-out -2.16s infinite}
+  @keyframes bloom {0%,32%,41%,92%,100%{opacity:.29}12%,64%,69%{opacity:.78}}
+  .purple {animation:veil 17.04s ease-in-out -2.16s infinite}
+  @keyframes veil {0%,100%{opacity:.12;transform:translateX(-65px)}50%{opacity:.42;transform:translateX(65px)}}
+  .stars0 {animation:twinkle0 4.66s ease-in-out -0.0s infinite}
+  @keyframes twinkle0 {0%,100%{opacity:.16}50%{opacity:1}}
+  .stars1 {animation:twinkle1 4.66s ease-in-out -2.36s infinite}
+  @keyframes twinkle1 {0%,100%{opacity:.16}50%{opacity:1}}
+  .dust0 {animation:rise0 8.47s linear -1.35s infinite}
+  @keyframes rise0 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust1 {animation:rise1 10.0s linear -4.05s infinite}
+  @keyframes rise1 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
+  .dust2 {animation:rise2 11.61s linear -6.75s infinite}
+  @keyframes rise2 {0%,100%{opacity:0}20%,75%{opacity:1}100%{transform:translate(21px,-75px)}}
 }
 </style>
 <g class="fx" display="none">
 <linearGradient id="metal">
 <stop stop-color="#C6AC73"/><stop offset=".32" stop-color="#D4AF37"/><stop offset=".45" stop-color="#FFD875"/><stop offset=".51" stop-color="#FFF4D0"/><stop offset=".58" stop-color="#FFE7A3"/><stop offset=".74" stop-color="#D4AF37"/><stop offset="1" stop-color="#C6AC73"/>
 </linearGradient>
-
 <radialGradient id="purple"><stop stop-color="#9189BE"/><stop offset="1" stop-color="#9189BE" stop-opacity="0"/></radialGradient>
 <ellipse class="purple" cx="450" cy="48" rx="420" ry="143" fill="url(#purple)"/>
 <radialGradient id="corona"><stop offset=".39" stop-color="#D4AF37" stop-opacity="0"/><stop offset=".51" stop-color="#FFE7A3"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
 <circle class="fire" cx="450" cy="166" r="86" fill="url(#corona)"/>
+<g class="orbit" fill="none" stroke="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="450" cy="166" r="50" stroke-width="2.5" stroke-dasharray="55 12 4 86"/><circle cx="450" cy="166" r="56" stroke-dasharray="3 7 26 81"/></g>
 <g class="stars0" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><path d="M689 26l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M60 47l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M285 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M177 25l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M727 81l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M124 87l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M467 16l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M65 23l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
 <g class="stars1" fill="#FFF4D0" style="filter:drop-shadow(0 0 4px #FFD875)"><path d="M258 41l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M552 89l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M62 83l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M238 95l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M753 81l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M464 40l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M494 87l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/><path d="M319 12l1 5 5 1 -5 1 -1 5 -1 -5 -5 -1 5 -1Z"/></g>
 <mask id="clearSeal"><rect width="900" height="418" fill="white"/><circle cx="450" cy="166" r="40"/></mask>
 <g mask="url(#clearSeal)">
-<g class="dust0" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="822" cy="96" r="2.2"/><circle cx="477" cy="143" r="1.6"/><circle cx="204" cy="111" r="1.6"/><circle cx="149" cy="79" r="1.6"/><circle cx="144" cy="147" r="1.6"/><circle cx="663" cy="123" r="1"/></g>
+<g class="dust0" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="822" cy="96" r="2.2"/><circle cx="477" cy="143" r="1.6"/><circle cx="204" cy="111" r="1.6"/><circle cx="149" cy="79" r="1.6"/><circle cx="144" cy="147" r="1.6"/><circle cx="663" cy="123" r="1"/><circle cx="792" cy="173" r="2.2"/><circle cx="172" cy="152" r="1"/><circle cx="610" cy="131" r="2.2"/><circle cx="678" cy="148" r="2.2"/></g>
+<g class="dust1" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="241" cy="73" r="1"/><circle cx="722" cy="114" r="1.6"/><circle cx="126" cy="115" r="1"/><circle cx="434" cy="127" r="1.6"/><circle cx="695" cy="149" r="1"/><circle cx="424" cy="146" r="1"/><circle cx="731" cy="124" r="2.2"/><circle cx="744" cy="74" r="2.2"/><circle cx="695" cy="99" r="2.2"/><circle cx="791" cy="118" r="1"/></g>
+<g class="dust2" fill="#FFE7A3" style="filter:drop-shadow(0 0 4px #FFD875)"><circle cx="518" cy="153" r="1.6"/><circle cx="700" cy="198" r="1"/><circle cx="746" cy="139" r="1"/><circle cx="279" cy="64" r="1.6"/><circle cx="455" cy="124" r="1"/><circle cx="261" cy="201" r="2.2"/><circle cx="367" cy="110" r="2.2"/><circle cx="556" cy="157" r="2.2"/><circle cx="514" cy="92" r="1.6"/><circle cx="187" cy="119" r="2.2"/></g>
 </g>
 </g>
 </svg>

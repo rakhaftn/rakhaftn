@@ -1,13 +1,26 @@
 <svg id="still" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 108 100" font-family="Georgia,serif" text-anchor="middle">
 <linearGradient id="bg" x2="0" y2="1"><stop offset="0" stop-color="#293149" stop-opacity="1"/><stop offset="1" stop-color="#101522" stop-opacity="1"/></linearGradient><rect width="108" height="100" fill="url(#bg)"/><path d="M5 12L12 5H96L103 12V88L96 95H12L5 88Z" stroke="#A99B7C" fill="none" stroke-width="1"/>
-<svg x="30" y="16" width="48" height="48" fill="#D8DCE5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M49.33 62h29.159C86.606 62 93 55.132 93 46.981V19.183c0-7.912-6.632-13.856-14.555-15.176-5.014-.835-10.195-1.215-15.187-1.191-4.99.023-9.612.448-13.805 1.191C37.098 6.188 35 10.758 35 19.183V30h29v4H23.776c-8.484 0-15.914 5.108-18.237 14.811-2.681 11.12-2.8 17.919 0 29.53C7.614 86.983 12.569 93 21.054 93H31V79.952C31 70.315 39.428 62 49.33 62zm-1.838-39.11c-3.026 0-5.478-2.479-5.478-5.545 0-3.079 2.451-5.581 5.478-5.581 3.015 0 5.479 2.502 5.479 5.581-.001 3.066-2.465 5.545-5.479 5.545zm74.789 25.921C120.183 40.363 116.178 34 107.682 34H97v12.981C97 57.031 88.206 65 78.489 65H49.33C41.342 65 35 72.326 35 80.326v27.8c0 7.91 6.745 12.564 14.462 14.834 9.242 2.717 17.994 3.208 29.051 0C85.862 120.831 93 116.549 93 108.126V97H64v-4h43.682c8.484 0 11.647-5.776 14.599-14.66 3.047-9.145 2.916-17.799 0-29.529zm-41.955 55.606c3.027 0 5.479 2.479 5.479 5.547 0 3.076-2.451 5.579-5.479 5.579-3.015 0-5.478-2.502-5.478-5.579 0-3.068 2.463-5.547 5.478-5.547z"/></svg><text x="54" y="85" fill="#E4DFD3" font-size="15" letter-spacing="0" >Python</text>
-
 <style>
 @media (prefers-reduced-motion: no-preference) {
-  :root:not(:target) > svg {animation:radiance 17s cubic-bezier(.33,0,.22,1) -13.9s infinite}
-  @keyframes radiance {0%,9%,27%,50%,100% {filter:none} 4%,37% {filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
-  :root:not(:target) > path:first-of-type {animation:gold 17s cubic-bezier(.33,0,.22,1) -13.9s infinite}
-  @keyframes gold {0%,9%,27%,50%,100% {stroke:#A99B7C;stroke-width:1} 4%,37% {stroke:#FFD875;stroke-width:2}}
+  :root:not(:target) .fx {display:inline}
+  .ray {animation:sweep 6.12s linear -2.67s infinite}
+  @keyframes sweep {80%,100%{transform:translateX(162.0px)}}
+  .rim {animation:frame 6.95s ease-in-out -2.67s infinite}
+  @keyframes frame {0%,84%,100%{opacity:.06}36%{opacity:1}48%{opacity:.72}}
+  :root:not(:target) > svg {animation:blaze 12.24s ease-in-out -2.62s infinite}
+  @keyframes blaze {30%,38%,91%{filter:none}11%,61%,67%{filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
+  :root:not(:target) > path:first-of-type {animation:forge 12.24s ease-in-out -2.62s infinite}
+  @keyframes forge {30%,38%,91%{stroke:#8A6A32;stroke-width:1}11%,61%,67%{stroke:#FFD875;stroke-width:2}}
 }
 </style>
+<g class="fx" display="none">
+<linearGradient id="beam" x2="1" y2="0" gradientTransform="matrix(.74 0 -.26 1 .26 0)">
+<stop stop-color="#D4AF37" stop-opacity="0"/><stop offset=".42" stop-color="#FFD875" stop-opacity=".17"/>
+<stop offset=".5" stop-color="#FFF4D0" stop-opacity=".32"/><stop offset=".59" stop-color="#FFE7A3" stop-opacity=".11"/><stop offset="1" stop-color="#8A6A32" stop-opacity="0"/>
+</linearGradient>
+<rect class="ray" x="-54" width="54" height="100" fill="url(#beam)"/>
+<path class="rim" d="M5 12L12 5H96L103 12V88L96 95H12L5 88Z" fill="none" stroke="#FFE7A3" stroke-width="2" style="filter:drop-shadow(0 0 4px #FFD875)"/>
+</g>
+<svg x="30" y="16" width="48" height="48" fill="#D8DCE5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><path d="M49.33 62h29.159C86.606 62 93 55.132 93 46.981V19.183c0-7.912-6.632-13.856-14.555-15.176-5.014-.835-10.195-1.215-15.187-1.191-4.99.023-9.612.448-13.805 1.191C37.098 6.188 35 10.758 35 19.183V30h29v4H23.776c-8.484 0-15.914 5.108-18.237 14.811-2.681 11.12-2.8 17.919 0 29.53C7.614 86.983 12.569 93 21.054 93H31V79.952C31 70.315 39.428 62 49.33 62zm-1.838-39.11c-3.026 0-5.478-2.479-5.478-5.545 0-3.079 2.451-5.581 5.478-5.581 3.015 0 5.479 2.502 5.479 5.581-.001 3.066-2.465 5.545-5.479 5.545zm74.789 25.921C120.183 40.363 116.178 34 107.682 34H97v12.981C97 57.031 88.206 65 78.489 65H49.33C41.342 65 35 72.326 35 80.326v27.8c0 7.91 6.745 12.564 14.462 14.834 9.242 2.717 17.994 3.208 29.051 0C85.862 120.831 93 116.549 93 108.126V97H64v-4h43.682c8.484 0 11.647-5.776 14.599-14.66 3.047-9.145 2.916-17.799 0-29.529zm-41.955 55.606c3.027 0 5.479 2.479 5.479 5.547 0 3.076-2.451 5.579-5.479 5.579-3.015 0-5.478-2.502-5.478-5.579 0-3.068 2.463-5.547 5.478-5.547z"/></svg><text x="54" y="85" fill="#E4DFD3" font-size="15" letter-spacing="0" >Python</text>
+
 </svg>
