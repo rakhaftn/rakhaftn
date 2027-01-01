@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Realm from '../layouts/Realm.astro';
+import Heading from '../components/Heading.astro';
+const base=import.meta.env.BASE_URL;
+const art=base+'profile/';
+const github='https://github.com/rakhaftn';
+const projects=(await getCollection('projects')).sort((a,b)=>a.id.localeCompare(b.id));
+const tools=['Rust','TypeScript','Python','React','Next.js','Node.js','PostgreSQL','Docker','Redis','Linux','Git'];
+const pillars=[
+  ['understand','System Analysis','Map a real workflow, find the friction and define what a better outcome would look like.'],
+  ['architect','Software Architecture','Draw boundaries between responsibilities so one change stays local.'],
+  ['build','Backend Engineering','Design APIs that make both successful requests and failures easy to understand.'],
+  ['systems','Data Engineering','Follow data from its source to its destination and check what changes along the way.'],
+  ['judgment','Artificial Intelligence','Explore where models help and where a decision needs human review.'],
+  ['learning','Accessible Technology','Consider keyboard navigation, readable contrast and assistive technology from the start.']
+];
+const craft=[
+  ['Understand','Analyze requirements, identify problems, and understand the people behind the system.'],
+  ['Architect','Design clear structures, reliable data flows, and maintainable solutions.'],
+  ['Build','Develop incrementally with simplicity, purpose, and precision.'],
+  ['Validate','Test assumptions, verify behavior, and refine what does not work.'],
+  ['Evolve','Document decisions, reduce complexity, and continuously improve.']
+];
+const creed=[
+  ['systems','Systems First','Understand before implementing.'],
+  ['simplicity','Simplicity Over Complexity',"Build what matters. Remove what doesn't."],
+  ['judgment','AI-Augmented Engineering','Amplify capability, preserve judgment.'],
+  ['evidence','Evidence Over Assumptions','Verify before declaring success.'],
+  ['learning','Continuous Learning','Question, explore, and refine.'],
+  ['endurance','Build to Endure','Design for reliability and longevity.']
+];
+---
+<Realm title="KIR — The Wanderer | System Analysis & Software Engineering" description="Kir’s software engineering portfolio. Explore selected projects, engineering principles, and a design process rooted in system analysis.">
+  <section class="hero relative isolate grid place-items-center text-center" aria-label="Introduction">
+    <img class="landscape" src={art+'gate.webp'} width="1440" height="810" fetchpriority="high" alt=""/>
+    <div class="mist"></div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="intro relative">
+      <div class="crest"><img src={art+'seal.webp'} width="80" height="80" alt=""/></div>
+      <h1>KIR</h1>
+      <p class="role">System Analysis <span>·</span> Software Engineering</p>
+      <div class="ornament" aria-hidden="true">✦</div>
+      <p class="tag">A wanderer in the realm of systems.</p>
+      <div class="actions flex flex-wrap items-center justify-center gap-4">
+        <a class="plaque" href="#wanderer">Explore My Realm <span aria-hidden="true">↓</span></a>
+        <a class="plaque ghost" href={github}>View on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a href="#wanderer" class="scroll" aria-label="Scroll to The Wanderer"><span aria-hidden="true">⌄</span></a>
+  </section>
+
+  <section class="chapter about" id="wanderer" aria-labelledby="about-title">
+    <div>
+      <Heading number="I" title="The Wanderer" id="about-title"/>
+      <p>I'm Kir, a developer focused on system analysis, software architecture, and backend engineering.</p>
+      <p>I enjoy turning complex problems into structured, reliable, and meaningful systems — with a strong interest in AI, data, and accessible technology.</p>
+    </div>
+    <figure><img loading="lazy" src={art+'hall.webp'} width="900" height="506" alt="A hooded traveler and an armored knight beneath the golden light of the Roundtable."/></figure>
+  </section>
+  <section id="arsenal" class="chapter" aria-labelledby="tools-title">
+    <Heading number="II" title="The Arsenal" id="tools-title"/>
+    <ul class="tools flex flex-wrap justify-center">
+      {tools.map(tool=><li class="lit"><img loading="lazy" src={art+tool.toLowerCase().replace('.','')+'.svg'} width="40" height="40" alt=""/>{tool}</li>)}
+    </ul>
+  </section>
+  <section class="chapter" id="mastery" aria-labelledby="focus-title">
+    <Heading number="III" title="The Pillars of Mastery" id="focus-title"/>
+    <p class="sub">Six areas I’m studying and developing.</p>
+    <ul class="pillars grid md:grid-cols-2 lg:grid-cols-3">
+      {pillars.map(([icon,title,description])=><li><img loading="lazy" src={art+icon+'.svg'} width="54" height="54" alt=""/><h3>{title}</h3><p>{description}</p></li>)}
+    </ul>
+  </section>
+  <section id="craft" class="chapter" aria-labelledby="craft-title">
+    <Heading number="IV" title="The Path of Craft" id="craft-title"/>
+    <p class="sub">Every system begins with understanding.</p>
+    <div class="steps">
+      {craft.map(([title,description],i)=><details name="craft" open={i===0}>
+        <summary><img loading="lazy" src={art+title.toLowerCase()+'.svg'} width="74" height="74" alt=""/><span>0{i+1}</span>{title}</summary>
+        <p>{description}</p>
+      </details>)}
+    </div>
+  </section>
+  <section id="creed" class="chapter" aria-labelledby="creed-title">
+    <Heading number="V" title="The Architect's Creed" id="creed-title"/>
+    <p class="sub">Principles that guide every system I build.</p>
+    <ul class="creed grid md:grid-cols-2">
+      {creed.map(([icon,title,description])=><li class="flex items-center gap-5"><img loading="lazy" src={art+icon+'.svg'} width="62" height="62" alt=""/><div><h3>{title}</h3><p>{description}</p></div></li>)}
+    </ul>
+  </section>
+  <section id="expeditions" class="chapter" aria-labelledby="projects-title">
+    <Heading number="VI" title="The Expeditions" id="projects-title"/>
+    <div class="projects grid md:grid-cols-2 gap-7">
+      {projects.map(({id,data})=><article class="lit">
+        <img loading="lazy" src={base+'covers/'+id+'.svg'} width="420" height="132" alt=""/>
+        <div><small>{data.category}</small><h3>{data.title}</h3><p>{data.summary}</p>
+        <ul class="flex flex-wrap gap-4">{data.stack.map(tool=><li>{tool}</li>)}</ul>
+        {data.caseStudy && <a class="link" href={base+'expeditions/'+id+'/'}>Read case study</a>}
+        {data.repository && <a class="link" href={data.repository}>Repository ↗</a>}</div>
+      </article>)}
+    </div>
+  </section>
+  <section id="summoning" class="chapter text-center" aria-labelledby="contact-title">
+    <Heading number="VII" title="The Summoning" id="contact-title"/>
+    <p class="sub">Find me on GitHub.</p>
+    <a class="plaque" href={github}>@rakhaftn ↗</a>
+  </section>
+</Realm>

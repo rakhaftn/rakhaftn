@@ -1,0 +1,56 @@
+---
+import '@fontsource/cinzel/latin-500.css';
+import '../styles/realm.css';
+interface Props {title:string; description:string}
+const {title,description} = Astro.props;
+const home = import.meta.env.BASE_URL;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(home+'profile/gate.webp', Astro.site);
+const profile = 'https://github.com/rakhaftn';
+const links = [['wanderer','About'],['arsenal','Arsenal'],['craft','Process'],['expeditions','Projects'],['summoning','Contact']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{title}</title>
+  <meta name="description" content={description}/>
+  <meta name="theme-color" content="#0D1117"/>
+  <link rel="canonical" href={url}/>
+  <link rel="icon" href={home+'profile/seal.webp'}/>
+  <meta property="og:title" content={title}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:image" content={image}/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content={url}/>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify({
+    '@context':'https://schema.org','@type':'ProfilePage',url,
+    mainEntity:{'@type':'Person',name:'Kir',url:new URL(home,Astro.site),sameAs:[profile]}
+  }).replaceAll('<','\\u003c')}/>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast flex items-center justify-between">
+    <a class="brand" href={home} aria-label="Kir home"><span aria-hidden="true">✧</span> Kir.</a>
+    <nav id="navigation" aria-label="Main">
+      {links.map(([id,label])=><a href={home+'#'+id}>{label}</a>)}
+    </nav>
+    <div class="flex items-center gap-4">
+      <label class="motion">Motion
+        <select aria-label="Motion" disabled>
+          <option value="full">Full</option><option value="reduced">Reduced</option><option value="off">Off</option>
+        </select>
+      </label>
+      <button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button>
+    </div>
+  </header>
+  <main id="main"><slot/></main>
+  <footer class="relative isolate text-center">
+    <img loading="lazy" class="horizon" src={home+'profile/horizon.svg'} width="900" height="252" alt=""/>
+    <p>Through study, design, and code — I forge systems that endure.</p>
+    <a class="link" href="#top">Return to top ↑</a>
+  </footer>
+  <script>import '../scripts/realm';</script>
+</body>
+</html>

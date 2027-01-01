@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rakhaftn.github.io/rakhaftn/sitemap-index.xml

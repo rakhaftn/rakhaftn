@@ -1,0 +1,8 @@
+---
+interface Props {number:string; title:string; id:string}
+const {number,title,id}=Astro.props;
+---
+<div class="heading">
+  <div class="ornament" aria-hidden="true">{number}</div>
+  <h2 id={id}>{title}</h2>
+</div>
