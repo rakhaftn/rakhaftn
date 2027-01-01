@@ -28,16 +28,7 @@ I enjoy turning complex problems into structured, reliable, and meaningful syste
 <img src="assets/arsenal/git.svg" alt="Git" width="108">
 </p>
 
-<img src="assets/section-3.svg" alt="III — The Expeditions" width="100%">
-
-<p align="center">
-<img src="assets/projects/hapiyo.svg" alt="HAPIYO — Business Management System · NestJS · React · PostgreSQL" width="338">
-<img src="assets/projects/gema.svg" alt="GEMA — Accessible Learning Technology · Next.js · AI · Accessibility" width="338">
-<img src="assets/projects/ai-central.svg" alt="AI CENTRAL SYSTEM — AI Gateway &amp; Orchestration · Rust · Axum · PostgreSQL" width="338">
-<img src="assets/projects/nextock.svg" alt="NEXTOCK — Inventory Management System · Next.js · BEP · Prediction" width="338">
-</p>
-
-<img src="assets/section-4.svg" alt="IV — The Path of Craft" width="100%">
+<img src="assets/section-3.svg" alt="III — The Path of Craft" width="100%">
 
 <p align="center"><em>Every system begins with understanding.</em></p>
 
@@ -45,7 +36,7 @@ I enjoy turning complex problems into structured, reliable, and meaningful syste
 <img src="assets/craft.svg" width="560" alt="01 — UNDERSTAND. Analyze requirements, identify problems, and understand the people behind the system. 02 — ARCHITECT. Design clear structures, reliable data flows, and maintainable solutions. 03 — BUILD. Develop incrementally with simplicity, purpose, and precision. 04 — VALIDATE. Test assumptions, verify behavior, and refine what does not work. 05 — EVOLVE. Document decisions, reduce complexity, and continuously improve.">
 </p>
 
-<img src="assets/section-5.svg" alt="V — The Architect's Creed" width="100%">
+<img src="assets/section-4.svg" alt="IV — The Architect's Creed" width="100%">
 
 <p align="center"><em>Principles that guide every system I build.</em></p>
 
