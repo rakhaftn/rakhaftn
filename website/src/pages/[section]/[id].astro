@@ -1,0 +1,45 @@
+---
+import {render} from 'astro:content';
+import Realm from '../../layouts/Realm.astro';
+import Related from '../../components/Related.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Viewer from '../../components/Viewer.astro';
+import {records} from '../../catalog';
+export async function getStaticPaths(){
+  return [...await records('knowledge'),...await records('architecture')].map(row=>{
+    if(!row.entry.body?.trim()) throw Error('Empty article '+row.entry.id);
+    return {params:{section:row.entry.collection,id:row.entry.id},props:row};
+  });
+}
+const {entry,href,title}=Astro.props;
+const {data}=entry;
+const parent=entry.collection==='architecture'?'Architecture':'Knowledge';
+const {Content,headings}=await render(entry);
+---
+<Realm title={data.title+' | '+title+' · '+parent} description={data.summary}>
+  <article class="chapter inner">
+    <Breadcrumbs title={data.title} parent={parent}/>
+    <header class="max-w-3xl mx-auto">
+      <small>{title} · {data.category}</small>
+      <h1>{data.title}</h1>
+      <strong class="text-[var(--light)]">{'classification' in data?data.classification:data.kind}</strong>
+      <p class="lead">{data.summary}</p>
+    </header>
+    {'nodes' in data && <Viewer data={data}/>}
+    <div class="study mx-auto pt-0!">
+      {'edges' in data && <>
+        <h2>Reading the diagram</h2>
+        <ol class="list-decimal pl-6 space-y-4 marker:text-[var(--gold)]">
+          {data.edges.map(([, , ,detail])=><li>{detail}</li>)}
+        </ol>
+      </>}
+      {headings.length>=3 && <nav aria-label="On this page" class="contents-list">
+        {headings.map(h=><a href={'#'+h.slug}>{h.text}</a>)}
+      </nav>}
+      <Content/>
+      <a class="link" href={href}>Case study · {title} →</a>
+      <Related project={data.project}/>
+      <a class="link mt-8" href={import.meta.env.BASE_URL+entry.collection+'/'}>← Back to {parent}</a>
+    </div>
+  </article>
+</Realm>

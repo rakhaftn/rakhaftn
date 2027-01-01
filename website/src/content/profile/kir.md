@@ -16,8 +16,10 @@ My work spans transaction logic, API behavior and the boundary between the inter
 
 I also work on the checks around a release. In [BMN Peminjaman](../projects/bmn-peminjaman/), I added automated checks and a continuous integration workflow. I want to deepen that infrastructure work by making test environments easier to reproduce and failures easier to diagnose.
 
-## What I’m working toward
+## The Northern Star
 
 My academic interests start with information systems. I study how a business process, the data it produces and the software that supports it fit together.
 
-I’m pursuing work that combines system analysis and backend development. On the data side, I’m interested in tracing a report back to the events that produced it. In AI and accessible technology, I’m interested in how people can inspect a model’s interpretation before relying on it. [Gema’s research design](../projects/gema/) gives that question a concrete form. Can someone following a diagram with a screen reader tell where a branch leads?
+System analysis is my primary career direction. I want to turn interviews and workflow observations into requirements a team can test. In software architecture and backend engineering, I’m developing the judgment to decide which rules belong together, as in Nextock’s shared stock service.
+
+In data engineering, I’m interested in tracing a report back to the events that produced it. In AI and accessible technology, I’m interested in how people can inspect a model’s interpretation before relying on it. [Gema’s research design](../projects/gema/) gives that question a concrete form. Can someone following a diagram with a screen reader tell where a branch leads?

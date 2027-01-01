@@ -90,6 +90,11 @@ const projects=await published('projects');
     <Projects featured/>
     <p class="text-center"><a class="link" href={base+'projects/'}>View all projects →</a></p>
   </section>
+  <section class="chapter grid gap-8 md:grid-cols-3" aria-label="Further reading">
+    <a class="folio" href={base+"journey/"}><small>Journey</small><h2>The Chronicle</h2><p>Follow my work from assessment forms to cashier reconciliation.</p></a>
+    <a class="folio" href={base+"knowledge/"}><small>Knowledge</small><h2>The Scholar’s Tome</h2><p>Read field notes on business rules and a proposal for accessible diagrams.</p></a>
+    <a class="folio" href={base+"architecture/"}><small>Architecture</small><h2>The Architect’s Archive</h2><p>Trace how a sale changes inventory or a loan changes hands.</p></a>
+  </section>
   <section id="summoning" class="chapter text-center" aria-labelledby="contact-title">
     <Heading number="VII" title="The Summoning" id="contact-title"/>
     <p class="sub">Find me on GitHub.</p>

@@ -1,0 +1,24 @@
+---
+import Realm from '../layouts/Realm.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import {records} from '../catalog';
+const moments=(await records('journey')).sort((a,b)=>a.entry.data.date.localeCompare(b.entry.data.date));
+const date=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'});
+---
+<Realm title="The Chronicle | Kir’s engineering journey" description="Recorded contributions across assessment software, inventory, asset loans and café operations.">
+  <article class="chapter inner">
+    <Breadcrumbs title="Journey"/>
+    <h1>The Chronicle</h1>
+    <p class="lead max-w-prose">A journey through decisions I worked on across shared projects. Dates mark recorded contributions in version history. Each project has a wider history of its own.</p>
+    <ol class="chronicle">
+      {moments.map(({entry:{data},href,title})=><li>
+        <small><time datetime={data.date}>{date.format(new Date(data.date))}</time> · {data.category}</small>
+        <h2>{data.title}</h2>
+        <p>{data.summary}</p>
+        <p class="my-3 italic">{data.skills.join(' · ')}</p>
+        <p>Evidence · {data.evidence}</p>
+        <a class="link" href={href}>{title} →</a>
+      </li>)}
+    </ol>
+  </article>
+</Realm>

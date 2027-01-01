@@ -1,0 +1,44 @@
+[
+  {
+    "id":"submit","status":"published","date":"2026-08-17","category":"Frontend engineering","project":"be-ready",
+    "title":"Capture the learner’s last answer",
+    "summary":"I changed the assessment handoff so the save function receives the answers at the moment of submission. That separated the ordinary save from recovery after a reload.",
+    "skills":["React","State management"],"evidence":"Submission handler and persistence hook"
+  },
+  {
+    "id":"stock","status":"published","date":"2026-08-21","category":"Software architecture","project":"nextock",
+    "title":"Give stock changes one owner",
+    "summary":"I consolidated quantity changes in a shared service. A checkout could now apply the same stock rule as other operations while retaining control of its own transaction.",
+    "skills":["Node.js","SQLite"],"evidence":"Stock service and checkout changes"
+  },
+  {
+    "id":"scope","status":"published","date":"2026-12-14","category":"System analysis","project":"bmn-peminjaman",
+    "title":"Separate visibility from responsibility",
+    "summary":"I contributed changes to administrative checks and document numbering in a shared lending system. An item appearing in a catalog and a person being responsible for it answer two different questions.",
+    "skills":["Business rules","Access control"],"evidence":"Administrative service revisions"
+  },
+  {
+    "id":"checks","status":"published","date":"2026-12-15","category":"Validation","project":"bmn-peminjaman",
+    "title":"Move repeatable checks into review",
+    "summary":"I added tests for the sign-in journey and schema alignment, and configured backend testing and a frontend build in continuous integration.",
+    "skills":["Integration testing","CI"],"evidence":"Test cases and build workflow"
+  },
+  {
+    "id":"cart","status":"published","date":"2026-12-29","category":"Backend engineering","project":"hapiyo",
+    "title":"Read the cart as a whole",
+    "summary":"I batched price and recipe lookups across the cart while preserving the order of inventory updates. The important constraint was that repeated products still contributed their full quantities.",
+    "skills":["Query design","Transactions"],"evidence":"Checkout changes and cart regression test"
+  },
+  {
+    "id":"sessions","status":"published","date":"2027-01-01","category":"Information systems","project":"hapiyo",
+    "title":"Define what belongs in a closing balance",
+    "summary":"I worked on cashier sessions and the tests around them. A payment arriving during close turned a reporting question into a concrete test of two overlapping operations.",
+    "skills":["Reconciliation","Concurrency"],"evidence":"Cash-session service and transaction tests"
+  },
+  {
+    "id":"portfolio","status":"published","date":"2027-01-01","category":"Accessible documentation","project":"portfolio",
+    "title":"Make a workflow readable without its picture",
+    "summary":"I paired portfolio diagrams with ordered descriptions and added navigation checks. That work connects my interest in accessible information systems with the questions raised by the Gema proposal.",
+    "skills":["Semantic HTML","Keyboard navigation"],"evidence":"Portfolio case studies and browser test definitions"
+  }
+]

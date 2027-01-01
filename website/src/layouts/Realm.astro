@@ -8,7 +8,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(home+'profile/gate.webp', Astro.site);
 import {profile as getProfile} from '../catalog';
 const profile = (await getProfile()).data.github;
-const links = [['about/','About'],['#arsenal','Arsenal'],['#craft','Process'],['projects/','Projects'],['#summoning','Contact']];
+const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'],['knowledge/','Knowledge'],['architecture/','Architecture'],['#summoning','Contact']];
 ---
 <!doctype html>
 <html lang="en">

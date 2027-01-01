@@ -1,0 +1,26 @@
+---
+import type {CollectionEntry} from 'astro:content';
+interface Props {data:CollectionEntry<'architecture'>['data']}
+const {data}=Astro.props;
+const x=(i:number)=>150+i%3*330;
+const y=(i:number)=>90+Math.floor(i/3)*216;
+---
+<svg viewBox="0 0 960 396" aria-hidden="true" class="map" text-anchor="middle">
+  <path d="M12 48V12H48M912 12H948V48M12 348V384H48M912 384H948V348" fill="none" stroke="var(--gold)"/>
+  {data.edges.map(([a,b,label])=>{
+    const dx=Math.sign(x(b)-x(a)),dy=Math.sign(y(b)-y(a));
+    const endX=x(b)-dx*108,endY=y(b)-dy*49;
+    return <g fill="var(--light)">
+      <line x1={x(a)} y1={y(a)} x2={endX} y2={endY} stroke="var(--gold)" stroke-width="2"/>
+      <path d="M0 0L-12 -6V6Z" transform={'translate('+endX+' '+endY+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')'}/>
+      <text x={(x(a)+x(b))/2} y={(y(a)+y(b))/2+(dy?5:-10)} font-size="16" stroke="#101522" paint-order="stroke" stroke-width="8">{label}</text>
+    </g>
+  })}
+  {data.nodes.map(([i,type,label])=><g transform={'translate('+x(i)+' '+y(i)+')'}>
+    <path d="M-108 -37L-96 -49H96L108 -37V37L96 49H-96L-108 37Z" fill="var(--mid)" stroke="var(--gold)" stroke-width="2"/>
+    <path d="M-80 -42H80M-80 42H80" stroke="var(--rule)"/>
+    <text y="-11" fill="var(--gold)" font-size="14" letter-spacing="2">{type.toUpperCase()}</text>
+    <text y="20" fill="var(--ivory)" font-size="21" font-family="Georgia,serif">{label}</text>
+  </g>)}
+</svg>
+<style>.map{width:100%;background:radial-gradient(ellipse,var(--twilight),var(--mid) 75%)}</style>

@@ -1,0 +1,13 @@
+---
+import {records} from '../catalog';
+const {project}=Astro.props;
+const links=(await Promise.all((['architecture','knowledge'] as const).map(async section=>
+  (await records(section)).filter(({entry})=>entry.data.project===project).map(({entry})=>({
+    href:import.meta.env.BASE_URL+section+'/'+entry.id+'/',title:entry.data.title,label:section==='architecture'?'Diagram':'Reading'
+  }))
+))).flat().filter(link=>link.href!==Astro.url.pathname);
+---
+{links.length>0 && <aside>
+  <h2>Explore this project</h2>
+  {links.map(link=><div><a class="link" href={link.href}>{link.label} · {link.title} →</a></div>)}
+</aside>}

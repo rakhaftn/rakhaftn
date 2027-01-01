@@ -38,4 +38,26 @@ const focus = defineCollection({
 });
 const principles = defineCollection({loader:file('src/content/principles.json'),schema:item});
 const stages = defineCollection({loader:file('src/content/stages.json'),schema:item});
-export const collections = { projects, profile, technologies, focus, principles, stages };
+const record = z.object({status, title:text, category:text, summary:text, project:text});
+const journey = defineCollection({
+  loader:file('src/content/journey.json'),
+  schema:record.extend({date:z.iso.date(), evidence:text, skills:z.array(text).min(1)}),
+});
+const knowledge = defineCollection({
+  loader:glob({pattern:'*.md', base:'./src/content/knowledge'}),
+  schema:record.extend({kind:text}),
+});
+const slot = z.number().int().min(0).max(5);
+const architecture = defineCollection({
+  loader:glob({pattern:'*.md', base:'./src/content/architecture'}),
+  schema:record.extend({
+    classification:z.enum(['Original verified project artifact','Reconstructed from verified implementation','Proposed architecture']),
+    nodes:z.array(z.tuple([slot,text,text])).min(2).max(6),
+    edges:z.array(z.tuple([slot,slot,text,text])).min(1),
+  }).refine(({nodes,edges})=>{
+    const ids=new Set(nodes.map(([id])=>id));
+    return ids.size===nodes.length && edges.every(([a,b])=>ids.has(a)&&ids.has(b)&&
+      (Math.abs(a-b)===3 || (Math.abs(a-b)===1 && Math.floor(a/3)===Math.floor(b/3))));
+  }, 'Use distinct positions and connect adjacent nodes on the three-column grid'),
+});
+export const collections = { projects, profile, technologies, focus, principles, stages, journey, knowledge, architecture };

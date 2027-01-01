@@ -1,0 +1,61 @@
+---
+import Diagram from './Diagram.astro';
+import type {CollectionEntry} from "astro:content";
+interface Props {data:CollectionEntry<"architecture">["data"]}
+const {data}=Astro.props;
+---
+<figure id="viewer">
+  <div hidden id="buttons">
+    <button id="minus" aria-label="Zoom out">−</button>
+    <button id="plus" aria-label="Zoom in">+</button>
+    <button id="size">Full size</button>
+    <button id="fit">Reset</button>
+    <button id="expand">Fullscreen</button>
+    <output>Fit</output>
+  </div>
+  <div tabindex="0" role="region" aria-label="Diagram. Use arrow keys to pan when enlarged." id="pan">
+    <div id="sheet"><Diagram data={data}/></div>
+  </div>
+  <figcaption>Boxes identify roles or elements. Arrows show {data.category==='Entity relationships'?'how many target records can relate to each source':'the direction of each step'}. Scroll or use arrow keys to pan. A text version follows.</figcaption>
+</figure>
+<style>
+  figure{background:var(--mid);border:1px solid var(--rule);padding:10px}
+  #buttons:not([hidden]){display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  button{border:1px solid var(--rule);min-height:44px;min-width:44px;padding:0 10px;color:var(--light)}
+  button:hover{background:var(--twilight)}
+  output{margin-left:auto}
+  #pan{overflow:auto;max-height:65dvh;scroll-behavior:auto}
+  #pan:focus-visible{outline-offset:0}
+  figcaption{padding:12px;color:var(--silver)}
+  figure:fullscreen{overflow:auto}
+</style>
+<script>
+  const pan=document.getElementById('pan')!;
+  const sheet=document.getElementById('sheet')!;
+  const viewer=document.getElementById('viewer')!;
+  const buttons=document.getElementById('buttons')!;
+  const expand=document.getElementById('expand')!;
+  buttons.hidden=false;
+  function resize(width?:number){
+    const centerX=(pan.scrollLeft+pan.clientWidth/2)/sheet.clientWidth;
+    const centerY=(pan.scrollTop+pan.clientHeight/2)/sheet.clientHeight;
+    sheet.style.width=width ? Math.min(2880,Math.max(240,width))+'px' : '';
+    pan.scrollTo(centerX*sheet.clientWidth-pan.clientWidth/2,centerY*sheet.clientHeight-pan.clientHeight/2);
+    buttons.querySelector('output')!.value=width ? Math.round(sheet.clientWidth/9.6)+'%' : 'Fit';
+  }
+  document.getElementById('plus')!.onclick=()=>resize(sheet.clientWidth*1.4);
+  document.getElementById('minus')!.onclick=()=>resize(sheet.clientWidth/1.4);
+  document.getElementById('size')!.onclick=()=>{resize(960);pan.scrollTo(0,0)};
+  document.getElementById('fit')!.onclick=()=>resize();
+  expand.hidden=!document.fullscreenEnabled;
+  expand.onclick=async()=>{
+    try{
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await viewer.requestFullscreen();
+    }catch{buttons.querySelector('output')!.value='Fullscreen unavailable'}
+  };
+  document.addEventListener('fullscreenchange',()=>{
+    expand.textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen';
+    expand.focus();
+  });
+</script>

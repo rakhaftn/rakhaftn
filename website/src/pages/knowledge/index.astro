@@ -1,0 +1,20 @@
+---
+import Realm from '../../layouts/Realm.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import {records} from '../../catalog';
+const items=await records('knowledge');
+---
+<Realm title="The Scholar’s Tome | Kir · Knowledge" description="Engineering notes and proposed research on how people interpret software and the records it keeps.">
+  <article class="chapter inner">
+    <Breadcrumbs title="Knowledge"/>
+    <h1>The Scholar’s Tome</h1>
+    <p class="lead max-w-prose">Engineering notes and proposed research on how people interpret software and the records it keeps.</p>
+    {items.map(({entry:{id,data},title})=><a class="folio shelf" href={import.meta.env.BASE_URL+'knowledge/'+id+'/'}>
+      <div><small>{title} · {data.category}</small>
+        <h2>{data.title}</h2>
+        <p>{data.summary}</p>
+      </div>
+      <span>{data.kind} →</span>
+    </a>)}
+  </article>
+</Realm>
