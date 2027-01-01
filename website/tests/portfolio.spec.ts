@@ -74,3 +74,21 @@ test('archive controls and reading paths',async({page})=>{
   await page.locator('.crumbs').getByText('Knowledge').click();
   await expect(page.locator('.shelf')).toHaveCount(3);
 });
+
+test('navigation remains available without scripts', async ({browser,baseURL})=>{
+  const page=await browser.newPage({baseURL,javaScriptEnabled:false,viewport:{width:320,height:640}});
+  await page.goto('./about/');
+  await expect(page.locator('#navigation')).toBeVisible();
+  await page.locator('#navigation a[href$="/projects/"]').click();
+  await expect(page.locator('h1')).toHaveText('The Expeditions');
+  await page.close();
+});
+
+test('landscape menu keeps the final link in reach',async({page})=>{
+  await page.setViewportSize({width:667,height:320});
+  await page.goto('./');
+  await page.locator('.menu').click();
+  const last=page.locator('#navigation a').last();
+  await last.focus();
+  await expect(last).toBeInViewport({ratio:1});
+});

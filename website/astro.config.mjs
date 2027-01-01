@@ -8,5 +8,8 @@ export default defineConfig({
   base: '/rakhaftn/',
   trailingSlash: 'always',
   integrations: [sitemap()],
-  vite: { plugins: [tailwind()] },
+  vite: {
+    plugins: [tailwind()],
+    build: { rolldownOptions: { output: { comments: { legal: true } } } },
+  },
 });

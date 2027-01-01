@@ -24,3 +24,6 @@ for (const [,group,name] of readFileSync('../README.md','utf8').matchAll(/src="a
   write(name + '.svg', group === 'arsenal' ? art :
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72">' + art + '</svg>');
 }
+for (const name of ['tailwindcss', 'astro']) {
+  copyFileSync('node_modules/' + name + '/LICENSE', out + name + '.txt');
+}

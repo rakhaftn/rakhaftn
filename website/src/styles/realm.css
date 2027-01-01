@@ -22,7 +22,7 @@ nav a:hover,.link:hover,summary:hover {color:var(--light)}
 .motion {gap:.5rem;font-size:.8rem;color:var(--gold)}
 select {min-height:44px;background:transparent;color:var(--ivory);padding-inline:.2rem}
 option {background:var(--mid)}
-.menu,.motion:has(:disabled) {display:none}
+.menu {display:none}
 .hero {min-height:max(100svh,690px);padding:115px 5% 95px;background:#100f1c}
 .landscape,.mist,canvas,.hero::after {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .landscape {object-fit:cover;z-index:-4;object-position:50% 40%}
@@ -104,9 +104,9 @@ footer p {margin-bottom:1.3rem;text-shadow:0 2px 9px black}
   .motion {font-size:.78rem;gap:.2rem}
   select {font-size:.9rem}
   .menu {display:block}
-  .mast nav {position:absolute;top:100%;right:4vw;flex-direction:column;gap:0;background:var(--mid);border:1px solid var(--gold);padding:10px 24px}
+  .mast nav {position:absolute;top:100%;max-height:calc(100dvh - 80px);overflow:auto;right:4vw;flex-direction:column;gap:0;background:var(--mid);border:1px solid var(--gold);padding:10px 24px}
   .mast nav a {min-width:140px}
-  .mast:not(:has(.menu[aria-expanded=true])) nav {display:none}
+  .mast:has(.menu[aria-expanded=false]) nav {display:none}
   .steps {display:block;padding:0}
   .steps::before {inset:30px auto 30px 31px;width:1px;height:auto}
   summary {flex-direction:row;gap:1rem;min-height:82px;padding:0}
@@ -152,11 +152,14 @@ footer p {margin-bottom:1.3rem;text-shadow:0 2px 9px black}
 @keyframes metal {17%,76%{filter:brightness(1.23) drop-shadow(0 1px 15px #ffd87580)}45%,58%{filter:brightness(1)}}
 @keyframes haze {0%,100%{opacity:.35}45%{opacity:1;transform:scale(1.08)}}
 @keyframes read {from {opacity:.65;translate:0 5px}}
-@media(max-width:950px) {
+@media (scripting:none) {
+  .motion {display:none}
+}
+@media(max-width:950px) and (scripting:none) {
   .mast:has(select:disabled) .menu {display:none}
-  .mast:has(select:disabled) nav {display:flex;flex-flow:row wrap;justify-content:center;right:0;width:100%;padding:0;gap:0 1rem}
+  .mast:has(select:disabled) {position:relative;flex-wrap:wrap}
+  .mast:has(select:disabled) #navigation {position:static;display:flex;flex-flow:row wrap;justify-content:center;right:0;width:100%;padding:0;gap:0 1rem}
   .mast:has(select:disabled) nav a {min-width:auto}
-  body:has(select:disabled) .hero {padding-top:200px}
 }
 @media(min-width:951px) and (max-width:1240px){
   .tools {max-width:680px;margin:auto}
