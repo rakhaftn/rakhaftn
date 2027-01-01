@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 148" font-family="Georgia,serif" fill="#C6AC73">
+<rect width="418" height="148" fill="#0D1117"/>
+<path d="M4 16L16 4H402L414 16V132L402 144H16L4 132Z" fill="#101522" stroke="#A99B7C"/>
+<path d="M9 29V9H29 M389 139H409V119 M82 19V129" stroke="#A99B7C" fill="none"/>
+<path d="M176 4H242 M176 144H242" stroke="#C6AC73"/>
+<path d="M201 4L209 0L217 4L209 8Z M201 144L209 140L217 144L209 148Z"/>
+<g transform="translate(45 54)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
+<circle r="29" fill="#1B2030" stroke="#9189BE" stroke-width=".8"/>
+<path d="M0 -34L4 -29 0 -24 -4 -29Z M0 34L4 29 0 24 -4 29Z" fill="#C6AC73"/>
+<path d="M-21 0Q0 -24 21 0Q0 24 -21 0Z M0 -9A9 9 0 1 0 .1 -9 M0 -5L3 0 0 5 -3 0Z"/>
+</g>
+<text x="45" y="122" font-size="27" text-anchor="middle">01</text>
+<text x="94" y="39" font-size="23" letter-spacing="2">UNDERSTAND</text>
+<text x="94" y="72" font-size="20" fill="#D8DCE5">Analyze requirements, identify<tspan x="94" dy="25">problems, and understand the</tspan><tspan x="94" dy="25">people behind the system.</tspan></text>
+</svg>

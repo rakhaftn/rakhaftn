@@ -33,7 +33,11 @@ I enjoy turning complex problems into structured, reliable, and meaningful syste
 <p align="center"><em>Every system begins with understanding.</em></p>
 
 <p align="center">
-<img src="assets/craft.svg" width="560" alt="01 — UNDERSTAND. Analyze requirements, identify problems, and understand the people behind the system. 02 — ARCHITECT. Design clear structures, reliable data flows, and maintainable solutions. 03 — BUILD. Develop incrementally with simplicity, purpose, and precision. 04 — VALIDATE. Test assumptions, verify behavior, and refine what does not work. 05 — EVOLVE. Document decisions, reduce complexity, and continuously improve.">
+<img src="assets/craft/understand.svg" width="418" alt="01 — UNDERSTAND. Analyze requirements, identify problems, and understand the people behind the system.">
+<img src="assets/craft/architect.svg" width="418" alt="02 — ARCHITECT. Design clear structures, reliable data flows, and maintainable solutions.">
+<img src="assets/craft/build.svg" width="418" alt="03 — BUILD. Develop incrementally with simplicity, purpose, and precision.">
+<img src="assets/craft/validate.svg" width="418" alt="04 — VALIDATE. Test assumptions, verify behavior, and refine what does not work.">
+<img src="assets/craft/evolve.svg" width="418" alt="05 — EVOLVE. Document decisions, reduce complexity, and continuously improve.">
 </p>
 
 <img src="assets/section-4.svg" alt="IV — The Architect's Creed" width="100%">
