@@ -1,27 +1,6 @@
 <svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" font-family="Georgia,serif" fill="#C6AC73">
 <path d="M1 15L15 1H345L359 15V151L345 165H15L1 151Z" fill="#101522" stroke="#A99B7C"/>
 <path d="M7 39V7H39M321 7H353V39M7 127V159H39M321 159H353V127M40 48H135L142 44 149 48 142 52 135 48M320 48H225L218 44 211 48 218 52 225 48" stroke="#C6AC73" fill="none"/>
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  :root:not(:target) .fx {display:inline}
-  .ray {animation:sweep 4.5s linear -3.12s infinite}
-  @keyframes sweep {80%,100%{transform:translateX(540.0px)}}
-  .rim {animation:travel 5s linear -3.12s infinite}
-  @keyframes travel {to{stroke-dashoffset:-100}}
-  :root:not(:target) g[transform] {animation:blaze 4.5s ease-in-out -3.12s infinite}
-  @keyframes blaze {35%{filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
-  :root:not(:target) > path:first-of-type {animation:forge 4.5s ease-in-out -3.12s infinite}
-  @keyframes forge {35%{stroke:#FFD875;stroke-width:2}75%{stroke:#8A6A32}}
-}
-</style>
-<g class="fx" display="none">
-<linearGradient id="beam" x2="1" y2="0" gradientTransform="matrix(.74 0 -.26 1 .26 0)">
-<stop stop-color="#D4AF37" stop-opacity="0"/><stop offset=".42" stop-color="#FFD875" stop-opacity=".17"/>
-<stop offset=".5" stop-color="#FFF4D0" stop-opacity=".32"/><stop offset=".59" stop-color="#FFE7A3" stop-opacity=".11"/><stop offset="1" stop-color="#8A6A32" stop-opacity="0"/>
-</linearGradient>
-<rect class="ray" x="-180" width="180" height="166" fill="url(#beam)"/>
-<path class="rim" d="M1 15L15 1H345L359 15V151L345 165H15L1 151Z" fill="none" pathLength="100" stroke="#FFE7A3" stroke-width="2" stroke-dasharray="13 1 2 34" style="filter:drop-shadow(0 0 4px #FFD875)"/>
-</g>
 <g transform="translate(180 48)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
 <circle r="29" fill="#1B2030" stroke="#9189BE" stroke-width=".8"/>
 <path d="M0 -34L4 -29 0 -24 -4 -29Z M0 34L4 29 0 24 -4 29Z" fill="#C6AC73"/>
@@ -30,4 +9,12 @@
 <g text-anchor="middle">
 <text x="180" y="109" font-size="18" letter-spacing=".5">AI-AUGMENTED ENGINEERING</text>
 <text x="180" y="138" font-size="17" fill="#D8DCE5">Amplify capability, preserve judgment.</text>
-</g></svg>
+</g><style>
+@media (prefers-reduced-motion: no-preference) {
+  :root:not(:target) > g[transform] {animation:radiance 18s cubic-bezier(.33,0,.22,1) -9s infinite}
+  @keyframes radiance {0%,8%,29%,52%,100% {filter:none} 4%,39% {filter:brightness(1.45) drop-shadow(0 0 5px #D4AF37)}}
+  :root:not(:target) > path:first-of-type {animation:gold 18s cubic-bezier(.33,0,.22,1) -9s infinite}
+  @keyframes gold {0%,8%,29%,52%,100% {stroke:#A99B7C;stroke-width:1} 4%,39% {stroke:#FFD875;stroke-width:2}}
+}
+</style>
+</svg>
