@@ -17,7 +17,9 @@ for (const width of [320,390,768,1024,1440,1920]) {
     await expect(page.locator('.projects article')).toHaveCount(4);
     expect(await page.evaluate(()=>[...document.links].filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).length)).toBe(0);
     if(width<951) await page.getByRole('button',{name:'Menu'}).click();
-    await page.getByRole('link',{name:'Process'}).click();
+    await page.getByRole('link',{name:'Journey',exact:true}).click();
+    await expect(page.locator('.chronicle')).toBeVisible();
+    await page.goto('./#craft');
     await page.locator('.steps summary').nth(2).press('Enter');
     await expect(page.locator('.steps details[open] p')).toContainText('incrementally');
     expect(errors).toEqual([]);
@@ -53,4 +55,22 @@ test('catalog, direct refresh, breadcrumbs and supporting detail', async ({page}
     await page.locator(selector+' summary').first().press('Enter');
     await expect(page.locator(selector+' details[open] p').first()).toBeVisible();
   }
+});
+
+test('archive controls and reading paths',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('./architecture/');
+  await page.locator('a[href$="/architecture/checkout/"]').click();
+  await page.reload();
+  await page.getByText('Full size',{exact:true}).press('Enter');
+  const pan=page.locator('#pan');
+  await expect(page.locator('output')).toHaveText('100%');
+
+  await pan.press('ArrowRight');
+  await expect.poll(()=>pan.evaluate(p=>p.scrollLeft)).toBeGreaterThan(0);
+  await page.getByRole('button',{name:'Reset'}).press('Enter');
+  await expect.poll(()=>pan.evaluate(p=>p.scrollWidth-p.clientWidth)).toBe(0);
+  await page.locator('a[href$="/knowledge/closing/"]').click();
+  await page.locator('.crumbs').getByText('Knowledge').click();
+  await expect(page.locator('.shelf')).toHaveCount(3);
 });
