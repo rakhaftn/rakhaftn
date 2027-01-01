@@ -1,0 +1,42 @@
+[
+  {
+    "id": "understand",
+    "order": 1,
+    "status": "published",
+    "title": "Understand",
+    "summary": "Analyze requirements, identify problems, and understand the people behind the system.",
+    "detail": "Map the actors and write a testable requirement. Hapiyo’s specification separates a sale from a cancellation, so each needs its own stock and payment rules."
+  },
+  {
+    "id": "architect",
+    "order": 2,
+    "status": "published",
+    "title": "Architect",
+    "summary": "Design clear structures, reliable data flows, and maintainable solutions.",
+    "detail": "Sketch the data flow and decide who owns the transaction. In Nextock, the sale controls the commit while the shared service changes stock."
+  },
+  {
+    "id": "build",
+    "order": 3,
+    "status": "published",
+    "title": "Build",
+    "summary": "Develop incrementally with simplicity, purpose, and precision.",
+    "detail": "Deliver one complete path before handling recovery. In BE-READY, the submit handler passes the final answers directly to the save function."
+  },
+  {
+    "id": "validate",
+    "order": 4,
+    "status": "published",
+    "title": "Validate",
+    "summary": "Test assumptions, verify behavior, and refine what does not work.",
+    "detail": "Turn a failure scenario into a regression test. Hapiyo’s checkout suite races a sale against closing and checks the resulting cash count."
+  },
+  {
+    "id": "evolve",
+    "order": 5,
+    "status": "published",
+    "title": "Evolve",
+    "summary": "Document decisions, reduce complexity, and continuously improve.",
+    "detail": "Make a useful check repeatable. For BMN, I added a workflow to run backend tests and build the frontend so later changes get the same review."
+  }
+]

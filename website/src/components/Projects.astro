@@ -1,0 +1,21 @@
+---
+import { published, projectPath } from '../catalog';
+interface Props { featured?:boolean }
+const {featured=false}=Astro.props;
+const projects=(await published('projects')).filter(p=>!featured || p.data.featured)
+  .sort((a,b)=>Number(b.data.caseStudy)-Number(a.data.caseStudy)||a.id.localeCompare(b.id));
+const Title=featured?'h3':'h2';
+---
+<div class="projects grid md:grid-cols-2 gap-7">
+  {projects.map(({id,data})=><article class="lit" id={id}>
+    {data.cover && <img loading="lazy" src={import.meta.env.BASE_URL+'covers/'+id+'.svg'} width="420" height="132" alt=""/>}
+    <div>
+      <small>{data.category} · {data.stage}</small>
+      <Title>{data.title}</Title>
+      <p>{data.summary}</p>
+      <ul class="flex flex-wrap gap-4">{data.stack.map(tool=><li>{tool}</li>)}</ul>
+      {data.caseStudy && <a class="link" href={projectPath(id,true)}>Read {data.title} study →</a>}
+      {data.repository && <a class="link" href={data.repository}>Public repository ↗</a>}
+    </div>
+  </article>)}
+</div>

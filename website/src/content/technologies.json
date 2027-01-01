@@ -1,0 +1,110 @@
+[
+  {
+    "id": "rust",
+    "status": "published",
+    "title": "Rust",
+    "category": "Programming languages",
+    "summary": "Express request and error states through explicit types.",
+    "detail": "The AI Central overview pairs Rust with Axum for an AI gateway. I’m studying how to distinguish a rejected request from a provider failure in the type system.",
+    "project": "ai-central",
+    "order": 1
+  },
+  {
+    "id": "typescript",
+    "status": "published",
+    "title": "TypeScript",
+    "category": "Programming languages",
+    "summary": "Make the shape of submitted data visible at the call site.",
+    "detail": "BE-READY’s submission code takes a record of question identifiers and answers. Passing that record directly makes the source of the final result easier to trace.",
+    "project": "be-ready",
+    "order": 2
+  },
+  {
+    "id": "python",
+    "status": "published",
+    "title": "Python",
+    "category": "Programming languages",
+    "summary": "Automate repeatable data checks and reporting.",
+    "detail": "An earlier version of my GitHub profile used Python to validate a calendar of dated counts before generating SVG statistics. It rejected incomplete input. The profile has since retired those statistics.",
+    "order": 3
+  },
+  {
+    "id": "react",
+    "status": "published",
+    "title": "React",
+    "category": "Frontend engineering",
+    "summary": "Keep an interface in sync with the choices a person makes.",
+    "detail": "In BE-READY, the submission handler takes a snapshot of the current choices. A React hook handles recovery separately so the normal save doesn’t depend on a later render.",
+    "project": "be-ready",
+    "order": 4
+  },
+  {
+    "id": "nextjs",
+    "status": "published",
+    "title": "Next.js",
+    "category": "Frontend engineering",
+    "summary": "Organize pages around the steps of a user journey.",
+    "detail": "BE-READY separates lessons, the assessment, challenges and results into routes. This gives each activity its own navigation target while sharing the same layout.",
+    "project": "be-ready",
+    "order": 5
+  },
+  {
+    "id": "nodejs",
+    "status": "published",
+    "title": "Node.js",
+    "category": "Backend engineering",
+    "summary": "Run request handling and business logic on the server.",
+    "detail": "Nextock uses Express on Node.js. Its stock service receives the active database transaction so a sale and the stock change can succeed or fail together.",
+    "project": "nextock",
+    "order": 6
+  },
+  {
+    "id": "postgresql",
+    "status": "published",
+    "title": "PostgreSQL",
+    "category": "Database and storage",
+    "summary": "Keep related business records consistent.",
+    "detail": "Hapiyo uses PostgreSQL through Prisma. Checkout groups payment records and recipe deductions in a transaction, giving the operation one commit boundary.",
+    "project": "hapiyo",
+    "order": 7
+  },
+  {
+    "id": "redis",
+    "status": "published",
+    "title": "Redis",
+    "category": "Database and storage",
+    "summary": "Support short-lived work outside the main relational store.",
+    "detail": "Hapiyo’s Compose setup includes Redis alongside PostgreSQL. Its design assigns Redis a role in queued work. My next question is how a worker can retry safely without repeating an external action.",
+    "project": "hapiyo",
+    "order": 8
+  },
+  {
+    "id": "docker",
+    "status": "published",
+    "title": "Docker",
+    "category": "Infrastructure and development tools",
+    "summary": "Reproduce supporting services for development and testing.",
+    "detail": "Hapiyo defines a separate PostgreSQL test service with Docker Compose. That separation lets a test suite exercise writes without relying on the everyday development database.",
+    "project": "hapiyo",
+    "order": 9
+  },
+  {
+    "id": "linux",
+    "status": "published",
+    "title": "Linux",
+    "category": "Infrastructure and development tools",
+    "summary": "Provide a consistent environment for automated checks.",
+    "detail": "The BMN continuous integration workflow runs backend tests and a frontend build on Ubuntu runners. Each job starts with a clean environment.",
+    "project": "bmn-peminjaman",
+    "order": 10
+  },
+  {
+    "id": "git",
+    "status": "published",
+    "title": "Git",
+    "category": "Infrastructure and development tools",
+    "summary": "Keep changes reviewable and recover earlier decisions.",
+    "detail": "I recovered this profile’s preferred animation baseline from Git history, compared the revisions and committed a narrower change without rewriting history.",
+    "order": 11
+  }
+]

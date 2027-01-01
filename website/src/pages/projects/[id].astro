@@ -1,0 +1,43 @@
+---
+import {render,type CollectionEntry} from 'astro:content';
+import Realm from '../../layouts/Realm.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import {published,projectPath} from '../../catalog';
+
+export async function getStaticPaths() {
+  const entries=await published('projects');
+  return entries.filter(p=>p.data.caseStudy).map(project=>{
+    if(!project.body?.trim()) throw Error('Missing case study: '+project.id);
+    const related=entries.find(p=>p.id===project.data.related);
+    return {params:{id:project.id},props:{project,related}};
+  });
+}
+interface Props {project:CollectionEntry<'projects'>;related?:CollectionEntry<'projects'>}
+const {project,related}=Astro.props;
+const {data}=project;
+const {Content}=await render(project);
+---
+<Realm title={data.title+' | KIR — Projects'} description={data.summary}>
+  <article class="chapter inner study">
+    <Breadcrumbs title={data.title} project/>
+    <small>{data.category} · {data.stage}</small>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.summary}</p>
+    <ul class="stack flex flex-wrap gap-4">{data.stack.map(tool=><li>{tool}</li>)}</ul>
+    {data.flow && <figure class="flow">
+      <ol>{data.flow.map((label,i)=><li>
+        {i>0 && <svg aria-hidden="true" viewBox="0 0 40 18" width="40" height="18">
+          <path d="M0 9H38L28 2M38 9L28 16" stroke="currentColor" fill="none"/>
+        </svg>}
+        {label}
+      </li>)}</ol>
+      <figcaption>{data.caption}</figcaption>
+    </figure>}
+    <Content/>
+    {data.repository && <a class="link" href={data.repository}>Public repository ↗</a>}
+    <aside class="related flex flex-wrap justify-between">
+      <a class="link" href={import.meta.env.BASE_URL+'projects/'}>← All projects</a>
+      {related && <a class="link" href={projectPath(related.id,related.data.caseStudy)}>Related · {related.data.title} →</a>}
+    </aside>
+  </article>
+</Realm>

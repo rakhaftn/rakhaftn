@@ -6,8 +6,9 @@ const {title,description} = Astro.props;
 const home = import.meta.env.BASE_URL;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(home+'profile/gate.webp', Astro.site);
-const profile = 'https://github.com/rakhaftn';
-const links = [['wanderer','About'],['arsenal','Arsenal'],['craft','Process'],['expeditions','Projects'],['summoning','Contact']];
+import {profile as getProfile} from '../catalog';
+const profile = (await getProfile()).data.github;
+const links = [['about/','About'],['#arsenal','Arsenal'],['#craft','Process'],['projects/','Projects'],['#summoning','Contact']];
 ---
 <!doctype html>
 <html lang="en">
@@ -25,7 +26,7 @@ const links = [['wanderer','About'],['arsenal','Arsenal'],['craft','Process'],['
   <meta property="og:type" content="website"/>
   <meta property="og:url" content={url}/>
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
-    '@context':'https://schema.org','@type':'ProfilePage',url,
+    '@context':'https://schema.org','@type':url.pathname===home || url.pathname===home+'about/'?'ProfilePage':'WebPage',url,
     mainEntity:{'@type':'Person',name:'Kir',url:new URL(home,Astro.site),sameAs:[profile]}
   }).replaceAll('<','\\u003c')}/>
 </head>
@@ -34,7 +35,7 @@ const links = [['wanderer','About'],['arsenal','Arsenal'],['craft','Process'],['
   <header class="mast flex items-center justify-between">
     <a class="brand" href={home} aria-label="Kir home"><span aria-hidden="true">✧</span> Kir.</a>
     <nav id="navigation" aria-label="Main">
-      {links.map(([id,label])=><a href={home+'#'+id}>{label}</a>)}
+      {links.map(([id,label])=><a href={home+id}>{label}</a>)}
     </nav>
     <div class="flex items-center gap-4">
       <label class="motion">Motion

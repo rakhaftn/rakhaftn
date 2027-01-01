@@ -1,0 +1,14 @@
+---
+import Realm from '../../layouts/Realm.astro';
+import Projects from '../../components/Projects.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+---
+<Realm title="Projects | KIR — The Expeditions" description="Engineering case studies on checkout, inventory, asset lending and disaster preparedness, plus a research design for accessible diagrams.">
+  <div class="chapter inner">
+    <Breadcrumbs title="Projects"/>
+    <h1>The Expeditions</h1>
+    <p class="lead">Explore software implementations and research proposals. The landscapes are concept illustrations.</p>
+    <Projects/>
+    <a class="link" href={import.meta.env.BASE_URL+'#expeditions'}>← Back to the portfolio</a>
+  </div>
+</Realm>

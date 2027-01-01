@@ -1,0 +1,68 @@
+[
+  {
+    "id": "analysis",
+    "status": "published",
+    "icon": "understand",
+    "title": "System Analysis",
+    "summary": "Define who can make a decision and what changes when they do.",
+    "detail": "BMN separates a request to return an item from confirmation that it arrived. Mapping those steps identifies who can close the loan and when availability can change.",
+    "next": "I’m developing clearer acceptance criteria for exceptions such as a rejected request.",
+    "project": "bmn-peminjaman",
+    "order": 1
+  },
+  {
+    "id": "architecture",
+    "status": "published",
+    "icon": "architect",
+    "title": "Software Architecture",
+    "summary": "Give each business rule one owner and each operation a clear boundary.",
+    "detail": "In Nextock I moved stock changes into a shared service. The caller owns the transaction because only it knows which other records must change with the stock.",
+    "next": "I’m exploring how to test those boundaries when several workflows share one service.",
+    "project": "nextock",
+    "order": 2
+  },
+  {
+    "id": "backend",
+    "status": "published",
+    "icon": "build",
+    "title": "Backend Engineering",
+    "summary": "Protect the outcome when two requests arrive together.",
+    "detail": "Hapiyo’s cash-session tests cover a sale arriving while the register closes. A successful payment needs to appear in the count even when the requests overlap.",
+    "next": "I’m studying how to make retries safe when a client loses the first response.",
+    "project": "hapiyo",
+    "order": 3
+  },
+  {
+    "id": "data",
+    "status": "published",
+    "icon": "systems",
+    "title": "Data Engineering",
+    "summary": "Trace a reported number back to the events and definitions behind it.",
+    "detail": "A register total and total revenue answer different questions. Hapiyo distinguishes cash from non-cash payments when reconciling the drawer.",
+    "next": "I’m learning to design reconciliation checks that explain a discrepancy down to the contributing records.",
+    "project": "hapiyo",
+    "order": 4
+  },
+  {
+    "id": "ai",
+    "status": "published",
+    "icon": "judgment",
+    "title": "Artificial Intelligence",
+    "summary": "Separate what a model infers from what a system can verify.",
+    "detail": "Gema proposes extracting boxes and arrows from a slide. A reviewer would check the connections before a graph traversal answers a learner’s question.",
+    "next": "I’m interested in measuring errors in edge direction separately from errors in text recognition.",
+    "project": "gema",
+    "order": 5
+  },
+  {
+    "id": "access",
+    "status": "published",
+    "icon": "learning",
+    "title": "Accessible Technology",
+    "summary": "Preserve meaning when someone navigates without seeing the layout.",
+    "detail": "A paragraph can list all the boxes in a flowchart and still lose the branches. Gema explores following each outgoing connection with a screen reader.",
+    "next": "I want to evaluate whether a learner can retrace a branch and return to the decision point without losing context.",
+    "project": "gema",
+    "order": 6
+  }
+]

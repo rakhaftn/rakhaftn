@@ -1,0 +1,50 @@
+[
+  {
+    "id": "systems",
+    "status": "published",
+    "title": "Systems First",
+    "summary": "Understand before implementing.",
+    "detail": "A return request records intent. BMN keeps confirmation separate because an item can still be with the borrower.",
+    "order": 1
+  },
+  {
+    "id": "simplicity",
+    "status": "published",
+    "title": "Simplicity Over Complexity",
+    "summary": "Build what matters. Remove what doesn't.",
+    "detail": "Four handlers can drift apart when each calculates stock differently. I moved the shared rule into one service in Nextock.",
+    "order": 2
+  },
+  {
+    "id": "judgment",
+    "status": "published",
+    "title": "AI-Augmented Engineering",
+    "summary": "Amplify capability, preserve judgment.",
+    "detail": "An arrow reversed by a model changes the meaning of a diagram. Gema’s proposal puts a human check before the graph reaches a learner.",
+    "order": 3
+  },
+  {
+    "id": "evidence",
+    "status": "published",
+    "title": "Evidence Over Assumptions",
+    "summary": "Verify before declaring success.",
+    "detail": "A successful build says little about a cashier’s balance. Hapiyo has a separate test for a payment arriving during close.",
+    "order": 4
+  },
+  {
+    "id": "learning",
+    "status": "published",
+    "title": "Continuous Learning",
+    "summary": "Question, explore, and refine.",
+    "detail": "A save triggered by a completed screen can read an older answer. In BE-READY, I traced the value back to the submit action and changed where the snapshot is taken.",
+    "order": 5
+  },
+  {
+    "id": "endurance",
+    "status": "published",
+    "title": "Build to Endure",
+    "summary": "Design for reliability and longevity.",
+    "detail": "A schema change can leave application code and storage out of step. In BMN, I added a check that compares the two when a test database is available.",
+    "order": 6
+  }
+]
