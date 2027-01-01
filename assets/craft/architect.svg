@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 148" font-family="Georgia,serif" fill="#C6AC73">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 418 148" font-family="Georgia,serif" fill="#C6AC73">
 <rect width="418" height="148" fill="#0D1117"/>
 <path d="M4 16L16 4H402L414 16V132L402 144H16L4 132Z" fill="#101522" stroke="#A99B7C"/>
 <path d="M9 29V9H29 M389 139H409V119 M82 19V129" stroke="#A99B7C" fill="none"/>
@@ -12,4 +12,15 @@
 <text x="45" y="122" font-size="27" text-anchor="middle">02</text>
 <text x="94" y="39" font-size="23" letter-spacing="2">ARCHITECT</text>
 <text x="94" y="72" font-size="20" fill="#D8DCE5">Design clear structures,<tspan x="94" dy="25">reliable data flows, and</tspan><tspan x="94" dy="25">maintainable solutions.</tspan></text>
+<style>
+:root:target * {animation:none!important}
+@media (prefers-reduced-motion: no-preference) {
+  :root > path:first-of-type {animation: edge 8s ease-in-out -0.11s infinite}
+  @keyframes edge {50% {stroke:#F0CE86;stroke-width:1.6}}
+  g[transform] {animation: shine 9s ease-in-out -0.11s infinite}
+  @keyframes shine {50% {filter:brightness(1.2) drop-shadow(0 0 3px #C6AC7399)}}
+  :root > path:nth-of-type(4) {animation: gem 7s ease-in-out -0.11s infinite}
+  @keyframes gem {50% {fill:#FFE4A0;filter:drop-shadow(0 0 4px #FFC260)}}
+}
+</style>
 </svg>

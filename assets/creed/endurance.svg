@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" font-family="Georgia,serif" fill="#C6AC73">
+<svg id="still" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" font-family="Georgia,serif" fill="#C6AC73">
 <path d="M1 15L15 1H345L359 15V151L345 165H15L1 151Z" fill="#101522" stroke="#A99B7C"/>
 <path d="M7 39V7H39M321 7H353V39M7 127V159H39M321 159H353V127M40 48H135L142 44 149 48 142 52 135 48M320 48H225L218 44 211 48 218 52 225 48" stroke="#C6AC73" fill="none"/>
 <g transform="translate(180 48)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
@@ -9,4 +9,13 @@
 <g text-anchor="middle">
 <text x="180" y="109" font-size="18" letter-spacing=".5">BUILD TO ENDURE</text>
 <text x="180" y="138" font-size="17" fill="#D8DCE5">Design for reliability and longevity.</text>
-</g></svg>
+</g><style>
+:root:target * {animation:none!important}
+@media (prefers-reduced-motion: no-preference) {
+  :root > path:first-of-type {animation: edge 8s ease-in-out -1.41s infinite}
+  @keyframes edge {50% {stroke:#F0CE86;stroke-width:1.6}}
+  g[transform] {animation: shine 9s ease-in-out -1.41s infinite}
+  @keyframes shine {50% {filter:brightness(1.2) drop-shadow(0 0 3px #C6AC7399)}}
+}
+</style>
+</svg>
