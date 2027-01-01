@@ -1,6 +1,49 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+// Runs in the page. Keep the live DOM for local anchors and read each linked page once.
+async function brokenFragments() {
+  const route = (url: URL) => url.pathname.replace(/\/$/, '') + url.search;
+  const pages = new Map([[route(new URL(location.href)), document]]);
+  const broken: string[] = [];
+  for (const link of document.links) {
+    const url = new URL(link.href);
+    if (!url.hash || !['http:', 'https:'].includes(url.protocol) || url.origin !== location.origin) continue;
+
+    const key = route(url);
+    let target = pages.get(key);
+    if (!target) {
+      url.hash = '';
+      const response = await fetch(url);
+      if (!response.ok || route(new URL(response.url)) !== key) {
+        broken.push(link.href);
+        continue;
+      }
+      target = new DOMParser().parseFromString(await response.text(), 'text/html');
+      pages.set(key, target);
+    }
+    if (!target.getElementById(decodeURIComponent(link.hash.slice(1)))) broken.push(link.href);
+  }
+  return broken;
+}
+
+test('fragment IDs belong to their destination document', async ({page})=>{
+  await page.goto('./');
+  await page.evaluate(()=>{
+    document.body.insertAdjacentHTML('beforeend', `
+      <a href="#ma%69n">Valid here</a>
+      <a href="./about/#%72ust">Valid on About</a>
+      <a href="#rust">Missing here</a>
+      <a href="./about#craft">Missing on About</a>
+      <a href="https://example.org/#external">External</a>
+      <a href="mailto:example@example.org#other">Mail</a>`);
+  });
+  expect(await page.evaluate(brokenFragments)).toEqual([
+    new URL('#rust', page.url()).href,
+    new URL('./about#craft', page.url()).href,
+  ]);
+});
+
 for (const width of [320,390,768,1024,1440,1920]) {
   test('production layout at '+width, async ({page})=>{
     const errors:string[]=[];
@@ -15,7 +58,7 @@ for (const width of [320,390,768,1024,1440,1920]) {
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('.tools li')).toHaveCount(11);
     await expect(page.locator('.projects article')).toHaveCount(4);
-    expect(await page.evaluate(()=>[...document.links].filter(a=>a.hash&&!document.getElementById(a.hash.slice(1))).length)).toBe(0);
+    expect(await page.evaluate(brokenFragments)).toEqual([]);
     if(width<951) await page.getByRole('button',{name:'Menu'}).click();
     await page.getByRole('link',{name:'Journey',exact:true}).click();
     await expect(page.locator('.chronicle')).toBeVisible();
