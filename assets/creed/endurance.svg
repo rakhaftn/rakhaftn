@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 166" font-family="Georgia,serif" fill="#C6AC73">
+<path d="M1 15L15 1H345L359 15V151L345 165H15L1 151Z" fill="#101522" stroke="#A99B7C"/>
+<path d="M7 39V7H39M321 7H353V39M7 127V159H39M321 159H353V127M40 48H135L142 44 149 48 142 52 135 48M320 48H225L218 44 211 48 218 52 225 48" stroke="#C6AC73" fill="none"/>
+<g transform="translate(180 48)" stroke="#C6AC73" fill="none" stroke-width="1.6" stroke-linejoin="round">
+<circle r="29" fill="#1B2030" stroke="#9189BE" stroke-width=".8"/>
+<path d="M0 -34L4 -29 0 -24 -4 -29Z M0 34L4 29 0 24 -4 29Z" fill="#C6AC73"/>
+<path d="M-16 18H16L11 12V-6L16 -10V-18H9V-13H3V-18H-3V-13H-9V-18H-16V-10L-11 -6V12Z M-11 -6H11M-11 12H11M-4 12V4Q0 -4 4 4V12"/>
+</g>
+<g text-anchor="middle">
+<text x="180" y="109" font-size="18" letter-spacing=".5">BUILD TO ENDURE</text>
+<text x="180" y="138" font-size="17" fill="#D8DCE5">Design for reliability and longevity.</text>
+</g></svg>

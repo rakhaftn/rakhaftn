@@ -37,12 +37,25 @@ I enjoy turning complex problems into structured, reliable, and meaningful syste
 <img src="assets/projects/nextock.svg" alt="NEXTOCK — Inventory Management System · Next.js · BEP · Prediction" width="338">
 </p>
 
-<img src="assets/section-4.svg" alt="IV — The Chronicle" width="100%">
+<img src="assets/section-4.svg" alt="IV — The Path of Craft" width="100%">
 
-<img src="assets/generated/stats.svg" alt="Contributions and current and longest streaks over 365 days" width="100%">
+<p align="center"><em>Every system begins with understanding.</em></p>
 
-<img src="assets/section-5.svg" alt="V — Echoes of the Journey" width="100%">
+<p align="center">
+<img src="assets/craft.svg" width="560" alt="01 — UNDERSTAND. Analyze requirements, identify problems, and understand the people behind the system. 02 — ARCHITECT. Design clear structures, reliable data flows, and maintainable solutions. 03 — BUILD. Develop incrementally with simplicity, purpose, and precision. 04 — VALIDATE. Test assumptions, verify behavior, and refine what does not work. 05 — EVOLVE. Document decisions, reduce complexity, and continuously improve.">
+</p>
 
-<img src="assets/generated/contributions.svg" alt="Daily contributions over 365 days. Brighter purple indicates more activity." width="100%">
+<img src="assets/section-5.svg" alt="V — The Architect's Creed" width="100%">
+
+<p align="center"><em>Principles that guide every system I build.</em></p>
+
+<p align="center">
+<img src="assets/creed/systems.svg" width="338" alt="SYSTEMS FIRST — Understand before implementing.">
+<img src="assets/creed/simplicity.svg" width="338" alt="SIMPLICITY OVER COMPLEXITY — Build what matters. Remove what doesn't.">
+<img src="assets/creed/judgment.svg" width="338" alt="AI-AUGMENTED ENGINEERING — Amplify capability, preserve judgment.">
+<img src="assets/creed/evidence.svg" width="338" alt="EVIDENCE OVER ASSUMPTIONS — Verify before declaring success.">
+<img src="assets/creed/learning.svg" width="338" alt="CONTINUOUS LEARNING — Question, explore, and refine.">
+<img src="assets/creed/endurance.svg" width="338" alt="BUILD TO ENDURE — Design for reliability and longevity.">
+</p>
 
 <img src="assets/footer.svg" alt="Through study, design, and code — I forge systems that endure." width="100%">
