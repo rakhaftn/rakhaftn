@@ -55,6 +55,13 @@ test('chapters track anchors and reserve the desktop gutter',async({page})=>{
   await expect(page.locator('#tools-title')).toBeFocused();
   await expect(page.locator('#tools-title')).toBeInViewport();
   await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#arsenal');
+  // A pending hero resize must not interrupt the next chapter scroll.
+  await page.setViewportSize({width:1441,height:900});
+  await rail.locator('[href="#craft"]').press('Enter');
+  await expect(page).toHaveURL(/#craft$/);
+  await expect(page.locator('#craft-title')).toBeFocused();
+  await expect(page.locator('#craft-title')).toBeInViewport();
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#craft');
   await page.setViewportSize({width:1024,height:768});
   await expect(rail).toBeHidden();
 });

@@ -126,11 +126,11 @@ function chapters() {
     link.setAttribute('aria-label',label);
     link.onclick = event=>{
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      // Let the native fragment navigation set its scroll destination first.
-      requestAnimationFrame(()=>{
-        title.tabIndex = -1;
-        title.focus({preventScroll:true});
-      });
+      event.preventDefault();
+      if (location.hash !== link.hash) history.pushState(history.state,'',link.hash);
+      title.tabIndex = -1;
+      title.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
     };
     rail.append(link);
     return link;
