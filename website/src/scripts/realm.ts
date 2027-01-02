@@ -61,7 +61,7 @@ async function apply() {
   }
   try {
     const { start } = await import('./light');
-    if (version === current) cleanup = start(hero, Boolean(limited), gate);
+    if (version === current) cleanup = start(hero, Boolean(limited));
   } catch (error) {
     console.warn('Ambient motion unavailable',error);
   }

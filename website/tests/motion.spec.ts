@@ -125,6 +125,7 @@ test('Full retains blur, scale and fade across visits despite the old slow-frame
     await expect(page.locator('html')).toHaveAttribute('data-direction',reverse?'reverse':'forward');
     const samples = await page.evaluate(()=>{
       const animations = document.getAnimations() as CSSAnimation[];
+      if (document.querySelector("[data-celestial],.embers")) throw Error("Decorative motion active during passage");
       const tracks = animations.filter(a=>['depart','arrive','focus-realm','darken'].includes(a.animationName));
       // Freeze the common timeline while reading each snapshot's computed transform.
       tracks.forEach(a=>a.pause());
@@ -197,6 +198,8 @@ test('gold follows visible Arsenal order and stops outside Full',async({page})=>
   await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
   await page.goto('./#arsenal');
   await page.evaluate(()=>document.querySelector('#arsenal')!.scrollIntoView({behavior:'instant'}));
+  await expect(page.locator(".tools li").first()).toHaveCSS("animation-name","gold-frame");
+  await expect(page.locator(".tools img").first()).toHaveCSS("animation-duration","1.5s");
   for (const title of ['Rust','TypeScript','Python']) {
     await expect(page.locator('.tools [data-gold]').last()).toHaveText(title);
   }
@@ -206,5 +209,36 @@ test('gold follows visible Arsenal order and stops outside Full',async({page})=>
   for (const mode of ['reduced','off']) {
     await page.getByLabel('Motion').selectOption(mode);
     await expect(page.locator('[data-gold]')).toHaveCount(0);
+  }
+});
+
+test('celestial light moves locally and stops offscreen or outside Full',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
+  await page.goto('./#top');
+  const spark = page.locator('.hero .embers i').first();
+  await expect(spark).toHaveCSS('animation-name','drift');
+  const initial = await spark.evaluate(el=>getComputedStyle(el).transform);
+  await expect.poll(()=>spark.evaluate(el=>getComputedStyle(el).transform)).not.toBe(initial);
+  await expect(page.locator('.hero h1')).toHaveCSS('animation-name','astral');
+  await expect(page.locator('.landscape')).toHaveAttribute('src','/rakhaftn/profile/gate.webp');
+  for (const [selector,name] of [
+    ['.pillars li','satellite'],['.steps summary','satellite'],
+    ['.creed li','glint'],['.projects article','reflection']
+  ]) {
+    const item = page.locator(selector).first();
+    await item.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+    await expect(spark).toHaveCount(0);
+    await expect(item).toHaveCSS('animation-name','none');
+    await expect.poll(()=>item.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe(name);
+    const position = ()=>item.evaluate(el=>getComputedStyle(el,'::after').transform);
+    const start = await position();
+    await expect.poll(position).not.toBe(start);
+  }
+  await expect(page.locator('.pillars li[data-celestial]')).toHaveCount(0);
+  await expect(page.locator('.steps img').first()).toHaveAttribute('src','/rakhaftn/profile/understand.svg');
+  for (const mode of ['reduced','off']) {
+    await page.getByLabel('Motion').selectOption(mode);
+    await expect(page.locator('[data-celestial],.embers')).toHaveCount(0);
+    await expect(page.locator('.projects article').first()).toHaveCSS('animation-name','none');
   }
 });

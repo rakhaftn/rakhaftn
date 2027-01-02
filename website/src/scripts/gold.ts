@@ -1,43 +1,63 @@
-// Each group follows DOM order, except the explicit order for the gate.
-const groups = [
-  '.hero .crest, .hero h1, .hero .role, .hero .ornament, .actions .plaque:first-child',
-  '#wanderer .ornament, #wanderer h2, #wanderer figure, #wanderer .link',
-  '.tools li', '.pillars li', '.steps summary', '.creed summary',
-  '.inner h1', '.inner .study h2, .inner.study h2, .flow', '.tool h4',
-  '.projects article', '.chronicle li', '.folio',
-  '#viewer, #buttons button',
-  '#summoning .ornament, #summoning h2, #summoning a',
-  'footer .horizon, footer a'
-];
+const skies = '.hero, #wanderer, #mastery, #summoning, footer';
+const artifacts = [
+  skies, '.crest', '.hero h1', '.chapter:not(#arsenal) .heading h2', '.inner h1',
+  '.pillars li', '.steps summary', '.creed li', '.projects article', '.folio',
+  '.chronicle', '#viewer', '#the-northern-star'
+].join(',');
+
+// Small composited points replace the full-size canvas and its repaint loop.
+function embers(host:Element) {
+  const sky = document.createElement('div');
+  sky.className = 'embers';
+  sky.setAttribute('aria-hidden','true');
+  const count = host.matches('.hero') ? 12 : 6;
+  for (let i=0; i<count; i++) {
+    const point = document.createElement('i');
+    point.style.left = (5 + (i*37)%90)+'%';
+    point.style.width = (1 + i%4)+'px';
+    point.style.animationDuration = (9 + (i*7)%10)+'s';
+    point.style.animationDelay = (-2.3*i)+'s';
+    sky.append(point);
+  }
+  host.append(sky);
+}
 
 export function goldenFlow(gate:HTMLDialogElement|null) {
-  const sequences = gate?.open
-    ? [['.gate-seal','.welcome','.invitation','p'].map(selector=>gate.querySelector(selector)!)]
-    : groups.map(selector=>Array.from(document.querySelectorAll(selector)));
-  const order = sequences.flat();
+  const order = gate?.open
+    ? ['.gate-seal','.welcome','.invitation','p'].map(selector=>gate.querySelector(selector)!)
+    : Array.from(document.querySelectorAll('.tools li'));
   const visible = new Set<Element>();
   let timer = 0;
   let last:Element|undefined;
-
   function next() {
     const items = order.filter(item=>visible.has(item));
     if (!items.length) return;
     const index = last ? (items.indexOf(last)+1) % items.length : 0;
-    const item = items[index];
-    last = item;
-    item.setAttribute('data-gold','');
-    const end = !sequences.find(group=>group.includes(item))?.includes(items[index+1]);
-    // The single horizon SVG has three lighting positions.
-    const steps = item.matches('.horizon') ? 3 : 1;
-    timer = window.setTimeout(next, 900 * (steps - 1) + (end ? 1500 + 1800 : 900));
+    last = items[index];
+    last.setAttribute('data-gold','');
+    timer = window.setTimeout(next, index === items.length-1 ? 1500 + 1800 : 900);
+  }
+  function deactivate(item:Element) {
+    item.removeAttribute('data-gold');
+    item.removeAttribute('data-celestial');
+    if (item.matches(skies)) {
+      item.classList.remove('visible-scene');
+      item.querySelector(':scope > .embers')?.remove();
+    }
   }
   const observer = new IntersectionObserver(entries=>{
-    for (const entry of entries) {
-      const item = entry.target;
-      if (entry.isIntersecting) visible.add(item);
-      else {
-        visible.delete(item);
-        item.removeAttribute('data-gold');
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) {
+        visible.delete(target);
+        deactivate(target);
+      } else if (!visible.has(target)) {
+        visible.add(target);
+        if (order.includes(target)) continue;
+        target.setAttribute(target.matches('.crest') ? 'data-gold' : 'data-celestial','');
+        if (target.matches(skies)) {
+          target.classList.add('visible-scene');
+          embers(target);
+        }
       }
     }
     if (!last || !visible.has(last)) {
@@ -47,6 +67,7 @@ export function goldenFlow(gate:HTMLDialogElement|null) {
     }
   });
   for (const item of order) observer.observe(item);
+  if (!gate?.open) document.querySelectorAll(artifacts).forEach(item=>observer.observe(item));
   function faded(event:AnimationEvent) {
     if (event.animationName.startsWith('gold-')) (event.target as Element).removeAttribute('data-gold');
   }
@@ -55,6 +76,6 @@ export function goldenFlow(gate:HTMLDialogElement|null) {
     observer.disconnect();
     clearTimeout(timer);
     document.removeEventListener('animationend',faded);
-    for (const item of visible) item.removeAttribute('data-gold');
+    visible.forEach(deactivate);
   };
 }

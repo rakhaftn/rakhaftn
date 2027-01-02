@@ -24,11 +24,10 @@ select {min-height:44px;background:transparent;color:var(--ivory);padding-inline
 option {background:var(--mid)}
 .menu {display:none}
 .hero {min-height:max(100svh,690px);padding:115px 5% 95px;background:#100f1c}
-.landscape,.mist,canvas,.hero::after {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.landscape,.mist,.hero::after {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .landscape {object-fit:cover;z-index:-4;object-position:50% 40%}
 .hero::after {content:"";z-index:-2;background:linear-gradient(180deg,#07071766,transparent 26%,#07091222 53%,#0a0c1980 76%,var(--night)),radial-gradient(ellipse 38% 46% at 50% 55%,#080b19ef 5%,#090b18b8 45%,transparent 100%),linear-gradient(90deg,#06081470,transparent 30% 70%,#06081470)}
 .mist {z-index:-3;background:radial-gradient(ellipse 55% 34% at 50% 20%,#a294ff69,transparent 85%)}
-canvas {z-index:-1}
 .intro {width:100%;text-shadow:0 2px 12px #03050e}
 .crest {width:clamp(70px,9.6vh,106px);aspect-ratio:1;margin:auto;position:relative;border-radius:50%;border:1px solid var(--gold);padding:5px;box-shadow:0 0 24px #ffce6880,inset 0 0 12px #ffd87577}
 .crest img {width:100%;border-radius:50%;border:1px solid var(--light)}
@@ -337,31 +336,16 @@ html:has(#awakening[open]) {overflow:hidden}
     --pulse:1.5s cubic-bezier(.25,.1,.25,1)
   }
   #awakening {--radiance:85%}
-  .hero {--radiance:80%}
-  .tools,.steps,.projects {--radiance:65%}
-  .creed,.chronicle {--radiance:50%}
-  #wanderer,#viewer,.inner {--radiance:45%}
-  .shelf {--radiance:40%}
-  #summoning,footer {--radiance:60%}
-  [data-gold] {
+  .tools {--radiance:65%}
+  .crest[data-gold] {box-shadow:0 0 30px #ffce6899,inset 0 0 12px #ffd87577}
+  [data-gold]:not(.crest) {
     --shine:color-mix(in srgb,var(--light) var(--radiance),transparent);
     --aura:color-mix(in srgb,var(--royal) var(--radiance),transparent);
     animation:gold-type var(--pulse)
   }
-  .horizon[data-gold] {
-    mask-image:var(--sky),
-      radial-gradient(ellipse 24% 45% at 18% 65%,rgb(0 0 0 / var(--west)),transparent),
-      radial-gradient(ellipse 24% 45% at 50% 65%,rgb(0 0 0 / var(--center)),transparent),
-      radial-gradient(ellipse 24% 45% at 82% 65%,rgb(0 0 0 / var(--east)),transparent);
-    animation:gold-horizon 3.3s ease-out
-  }
   .gate-seal[data-gold] {animation-name:gold-seal}
-  :is(.lit,.folio,.crest,.plaque,figure,button,.pillars li)[data-gold] {animation-name:gold-frame}
-  :is(.hero h1,.welcome,.ornament)[data-gold],
-  :is(.tools,.steps,.pillars,.creed) [data-gold] img {animation:gold-metal var(--pulse)}
-  .chronicle li[data-gold] {animation:none}
-  .chronicle li[data-gold]::before {animation:gold-frame var(--pulse)}
-  :is(.chronicle li,.lit,.folio,.pillars li)[data-gold] :is(h2,h3) {animation:gold-type var(--pulse)}
+  .tools li[data-gold] {animation-name:gold-frame}
+  .welcome[data-gold],.tools [data-gold] img {animation:gold-metal var(--pulse)}
   [data-motion=full] :is(.lit,.plaque,#buttons button):is(:hover,:focus-visible) {box-shadow:0 0 14px #c6ac7333}
 }
 @keyframes gold-type {
@@ -377,15 +361,85 @@ html:has(#awakening[open]) {overflow:hidden}
   13.333% {opacity:.85;filter:drop-shadow(0 0 13px var(--aura))}
 }
 
-@property --west {syntax:"<number>";inherits:false;initial-value:0}
-@property --center {syntax:"<number>";inherits:false;initial-value:0}
-@property --east {syntax:"<number>";inherits:false;initial-value:0}
-@keyframes gold-horizon {
-  6.06% {--west:.36}
-  27.27% {--center:0}
-  33.33% {--center:.36}
-  45.45% {--west:0}
-  54.55% {--east:0}
-  60.61% {--east:.36}
-  72.73% {--center:0}
+/* Each point has a fixed halo. Only its position and transparency change. */
+.chapter[data-celestial],.folio[data-celestial],.creed [data-celestial],
+.pillars [data-celestial],.steps [data-celestial] {position:relative}
+.embers {position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
+.hero .embers {z-index:-1}
+.embers i,[data-celestial]:is(.pillars li,.steps summary,.creed li,.projects article,.folio,.chronicle)::after {
+  content:"";position:absolute;pointer-events:none;width:3px;aspect-ratio:1;border-radius:50%;
+  background:var(--light);box-shadow:0 0 4px var(--royal),0 0 11px 3px #c6ac7370
+}
+.embers i {top:100%;animation:drift linear infinite}
+.embers i:nth-child(even) {--sway:-1}
+.embers {container-type:size}
+footer .embers {opacity:.65}
+@keyframes drift {
+  0%,100% {opacity:0}
+  22%,67% {opacity:.72}
+  32% {transform:translate(calc(12px * var(--sway,1)),-32cqh)}
+  71% {transform:translate(calc(-9px * var(--sway,1)),-71cqh)}
+  100% {transform:translate(4px,-100cqh)}
+}
+@media(max-width:700px) {.embers i:nth-child(even) {display:none}}
+
+:is(.pillars,.steps,.creed) [data-celestial] img,
+[data-motion=reduced] :is(.pillars,.steps,.creed) img {
+  box-shadow:0 0 12px #d4af3744,0 0 25px #c6ac732b
+}
+.pillars [data-celestial]::after,.steps [data-celestial]::after {
+  left:calc(27px - 1.5px);top:calc(1.6rem + 25.5px);--radius:30px;
+  animation:satellite 14s linear infinite
+}
+.steps [data-celestial]::after {left:calc(50% - 1.5px);top:35.5px;--radius:39px}
+@media(max-width:950px) {
+  .steps [data-celestial]::after {left:29.5px;top:calc(50% - 1.5px);--radius:33px}
+}
+.pillars li:nth-child(even)::after,.steps details:nth-child(even) summary::after {animation-duration:17s;animation-delay:-6s}
+.pillars li:nth-child(3n)::after,.steps details:nth-child(3n) summary::after {animation-duration:11s;animation-delay:-8s}
+@keyframes satellite {
+  from {transform:rotate(0deg) translateX(var(--radius))}
+  to {transform:rotate(360deg) translateX(var(--radius))}
+}
+
+:is(.creed li,.projects article,.folio)[data-celestial]::after {
+  top:0;left:0;box-shadow:0 0 6px 2px var(--royal),0 0 21px 8px #c6ac734d;
+  animation:reflection 12s ease-in-out infinite
+}
+.creed li[data-celestial]::after {top:auto;bottom:0}
+:is(.creed li,.projects article,.folio)[data-celestial]:nth-child(even)::after {
+  left:auto;right:0;scale:-1 1;animation-delay:-5s;animation-duration:14s
+}
+:is(.creed li,.projects article,.folio)[data-celestial]:nth-child(3n)::after {animation-delay:-8s}
+@keyframes reflection {
+  0%,70%,100% {opacity:0;transform:translate(106px,0)}
+  25% {opacity:.65;transform:translate(36px,0)}
+  40% {opacity:1;transform:translate(5px,2px)}
+  48% {opacity:.8;transform:translate(1px,9px)}
+  69% {opacity:0;transform:translate(0,65px)}
+}
+:is(.creed li,.folio)[data-celestial]::after {animation-name:glint}
+@keyframes glint {
+  0%,76%,100% {opacity:0;transform:translateX(12px)}
+  36% {opacity:.85;transform:translate(72px,-3px)}
+  75% {opacity:0;transform:translateX(150px)}
+}
+.chronicle[data-celestial]::after {left:0;top:0;offset-path:inset(0 100% 0 0);animation:trace 18s linear infinite}
+@media(min-width:800px) {.chronicle[data-celestial]::after {offset-path:inset(0 50%)}}
+@keyframes trace {0%,100% {opacity:0} 6%,84% {opacity:1} to {offset-distance:49%}}
+#viewer[data-celestial] {box-shadow:0 0 22px #c6ac7326}
+:is(#wanderer,#summoning)[data-celestial] :is(.ornament,a),#the-northern-star[data-celestial],
+.creed li[data-celestial]:is(:hover,:focus-within) strong {text-shadow:0 0 12px #d4af3766}
+
+@media(forced-colors:none) {
+  :is(.hero h1,.inner h1,.heading h2)[data-celestial] {
+    background-image:linear-gradient(112deg,transparent 41%,var(--gold) 46%,var(--royal) 48%,var(--light) 50%,#fff5d6 51%,transparent 57%),var(--metal,linear-gradient(var(--ivory),var(--ivory)));
+    background-size:300% 100%,100% 100%;background-clip:text;-webkit-text-fill-color:transparent;
+    animation:astral 12s ease-in-out infinite
+  }
+  .hero h1[data-celestial] {--metal:linear-gradient(175deg,#fff5d6 20%,#ffe7a3 48%,#b48a42 74%,#fff4d0 88%)}
+}
+@keyframes astral {
+  0%,15% {background-position:100% 0,0 0}
+  55%,100% {background-position:0 0,0 0}
 }
