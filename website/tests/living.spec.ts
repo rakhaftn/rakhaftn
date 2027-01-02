@@ -51,7 +51,9 @@ test('chapters track anchors and reserve the desktop gutter',async({page})=>{
   await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#craft');
   expect((await rail.boundingBox())!.x).toBeGreaterThan(await page.locator('#wanderer figure').evaluate(el=>el.getBoundingClientRect().right));
   await rail.locator('[href="#arsenal"]').press('Enter');
+  await expect(page).toHaveURL(/#arsenal$/);
   await expect(page.locator('#tools-title')).toBeFocused();
+  await expect(page.locator('#tools-title')).toBeInViewport();
   await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#arsenal');
   await page.setViewportSize({width:1024,height:768});
   await expect(rail).toBeHidden();

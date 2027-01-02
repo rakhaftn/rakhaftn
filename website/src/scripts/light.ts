@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export function start(hero:HTMLElement, limited:boolean) {
   gsap.registerPlugin(ScrollTrigger);
+  // The hero measures on creation. A global load refresh cancels native fragment scrolling.
+  ScrollTrigger.config({autoRefreshEvents:'visibilitychange,resize'});
   const effects = gsap.context(()=>{
     if (!limited) {
       const scrub = Number(getComputedStyle(hero).getPropertyValue('--scroll-scrub'));
@@ -11,6 +13,5 @@ export function start(hero:HTMLElement, limited:boolean) {
         scrollTrigger:{trigger:hero,start:'top top',end:'bottom top',scrub} });
     }
   });
-  ScrollTrigger.refresh();
   return ()=>effects.revert();
 }

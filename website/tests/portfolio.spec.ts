@@ -67,7 +67,7 @@ for (const width of [320,390,768,1024,1440,1920]) {
     expect(gap).toBeLessThanOrEqual(max);
     await expect(page.locator('.projects article')).toHaveCount(4);
     expect(await page.evaluate(brokenFragments)).toEqual([]);
-    if(width<951) await page.getByRole('button',{name:'Menu'}).click();
+    if(width<951) await page.getByRole('banner').getByRole('button',{name:'Menu',exact:true}).click();
     await page.getByRole('link',{name:'Journey',exact:true}).click();
     await expect(page.locator('.chronicle')).toBeVisible();
     await page.goto('./#craft');
