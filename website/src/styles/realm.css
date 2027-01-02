@@ -267,16 +267,19 @@ html:has(#awakening[open]) {overflow:hidden}
 @media (forced-colors:active) {#awakening .welcome {color:ButtonText}}
 @media (prefers-reduced-motion:no-preference) {
   #awakening[open] .welcome {animation:kindle 8s ease-in-out infinite}
-  #awakening.entering {animation:enter-realm 2s cubic-bezier(.42,0,.3,1) forwards}
+  [data-motion=full] #awakening.entering ~ main .hero {animation:awaken var(--entrance) cubic-bezier(.37,0,.63,1)}
+  #awakening.entering {animation:enter-realm var(--entrance) cubic-bezier(.42,0,.3,1) forwards}
   #awakening.entering .welcome {animation-play-state:paused}
   #awakening.entering button {animation:answer .75s cubic-bezier(.37,0,.63,1)}
 }
 @keyframes kindle {10% {text-shadow:0 0 16px #ffd87580} 52%,100% {text-shadow:0 0 16px transparent}}
 @keyframes answer {40% {filter:brightness(1.14);transform:scale(1.016)}}
+@keyframes awaken {from {filter:blur(var(--focus-blur))} to {filter:blur(0)}}
 @keyframes enter-realm {to {opacity:0}}
 
 ::view-transition {pointer-events:none}
 :root {
+  --entrance:2s;
   --focus-time:2200ms;
   --scroll-scrub:1.20;
   --focus-blur:11px;
@@ -295,11 +298,6 @@ html:has(#awakening[open]) {overflow:hidden}
   [data-motion=full]::view-transition-new(root) {
     animation:arrive var(--focus-time) cubic-bezier(.37,0,.63,1) both
   }
-  [data-motion=full][data-light-focus]::view-transition-image-pair(root) {animation:none}
-  [data-motion=full][data-light-focus]::view-transition-old(root) {
-    animation:drift var(--focus-time) cubic-bezier(.37,0,.63,1) both
-  }
-  [data-motion=full][data-light-focus]::view-transition-new(root) {animation-name:arrive,drift}
 }
 [data-motion=off]::view-transition-old(root) {display:none}
 [data-motion=off]::view-transition-new(root) {animation:none}
@@ -307,7 +305,6 @@ html:has(#awakening[open]) {overflow:hidden}
   0%,100% {transform:scale(1);filter:blur(0) brightness(1)}
   50% {transform:scale(var(--focus-scale));filter:blur(var(--focus-blur)) brightness(.9)}
 }
-@keyframes drift {50% {transform:scale(var(--focus-scale))}}
 @keyframes arrive {
   0%,34% {opacity:0}
   66%,100% {opacity:1}

@@ -11,8 +11,10 @@ test('Welcome is modal, keyboard accessible and session scoped', async ({page})=
   await expect(page.locator('header :focus')).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await button.press('Space');
+  await expect(page.locator('.hero')).toHaveCSS('filter',/blur\([1-9]/);
   await expect(page.locator('main')).toBeFocused();
   await expect(page.locator('#awakening')).toBeHidden();
+  await expect(page.locator('.hero')).toHaveCSS('filter','none');
   await expect(page.locator('#awakening')).not.toHaveClass(/entering/);
   await expect(page.locator('.hero')).toHaveClass(/visible-scene/);
   await page.reload();
@@ -47,7 +49,7 @@ test('full focus timing, interruption and rapid navigation', async ({page})=>{
   await page.locator('nav a').nth(2).click();
   await expect(page).toHaveURL(/journey\/$/);
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().some(a=>
-    a instanceof CSSAnimation && ['depart','arrive','focus-realm','drift'].includes(a.animationName)))).toBe(false);
+    a instanceof CSSAnimation && ['arrive','focus-realm'].includes(a.animationName)))).toBe(false);
   await expect(page.locator('.chronicle')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
 });
@@ -105,15 +107,53 @@ test('browser runs the focus animation and respects Off', async ({page})=>{
   expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
 });
 
-test('slow-frame fallback keeps the scale and fade until cleanup',async({page})=>{
+test('Full retains blur, scale and fade across visits despite the old slow-frame flag',async({page})=>{
+  await page.setViewportSize({width:960,height:540});
   await page.goto('./about/');
   await page.getByLabel('Motion').selectOption('full');
   await page.evaluate(()=>sessionStorage.setItem('kir-slow-focus','1'));
+  const filter = () => page.evaluate(()=>
+    getComputedStyle(document.documentElement,'::view-transition-image-pair(root)').filter);
+  for (const destination of ['Projects','About','Journey']) {
+    await page.getByRole('link',{name:destination,exact:true}).click();
+    await page.waitForFunction(()=>document.getAnimations().some(a=>
+      (a as CSSAnimation).animationName === 'focus-realm'),undefined,{timeout:5000});
+    const samples = await page.evaluate(()=>{
+      const animations = document.getAnimations() as CSSAnimation[];
+      const focus = animations.find(a=>a.animationName === 'focus-realm')!;
+      const fade = animations.find(a=>a.animationName === 'arrive')!;
+      const root = document.documentElement;
+      // Freeze both timelines so WebKit cannot advance between setting time and reading styles.
+      focus.pause();
+      fade.pause();
+      const values = [0,550,1100,1650].map(time=>{
+        focus.currentTime = fade.currentTime = time;
+        const pair = getComputedStyle(root,'::view-transition-image-pair(root)');
+        return {
+          blur:parseFloat(pair.filter.slice(5)),
+          scale:new DOMMatrix(pair.transform).a,
+          opacity:Number(getComputedStyle(root,'::view-transition-new(root)').opacity)
+        };
+      });
+      focus.play();
+      fade.play();
+      return values;
+    });
+    expect(samples.map(s=>s.blur)).toEqual([0,5.5,11,5.5]);
+    expect(samples[2].scale).toBeCloseTo(1.045,3);
+    expect(samples[2].opacity).toBeCloseTo(.5,2);
+    await expect.poll(filter).toBe('none');
+    await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
+  }
+});
+
+test('Reduced navigation stays free of blur',async({page})=>{
+  await page.goto('./about/');
+  await page.getByLabel('Motion').selectOption('reduced');
   await page.locator('nav a').nth(1).click();
-  await page.waitForFunction(()=>{
-    const names = document.getAnimations().map(a=>(a as CSSAnimation).animationName);
-    return names.includes('drift') && names.includes('arrive') && !names.includes('focus-realm');
-  },undefined,{timeout:5000});
-  await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
+  await expect(page.locator('html')).toHaveAttribute('data-motion','reduced');
+  expect(await page.evaluate(()=>
+    getComputedStyle(document.documentElement,'::view-transition-image-pair(root)').filter
+  )).toBe('none');
   await expect(page.locator('.projects')).toBeVisible();
 });

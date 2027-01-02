@@ -70,16 +70,10 @@ if (early.kirArrival) arrive(early.kirArrival);
 delete early.kirArrival;
 
 function arrive(viewTransition:ViewTransition|null) {
-  if (!viewTransition) {
-    delete root.dataset.lightFocus;
-    return;
-  }
-  // A second navigation can invalidate the snapshots before first paint.
-  void viewTransition.ready.catch(() => {});
-  if (root.dataset.motion === 'off') {
-    delete root.dataset.lightFocus;
-    return viewTransition.skipTransition();
-  }
+  if (!viewTransition) return;
+  // If the browser cannot capture a snapshot, show the live destination.
+  void viewTransition.ready.catch(() => viewTransition.skipTransition());
+  if (root.dataset.motion === 'off') return viewTransition.skipTransition();
   arriving = true;
   if (hero) void apply();
   const interrupt = () => viewTransition.skipTransition();
@@ -87,32 +81,10 @@ function arrive(viewTransition:ViewTransition|null) {
   for (const type of ['pointerdown','keydown','wheel']) {
     window.addEventListener(type, interrupt, {signal:controller.signal, passive:true});
   }
-  const stop = monitorFrames();
   function finish() {
-    stop?.();
-    delete root.dataset.lightFocus;
     controller.abort();
     arriving = false;
     if (hero) void apply();
   }
   void viewTransition.finished.then(finish,finish);
 }
-
-function monitorFrames() {
-  if (root.dataset.motion !== 'full' || root.hasAttribute('data-light-focus')) return;
-  let frame = 0, last = 0, slow = 0;
-  function sample(now:number) {
-    slow = last && now-last > 28 ? slow+1 : 0;
-    last = now;
-    // Choose the cheaper filter on the next navigation, never halfway through a fade.
-    if (slow >= 5) {
-      try { sessionStorage.setItem('kir-slow-focus','1'); } catch {}
-    } else frame = requestAnimationFrame(sample);
-  }
-  frame = requestAnimationFrame(sample);
-  return () => cancelAnimationFrame(frame);
-}
-gate?.querySelector('button')?.addEventListener('click',()=>{
-  const stop = monitorFrames();
-  if (stop) gate.addEventListener('close',stop,{once:true});
-},{once:true});
