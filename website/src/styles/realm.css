@@ -270,20 +270,25 @@ html:has(#awakening[open]) {overflow:hidden}
   [data-motion=full] #awakening.entering ~ main .hero {animation:awaken var(--entrance) cubic-bezier(.37,0,.63,1)}
   #awakening.entering {animation:enter-realm var(--entrance) cubic-bezier(.42,0,.3,1) forwards}
   #awakening.entering .welcome {animation-play-state:paused}
-  #awakening.entering button {animation:answer .75s cubic-bezier(.37,0,.63,1)}
+  #awakening.entering button {animation:answer 1s cubic-bezier(.37,0,.63,1) forwards}
 }
 @keyframes kindle {10% {text-shadow:0 0 16px #ffd87580} 52%,100% {text-shadow:0 0 16px transparent}}
-@keyframes answer {40% {filter:brightness(1.14);transform:scale(1.016)}}
-@keyframes awaken {from {filter:blur(var(--focus-blur))} to {filter:blur(0)}}
+@keyframes answer {30% {filter:brightness(1.14)} to {opacity:0;transform:scale(1.035)}}
+@keyframes awaken {
+  from {transform:scale(var(--arrival-scale));filter:blur(var(--focus-blur))}
+  65%,to {filter:none}
+  to {transform:scale(1)}
+}
 @keyframes enter-realm {to {opacity:0}}
 
 ::view-transition {pointer-events:none}
 :root {
-  --entrance:2s;
-  --focus-time:2200ms;
+  --entrance:1500ms;
+  --focus-time:1300ms;
   --scroll-scrub:1.20;
   --focus-blur:11px;
-  --focus-scale:1.045;
+  --focus-scale:1.065;
+  --arrival-scale:.955;
 }
 ::view-transition-group(root),::view-transition-old(root) {animation:none}
 ::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal}
@@ -291,21 +296,30 @@ html:has(#awakening[open]) {overflow:hidden}
 @keyframes soft-focus {from {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
   html[data-motion=full] {scroll-behavior:smooth}
-  /* Composite the two snapshots first so both share one continuous lens. */
-  [data-motion=full]::view-transition-image-pair(root) {
-    animation:focus-realm var(--focus-time) cubic-bezier(.37,0,.63,1) both
-  }
+  /* Move the snapshots independently through one shared blur. */
+  [data-motion=full]::view-transition-image-pair(root),
+  [data-motion=full]::view-transition-old(root),
   [data-motion=full]::view-transition-new(root) {
-    animation:arrive var(--focus-time) cubic-bezier(.37,0,.63,1) both
+    animation:focus-realm var(--focus-time) cubic-bezier(.37,0,.63,1) both;
+    transform-origin:center
   }
+  [data-motion=full]::view-transition-old(root) {animation-name:depart;mix-blend-mode:plus-lighter}
+  [data-motion=full]::view-transition-new(root) {animation-name:arrive;mix-blend-mode:plus-lighter}
 }
 [data-motion=off]::view-transition-old(root) {display:none}
 [data-motion=off]::view-transition-new(root) {animation:none}
 @keyframes focus-realm {
-  0%,100% {transform:scale(1);filter:blur(0) brightness(1)}
-  50% {transform:scale(var(--focus-scale));filter:blur(var(--focus-blur)) brightness(.9)}
+  0%,24%,72%,100% {filter:none}
+  48% {filter:blur(var(--focus-blur)) brightness(.9)}
+}
+@keyframes depart {
+  0% {transform:scale(1)}
+  0%,34% {opacity:1}
+  62%,100% {opacity:0;transform:scale(var(--focus-scale))}
 }
 @keyframes arrive {
+  0% {transform:scale(var(--arrival-scale))}
   0%,34% {opacity:0}
-  66%,100% {opacity:1}
+  62%,100% {opacity:1}
+  100% {transform:scale(1)}
 }

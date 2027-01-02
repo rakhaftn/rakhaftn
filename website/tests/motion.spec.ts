@@ -12,6 +12,9 @@ test('Welcome is modal, keyboard accessible and session scoped', async ({page})=
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await button.press('Space');
   await expect(page.locator('.hero')).toHaveCSS('filter',/blur\([1-9]/);
+  expect(await page.locator('.hero').evaluate(hero=>
+    hero.getAnimations().find(a=>(a as CSSAnimation).animationName==='awaken')?.effect?.getTiming().duration
+  )).toBe(1500);
   await expect(page.locator('main')).toBeFocused();
   await expect(page.locator('#awakening')).toBeHidden();
   await expect(page.locator('.hero')).toHaveCSS('filter','none');
@@ -43,13 +46,13 @@ test('full focus timing, interruption and rapid navigation', async ({page})=>{
     const css = getComputedStyle(document.documentElement);
     return ['--focus-time','--focus-blur','--focus-scale'].map(key=>css.getPropertyValue(key).trim());
   });
-  expect(settings).toEqual([expect.stringMatching(/^(2200ms|2[.]2s)$/),'11px','1.045']);
+  expect(settings).toEqual([expect.stringMatching(/^(1300ms|1[.]3s)$/),'11px','1.065']);
   await page.keyboard.press('Escape');
   await page.locator('nav a').first().click();
   await page.locator('nav a').nth(2).click();
   await expect(page).toHaveURL(/journey\/$/);
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().some(a=>
-    a instanceof CSSAnimation && ['arrive','focus-realm'].includes(a.animationName)))).toBe(false);
+    a instanceof CSSAnimation && ['depart','arrive','focus-realm'].includes(a.animationName)))).toBe(false);
   await expect(page.locator('.chronicle')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
 });
@@ -99,7 +102,7 @@ test('browser runs the focus animation and respects Off', async ({page})=>{
   await page.getByLabel('Motion').selectOption('full');
   await page.locator('nav a').nth(1).click();
   await page.waitForFunction(()=>document.getAnimations().some(a=>
-    'animationName' in a && a.animationName === 'arrive' && a.effect?.getTiming().duration === 2200
+    'animationName' in a && a.animationName === 'arrive' && a.effect?.getTiming().duration === 1300
   ), undefined, {timeout:5000});
   await page.getByLabel('Motion').selectOption('off');
   await page.locator('nav a').first().click();
@@ -120,28 +123,34 @@ test('Full retains blur, scale and fade across visits despite the old slow-frame
       (a as CSSAnimation).animationName === 'focus-realm'),undefined,{timeout:5000});
     const samples = await page.evaluate(()=>{
       const animations = document.getAnimations() as CSSAnimation[];
-      const focus = animations.find(a=>a.animationName === 'focus-realm')!;
-      const fade = animations.find(a=>a.animationName === 'arrive')!;
-      const root = document.documentElement;
-      // Freeze both timelines so WebKit cannot advance between setting time and reading styles.
-      focus.pause();
-      fade.pause();
-      const values = [0,550,1100,1650].map(time=>{
-        focus.currentTime = fade.currentTime = time;
-        const pair = getComputedStyle(root,'::view-transition-image-pair(root)');
+      const tracks = animations.filter(a=>['depart','arrive','focus-realm'].includes(a.animationName));
+      // Freeze the common timeline while reading each snapshot's computed transform.
+      tracks.forEach(a=>a.pause());
+      const samples = [0,24,36,48,60,72,85,100].map(percent=>{
+        tracks.forEach(a=>a.currentTime = percent * 13);
+        const style = (part:string)=>getComputedStyle(document.documentElement,'::view-transition-'+part+'(root)');
+        const filter = style('image-pair').filter;
         return {
-          blur:parseFloat(pair.filter.slice(5)),
-          scale:new DOMMatrix(pair.transform).a,
-          opacity:Number(getComputedStyle(root,'::view-transition-new(root)').opacity)
+          blur:filter==='none' ? 0 : parseFloat(filter.slice(5)),
+          outgoing:new DOMMatrix(style('old').transform).a,
+          incoming:new DOMMatrix(style('new').transform).a,
+          opacity:Number(style('new').opacity)
         };
       });
-      focus.play();
-      fade.play();
-      return values;
+      tracks.forEach(a=>a.play());
+      return samples;
     });
-    expect(samples.map(s=>s.blur)).toEqual([0,5.5,11,5.5]);
-    expect(samples[2].scale).toBeCloseTo(1.045,3);
-    expect(samples[2].opacity).toBeCloseTo(.5,2);
+    const expectedBlur = [0,0,5.5,11,5.5,0,0,0];
+    samples.forEach((sample,i)=>expect(sample.blur).toBeCloseTo(expectedBlur[i],3));
+    expect(samples[3].opacity).toBeCloseTo(.5,2);
+    expect(samples[0].outgoing).toBeCloseTo(1,3);
+    expect(samples[5].outgoing).toBeCloseTo(1.065,3);
+    expect(samples[0].incoming).toBeCloseTo(.955,3);
+    expect(samples[7].incoming).toBeCloseTo(1,3);
+    for (let i=1;i<samples.length;i++) {
+      expect(samples[i].incoming).toBeGreaterThan(samples[i-1].incoming);
+      expect(samples[i].outgoing).toBeGreaterThanOrEqual(samples[i-1].outgoing);
+    }
     await expect.poll(filter).toBe('none');
     await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
   }
