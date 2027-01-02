@@ -116,7 +116,7 @@ test('early passage defers the first light pool until arrival finishes',async({p
   await page.addInitScript(()=>{
     let finish!:()=>void;
     const finished = new Promise<void>(resolve=>{finish=resolve});
-    Object.defineProperty(window,'kirArrival',{configurable:true,
+    if (location.hash==='#top') Object.defineProperty(window,'kirArrival',{configurable:true,
       get:()=>({ready:Promise.resolve(),finished,skipTransition:finish}),set:()=>{}
     });
     window.addEventListener('finish-test',finish);
@@ -132,6 +132,11 @@ test('early passage defers the first light pool until arrival finishes',async({p
   await page.reload();
   await expect(page.locator('.embers')).toHaveCount(0);
   await page.evaluate(()=>window.dispatchEvent(new Event('finish-test')));
+  await expect(page.locator('.embers i')).toHaveCount(24);
+  await expect(page.locator('html')).toHaveAttribute('data-pools','1');
+  await page.locator('#navigation a').nth(2).click();
+  await expect(page).toHaveURL(/journey\/$/);
+  await expect(page.locator('.inner h1 .formed').first()).toBeAttached();
   await expect(page.locator('.embers i')).toHaveCount(24);
   await expect(page.locator('html')).toHaveAttribute('data-pools','1');
 });

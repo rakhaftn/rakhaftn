@@ -84,7 +84,10 @@ if (hero) chapters();
 const early = window as Window & {kirArrival?:ViewTransition|null};
 window.onpagereveal = event => arrive(event.viewTransition);
 if (early.kirArrival) arrive(early.kirArrival);
-else void apply();
+else {
+  // pagereveal runs before the first frame and may start a passage itself.
+  requestAnimationFrame(()=>{ if (!version) void apply(); });
+}
 delete early.kirArrival;
 
 function arrive(viewTransition:ViewTransition|null) {
