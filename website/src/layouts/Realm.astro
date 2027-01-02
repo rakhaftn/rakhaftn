@@ -14,6 +14,18 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
+  <style is:inline>@view-transition {navigation:auto}</style>
+  <script is:inline>
+    // WebKit can reveal the new document before deferred modules run.
+    (() => {
+      const root = document.documentElement;
+      let saved;
+      try { saved = localStorage.getItem('kir-motion'); } catch {}
+      const limited = navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData;
+      root.dataset.motion = ['full','off','reduced'].includes(saved) ? saved : limited ? 'reduced' : 'full';
+      window.onpagereveal = event => { window.kirArrival = event.viewTransition; };
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
@@ -31,6 +43,37 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
   }).replaceAll('<','\\u003c')}/>
 </head>
 <body id="top">
+  {url.pathname===home && <>
+    <dialog id="awakening" aria-label="A realm awaits" style={{backgroundImage:`linear-gradient(#08091999,#080919e6),url(${home}profile/gate.webp)`}}>
+      <button type="button">
+        A REALM AWAITS
+        <span class="welcome">WELCOME</span>
+        <span class="enter-hint">CLICK TO ENTER</span>
+      </button>
+      <p>KIR · THE WANDERER</p>
+    </dialog>
+    <script is:inline>
+      (() => {
+        const gate = document.querySelector('#awakening');
+        try {
+          if (sessionStorage.getItem('kir-visited')) return;
+          sessionStorage.setItem('kir-visited','1');
+          if (location.hash || performance.getEntriesByType('navigation')[0]?.type !== 'navigate'
+            || matchMedia('(prefers-reduced-motion: reduce)').matches
+            || document.documentElement.dataset.motion !== 'full') return;
+          gate.onclose = () => document.querySelector('main')?.focus({preventScroll:true});
+          gate.querySelector('button').onclick = async () => {
+            if (gate.classList.contains('entering')) return;
+            gate.classList.add('entering');
+            try { await Promise.allSettled(gate.getAnimations().map(a => a.finished)); }
+            finally { gate.close(); }
+          };
+          window.addEventListener('pagehide', () => gate.close(), {once:true});
+          gate.showModal();
+        } catch { /* Storage or dialog unavailable: keep the page accessible. */ }
+      })();
+    </script>
+  </>}
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast flex items-center justify-between">
     <a class="brand" href={home} aria-label="Kir home"><span aria-hidden="true">✧</span> Kir.</a>
@@ -46,7 +89,7 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
       <button class="menu" aria-expanded="false" aria-controls="navigation">Menu</button>
     </div>
   </header>
-  <main id="main"><slot/></main>
+  <main id="main" tabindex="-1"><slot/></main>
   <footer class="relative isolate text-center">
     <img loading="lazy" class="horizon" src={home+'profile/horizon.svg'} width="900" height="252" alt=""/>
     <p>Through study, design, and code — I forge systems that endure.</p>

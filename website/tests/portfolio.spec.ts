@@ -51,6 +51,7 @@ for (const width of [320,390,768,1024,1440,1920]) {
     page.on('response',r=>{ if(r.status()>=400) errors.push(r.url()); });
     await page.setViewportSize({width,height:900});
     await page.goto('./');
+    if (await page.locator('#awakening[open]').count()) await page.keyboard.press('Escape');
     await page.evaluate(async()=>{
       await document.fonts.ready;
       await Promise.all([...document.images].map(i=>{ i.loading='eager';return i.decode(); }));
@@ -130,6 +131,7 @@ test('navigation remains available without scripts', async ({browser,baseURL})=>
 test('landscape menu keeps the final link in reach',async({page})=>{
   await page.setViewportSize({width:667,height:320});
   await page.goto('./');
+  if (await page.locator('#awakening[open]').count()) await page.keyboard.press('Escape');
   await page.locator('.menu').click();
   const last=page.locator('#navigation a').last();
   await last.focus();
