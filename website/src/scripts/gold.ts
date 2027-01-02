@@ -118,7 +118,7 @@ function interaction() {
   let press:Animation|undefined;
   function activate(event:MouseEvent) {
     const control = event.target instanceof Element && event.target.closest(controls);
-    if (!control || event.defaultPrevented) return;
+    if (!control || (event.defaultPrevented && !control.matches('footer a[href="#top"]'))) return;
     const box = control.getBoundingClientRect();
     const x = event.detail ? event.clientX : box.left+box.width/2;
     const y = event.detail ? event.clientY : box.top+box.height/2;

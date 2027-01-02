@@ -68,10 +68,23 @@ test('chapters track anchors and reserve the desktop gutter',async({page})=>{
 
 test('horizon returns focus without a new entrance',async({page})=>{
   await expect(page.locator('footer p')).toContainText('I forge systems that endure.');
-  await page.getByRole('link',{name:/Return to the Beginning/}).press('Enter');
+  const back = page.getByRole('link',{name:/Return to the Beginning/});
+  await back.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(()=>scrollY)).toBeGreaterThan(0);
+  await back.press('Enter');
+  await expect(page.locator('.spark')).toHaveCount(7);
   await expect(page.locator('main')).toBeFocused();
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   await expect(page.locator('dialog')).toBeHidden();
+  for (const mode of ['full','reduced','off']) {
+    await page.getByLabel('Motion').selectOption(mode);
+    await page.evaluate(()=>history.replaceState(history.state,'','#summoning'));
+    await back.click();
+    await expect(page).toHaveURL(/#top$/);
+    await expect(page.locator('main')).toBeFocused();
+    await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+    await expect(page.locator('dialog')).toBeHidden();
+  }
 });
 
 test('touch activation uses a single burst without pointer motion',async({browser,baseURL})=>{

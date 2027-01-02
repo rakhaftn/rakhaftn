@@ -174,8 +174,10 @@ function chapters() {
   sync();
 }
 
-document.querySelector('footer a[href="#top"]')?.addEventListener('click',event=>{
-  if (event instanceof MouseEvent && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) {
-    requestAnimationFrame(()=>document.querySelector('main')?.focus({preventScroll:true}));
-  }
+document.querySelector<HTMLAnchorElement>('footer a[href="#top"]')?.addEventListener('click',event=>{
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== '#top') history.pushState(history.state,'','#top');
+  document.querySelector('main')?.focus({preventScroll:true});
+  window.scrollTo({top:0});
 });
