@@ -13,6 +13,7 @@ export function lightfield() {
     return point;
   });
   document.body.append(sky);
+  const stopPointer = celestialPointer(pool);
 
   const headings = document.querySelectorAll<HTMLElement>('.heading h2,.inner:not(.study) > h1,#the-northern-star');
   const flights = new Map<HTMLElement,Flight>();
@@ -167,6 +168,7 @@ export function lightfield() {
     resize.disconnect();
     observer.disconnect();
     headings.forEach(h=>h.removeAttribute('data-awaiting'));
+    stopPointer();
     sky.remove();
   };
 }
@@ -194,4 +196,56 @@ function prepare(heading:HTMLElement) {
   heading.replaceChildren(...nodes);
   return {heading,original,label,letters,index:0,formed:0,next:performance.now(),end:0,dirty:true,
     interval:Math.max(90,Math.min(130,2100/letters.length))};
+}
+
+function celestialPointer(pool:HTMLElement[]) {
+  const fine = matchMedia('(hover:hover) and (pointer:fine)');
+  const halo = document.createElement('div');
+  halo.className = 'halo';
+  halo.setAttribute('aria-hidden','true');
+  let idle = 0;
+  let next = 0;
+  let nearby:HTMLElement[] = [];
+  function hide() {
+    clearTimeout(idle);
+    halo.style.opacity = '0';
+    nearby.forEach(p=>p.classList.remove('near'));
+    nearby = [];
+  }
+  function move(event:PointerEvent) {
+    if (event.pointerType==='touch') return hide();
+    const {clientX:x,clientY:y,timeStamp:now} = event;
+    if (now>=next) {
+      next = now+180;
+      // Approximate proximity from drift anchors without measuring animated layout.
+      const points = pool.filter(p=>!p.dataset.phase &&
+        Math.hypot(parseFloat(p.style.left)*innerWidth/100-x,parseFloat(p.style.top)*innerHeight/100-y)<150).slice(0,3);
+      nearby.forEach(p=>p.classList.remove('near'));
+      points.forEach(p=>p.classList.add('near'));
+      nearby = points;
+    }
+    halo.style.transform = `translate(${x}px,${y}px)`;
+    halo.style.opacity = event.target instanceof Element && event.target.closest('a,button,summary,select') ? '.12' : '.08';
+    clearTimeout(idle);
+    idle = window.setTimeout(hide,600);
+  }
+  function stop() {
+    hide();
+    halo.remove();
+    document.removeEventListener('pointermove',move);
+    document.removeEventListener('pointerleave',hide);
+    window.removeEventListener('blur',hide);
+    window.removeEventListener('pageswap',hide);
+  }
+  function sync() {
+    if (!fine.matches) return stop();
+    document.body.append(halo);
+    document.addEventListener('pointermove',move,{passive:true});
+    document.addEventListener('pointerleave',hide);
+    window.addEventListener('blur',hide);
+    window.addEventListener('pageswap',hide);
+  }
+  sync();
+  fine.addEventListener('change',sync);
+  return ()=>{ fine.removeEventListener('change',sync); stop(); };
 }

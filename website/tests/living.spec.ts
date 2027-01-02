@@ -18,3 +18,18 @@ test('sacred feedback shares one burst across keyboard and pointer',async({page}
   await page.getByLabel('Motion').selectOption('off');
   await expect(page.locator('.spark')).toHaveCount(0);
 });
+
+test('halo settles and fades without consuming inscription lights',async({page})=>{
+  await page.mouse.move(150,300);
+  const halo = page.locator('.halo');
+  await expect(halo).toHaveCount(1);
+  await page.mouse.move(650,320);
+  await expect.poll(async()=>Math.round((await halo.boundingBox())!.x)).toBe(570);
+  await expect(halo).toHaveCSS('opacity','0');
+  await page.mouse.move(500,320);
+  await page.evaluate(()=>document.dispatchEvent(new PointerEvent('pointerleave')));
+  await expect(halo).toHaveCSS('opacity','0');
+  await expect(page.locator('.embers i')).toHaveCount(24);
+  await page.getByLabel('Motion').selectOption('reduced');
+  await expect(halo).toHaveCount(0);
+});

@@ -471,3 +471,10 @@ html:has(#awakening[open]) {overflow:hidden}
     translate:0 -2px;text-shadow:0 0 12px #ffd87566;border-color:var(--gold)
   }
 }
+.halo {
+  position:fixed;top:-80px;left:-80px;width:160px;height:160px;pointer-events:none;z-index:6;
+  background:radial-gradient(closest-side,var(--gold),transparent);opacity:0;
+  transition:transform .14s ease-out,opacity .4s
+}
+.embers i:not([data-phase]) {transition:scale .4s}
+.embers i.near:not([data-phase]) {scale:1.45}
