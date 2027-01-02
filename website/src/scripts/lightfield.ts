@@ -206,7 +206,15 @@ function celestialPointer(pool:HTMLElement[]) {
   let idle = 0;
   let next = 0;
   let nearby:HTMLElement[] = [];
+  let art:HTMLElement|null = null;
+  let bounds:DOMRect;
+  let offset = 0;
+  function resetArt() {
+    art?.style.removeProperty('translate');
+    art = null;
+  }
   function hide() {
+    resetArt();
     clearTimeout(idle);
     halo.style.opacity = '0';
     nearby.forEach(p=>p.classList.remove('near'));
@@ -215,6 +223,19 @@ function celestialPointer(pool:HTMLElement[]) {
   function move(event:PointerEvent) {
     if (event.pointerType==='touch') return hide();
     const {clientX:x,clientY:y,timeStamp:now} = event;
+    const scene = event.target instanceof Element && event.target.closest('.hero,#wanderer figure');
+    const layer = scene ? scene.querySelector<HTMLElement>(':scope > .mist,:scope > img:not(.landscape)') : null;
+    if (layer!==art || offset!==scrollY) {
+      resetArt();
+      art = layer;
+      offset = scrollY;
+      if (scene && art) bounds = scene.getBoundingClientRect();
+    }
+    if (art) {
+      const dx = ((x-bounds.left)/bounds.width-.5)*12;
+      const dy = ((y-bounds.top)/bounds.height-.5)*12;
+      art.style.translate = `${dx}px ${dy}px`;
+    }
     if (now>=next) {
       next = now+180;
       // Approximate proximity from drift anchors without measuring animated layout.
@@ -234,6 +255,7 @@ function celestialPointer(pool:HTMLElement[]) {
     halo.remove();
     document.removeEventListener('pointermove',move);
     document.removeEventListener('pointerleave',hide);
+    window.removeEventListener('resize',resetArt);
     window.removeEventListener('blur',hide);
     window.removeEventListener('pageswap',hide);
   }
@@ -242,6 +264,7 @@ function celestialPointer(pool:HTMLElement[]) {
     document.body.append(halo);
     document.addEventListener('pointermove',move,{passive:true});
     document.addEventListener('pointerleave',hide);
+    window.addEventListener('resize',resetArt);
     window.addEventListener('blur',hide);
     window.addEventListener('pageswap',hide);
   }

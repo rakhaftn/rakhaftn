@@ -33,3 +33,12 @@ test('halo settles and fades without consuming inscription lights',async({page})
   await page.getByLabel('Motion').selectOption('reduced');
   await expect(halo).toHaveCount(0);
 });
+
+test('artwork moves within its frame and settles on exit',async({page})=>{
+  const art=page.locator('#wanderer figure img');
+  await page.locator('#wanderer figure').hover({position:{x:120,y:150}});
+  await expect.poll(()=>art.evaluate(el=>parseFloat(getComputedStyle(el).translate))).toBeLessThan(-1);
+  expect(await art.evaluate(el=>Math.abs(parseFloat(getComputedStyle(el).translate)))).toBeLessThanOrEqual(6);
+  await page.mouse.move(5,5);
+  await expect(art).toHaveCSS('translate','none');
+});
