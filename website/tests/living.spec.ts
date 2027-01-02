@@ -64,3 +64,28 @@ test('horizon returns focus without a new entrance',async({page})=>{
   await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
   await expect(page.locator('dialog')).toBeHidden();
 });
+
+test('touch activation uses a single burst without pointer motion',async({browser,baseURL})=>{
+  const page = await browser.newPage({baseURL,hasTouch:true,viewport:{width:390,height:844}});
+  await page.goto('./#craft');
+  await page.getByLabel('Motion').selectOption('full');
+  const summary = page.locator('.steps summary').nth(1);
+  await summary.tap();
+  await expect(page.locator('.steps details[open]')).toHaveCount(1);
+  await expect(page.locator('.spark')).toHaveCount(7);
+  await expect(page.locator('.halo')).toHaveCount(0);
+  await page.getByLabel('Motion').selectOption('reduced');
+  await summary.tap();
+  await expect(page.locator('.steps details[open],.spark,.halo')).toHaveCount(0);
+  await page.close();
+});
+
+test('pointer proximity leaves assigned lights and the reserve alone',async({page})=>{
+  await page.locator('#mastery').evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+  await page.waitForSelector('.embers [data-phase=attracted]');
+  await page.mouse.move(740,250,{steps:12});
+  await expect(page.locator('.embers [data-phase].near')).toHaveCount(0);
+  expect(await page.locator('.embers .near').count()).toBeLessThanOrEqual(3);
+  expect(await page.locator('.embers i:not([data-phase])').count()).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('#focus-title')).not.toHaveAttribute('data-writing','',{timeout:7000});
+});

@@ -137,9 +137,10 @@ function chapters() {
   const wide = matchMedia('(min-width:1360px) and (min-height:520px)');
   let active = -1;
   let tops:number[] = [];
+  let bottom = 0;
   function update() {
     const line = scrollY+innerHeight*.32;
-    const last = scrollY+innerHeight >= document.body.scrollHeight-2;
+    const last = scrollY+innerHeight >= bottom-2;
     const index = last ? links.length-1 : tops.filter(top=>top<=line).length-1;
     if (active===index) return;
     active = index;
@@ -151,6 +152,7 @@ function chapters() {
     });
   }
   function measure() {
+    bottom = document.body.scrollHeight;
     tops = sections.map(section=>section.offsetTop);
     update();
   }

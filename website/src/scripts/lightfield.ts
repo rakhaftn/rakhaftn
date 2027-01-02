@@ -64,6 +64,7 @@ export function lightfield() {
         x:rect.left+jitter()*7,y:rect.top+jitter()*12,bend:jitter()*110,
         dx:0,dy:0,release:0});
       point.style.animationPlayState = 'paused';
+      point.classList.remove('near');
       point.dataset.phase = 'attracted';
     }
   }
@@ -220,20 +221,24 @@ function celestialPointer(pool:HTMLElement[]) {
     nearby.forEach(p=>p.classList.remove('near'));
     nearby = [];
   }
+  function displacement(position:number,size:number) {
+    return Math.max(-6,Math.min(6,12*position/size-6));
+  }
   function move(event:PointerEvent) {
     if (event.pointerType==='touch') return hide();
     const {clientX:x,clientY:y,timeStamp:now} = event;
-    const scene = event.target instanceof Element && event.target.closest('.hero,#wanderer figure');
+    const target = event.target instanceof Element ? event.target : null;
+    const scene = target?.closest('.hero,#wanderer figure');
     const layer = scene ? scene.querySelector<HTMLElement>(':scope > .mist,:scope > img:not(.landscape)') : null;
-    if (layer!==art || offset!==scrollY) {
+    if (layer!==art || (art && offset!==scrollY)) {
       resetArt();
       art = layer;
       offset = scrollY;
       if (scene && art) bounds = scene.getBoundingClientRect();
     }
     if (art) {
-      const dx = ((x-bounds.left)/bounds.width-.5)*12;
-      const dy = ((y-bounds.top)/bounds.height-.5)*12;
+      const dx = displacement(x-bounds.left,bounds.width);
+      const dy = displacement(y-bounds.top,bounds.height);
       art.style.translate = `${dx}px ${dy}px`;
     }
     if (now>=next) {
@@ -241,12 +246,12 @@ function celestialPointer(pool:HTMLElement[]) {
       // Approximate proximity from drift anchors without measuring animated layout.
       const points = pool.filter(p=>!p.dataset.phase &&
         Math.hypot(parseFloat(p.style.left)*innerWidth/100-x,parseFloat(p.style.top)*innerHeight/100-y)<150).slice(0,3);
-      nearby.forEach(p=>p.classList.remove('near'));
-      points.forEach(p=>p.classList.add('near'));
+      for (const p of nearby) if (!points.includes(p)) p.classList.remove('near');
+      for (const p of points) if (!nearby.includes(p)) p.classList.add('near');
       nearby = points;
     }
     halo.style.transform = `translate(${x}px,${y}px)`;
-    halo.style.opacity = event.target instanceof Element && event.target.closest('a,button,summary,select') ? '.12' : '.08';
+    halo.style.opacity = target?.closest('a,button,summary,select') ? '.12' : '.08';
     clearTimeout(idle);
     idle = window.setTimeout(hide,600);
   }

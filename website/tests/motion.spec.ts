@@ -72,7 +72,7 @@ test('native scroll, parallax and motion switching',async({page})=>{
     await expect(art).toHaveCSS('transform','none');
     await expect(page.locator('.heading').last()).toHaveCSS('opacity','1');
   }
-  await page.locator('nav a').last().click();
+  await page.locator('#navigation a').last().click();
   await expect(page).toHaveURL(/#summoning$/);
   await expect(page.locator('#summoning')).toBeInViewport();
   await expect(page.locator('.ghost')).toHaveAttribute('href',/^https:\/\/github.com\//);
