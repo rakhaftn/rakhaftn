@@ -23,6 +23,9 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
       try { saved = localStorage.getItem('kir-motion'); } catch {}
       const limited = navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData;
       root.dataset.motion = ['full','off','reduced'].includes(saved) ? saved : limited ? 'reduced' : 'full';
+      try {
+        if (limited || sessionStorage.getItem('kir-slow-focus')) root.dataset.lightFocus = '';
+      } catch {}
       window.onpagereveal = event => { window.kirArrival = event.viewTransition; };
     })();
   </script>
@@ -46,9 +49,9 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
   {url.pathname===home && <>
     <dialog id="awakening" aria-label="A realm awaits" style={{backgroundImage:`linear-gradient(#08091999,#080919e6),url(${home}profile/gate.webp)`}}>
       <button type="button">
-        A REALM AWAITS
+        <span class="invitation">A REALM AWAITS</span>
         <span class="welcome">WELCOME</span>
-        <span class="enter-hint">CLICK TO ENTER</span>
+        <span class="sr-only">Enter KIR’s portfolio</span>
       </button>
       <p>KIR · THE WANDERER</p>
     </dialog>
@@ -66,7 +69,10 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
             if (gate.classList.contains('entering')) return;
             gate.classList.add('entering');
             try { await Promise.allSettled(gate.getAnimations().map(a => a.finished)); }
-            finally { gate.close(); }
+            finally {
+              gate.close();
+              gate.classList.remove('entering');
+            }
           };
           window.addEventListener('pagehide', () => gate.close(), {once:true});
           gate.showModal();

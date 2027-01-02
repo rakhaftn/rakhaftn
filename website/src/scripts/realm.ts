@@ -42,10 +42,14 @@ async function apply() {
   root.dataset.motion = active ? 'full' : picker.value === 'off' ? 'off' : 'reduced';
   if (system.matches && picker.value === "full") picker.value = "reduced";
   if (gate?.open && picker.value !== 'full') gate.close();
-  if (!active || !hero || gate?.open || arriving) return;
+  if (!active || !hero || arriving) return;
+  if (gate?.open) {
+    // The dialog shares the landscape. Decode it before the two layers overlap.
+    for (const image of hero.querySelectorAll('img')) void image.decode().catch(()=>{});
+  }
   try {
     const { start } = await import('./light');
-    if (version === current) cleanup = start(hero, Boolean(limited));
+    if (version === current) cleanup = start(hero, Boolean(limited), gate);
   } catch (error) {
     console.warn('Ambient motion unavailable',error);
   }
@@ -56,7 +60,6 @@ picker.onchange = () => {
   try { localStorage.setItem('kir-motion',saved); } catch {}
   void apply();
 };
-gate?.addEventListener('close',apply);
 system.addEventListener('change',apply);
 document.addEventListener('visibilitychange',apply);
 void apply();
@@ -67,10 +70,16 @@ if (early.kirArrival) arrive(early.kirArrival);
 delete early.kirArrival;
 
 function arrive(viewTransition:ViewTransition|null) {
-  if (!viewTransition) return;
+  if (!viewTransition) {
+    delete root.dataset.lightFocus;
+    return;
+  }
   // A second navigation can invalidate the snapshots before first paint.
   void viewTransition.ready.catch(() => {});
-  if (root.dataset.motion === 'off') return viewTransition.skipTransition();
+  if (root.dataset.motion === 'off') {
+    delete root.dataset.lightFocus;
+    return viewTransition.skipTransition();
+  }
   arriving = true;
   if (hero) void apply();
   const interrupt = () => viewTransition.skipTransition();
@@ -78,16 +87,9 @@ function arrive(viewTransition:ViewTransition|null) {
   for (const type of ['pointerdown','keydown','wheel']) {
     window.addEventListener(type, interrupt, {signal:controller.signal, passive:true});
   }
-  let frame = 0, last = 0, slow = 0;
-  function sample(now:number) {
-    slow = last && now-last > 45 ? slow+1 : 0;
-    last = now;
-    if (slow >= 3) root.dataset.lightFocus = '';
-    else frame = requestAnimationFrame(sample);
-  }
-  if (root.dataset.motion === 'full') frame = requestAnimationFrame(sample);
+  const stop = monitorFrames();
   function finish() {
-    cancelAnimationFrame(frame);
+    stop?.();
     delete root.dataset.lightFocus;
     controller.abort();
     arriving = false;
@@ -95,3 +97,22 @@ function arrive(viewTransition:ViewTransition|null) {
   }
   void viewTransition.finished.then(finish,finish);
 }
+
+function monitorFrames() {
+  if (root.dataset.motion !== 'full' || root.hasAttribute('data-light-focus')) return;
+  let frame = 0, last = 0, slow = 0;
+  function sample(now:number) {
+    slow = last && now-last > 28 ? slow+1 : 0;
+    last = now;
+    // Choose the cheaper filter on the next navigation, never halfway through a fade.
+    if (slow >= 5) {
+      try { sessionStorage.setItem('kir-slow-focus','1'); } catch {}
+    } else frame = requestAnimationFrame(sample);
+  }
+  frame = requestAnimationFrame(sample);
+  return () => cancelAnimationFrame(frame);
+}
+gate?.querySelector('button')?.addEventListener('click',()=>{
+  const stop = monitorFrames();
+  if (stop) gate.addEventListener('close',stop,{once:true});
+},{once:true});

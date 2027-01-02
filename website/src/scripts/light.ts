@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export function start(hero:HTMLElement, limited:boolean) {
+export function start(hero:HTMLElement, limited:boolean, gate:HTMLDialogElement|null) {
   gsap.registerPlugin(ScrollTrigger);
   const effects = gsap.context(()=>{
     for (const heading of document.querySelectorAll('.heading, .projects article, .folio')) {
@@ -53,13 +53,15 @@ export function start(hero:HTMLElement, limited:boolean) {
       ctx.fill();
     }
   }
+  function syncPaint() {
+    cancelAnimationFrame(frame);
+    if (!gate?.open && hero.classList.contains('visible-scene')) frame=requestAnimationFrame(paint);
+  }
+  if (gate?.open) gate.addEventListener('close',syncPaint,{once:true});
   const observer=new IntersectionObserver(entries=>{
     for (const entry of entries) {
       entry.target.classList.toggle('visible-scene',entry.isIntersecting);
-      if (entry.target===hero) {
-        cancelAnimationFrame(frame);
-        if (entry.isIntersecting) frame=requestAnimationFrame(paint);
-      }
+      if (entry.target===hero) syncPaint();
     }
   });
   observer.observe(hero);
@@ -67,6 +69,7 @@ export function start(hero:HTMLElement, limited:boolean) {
   if (about) observer.observe(about);
   return ()=>{
     cancelAnimationFrame(frame);
+    gate?.removeEventListener('close',syncPaint);
     observer.disconnect();
     resize.disconnect();
     ctx?.clearRect(0,0,width,height);

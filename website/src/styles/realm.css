@@ -251,21 +251,29 @@ html:has(#awakening[open]) {overflow:hidden}
 #awakening::backdrop {background:transparent}
 #awakening button {padding:1rem;letter-spacing:inherit}
 #awakening button:focus-visible {outline:none}
-#awakening button:focus-visible .enter-hint {outline:2px solid currentColor;outline-offset:.6em}
+#awakening button:focus-visible .invitation {outline:2px solid currentColor;outline-offset:.5em}
+#awakening ~ main .hero :is(.crest,h1) {animation-delay:0s}
+#awakening[open] ~ main .hero .mist {opacity:.35}
+#awakening[open] ~ main .hero :is(.crest,.mist,h1),
+#awakening[open] ~ main .hero .crest::after {animation:none}
+[data-motion=full] #awakening ~ main canvas {transition:opacity .6s}
+#awakening[open] ~ main canvas {opacity:0}
 #awakening .welcome {
   display:block;font-size:min(13vw,19vh,10rem);line-height:1.6;letter-spacing:.055em;
   background:linear-gradient(175deg,#fff5d6 20%,#ffe7a3 48%,#b48a42 74%,#fff4d0 88%);
   background-clip:text;color:transparent
 }
-#awakening p {margin-top:8vh;color:var(--gold)}
+#awakening p {margin-top:3vh;color:var(--gold)}
 @media (forced-colors:active) {#awakening .welcome {color:ButtonText}}
 @media (prefers-reduced-motion:no-preference) {
   #awakening[open] .welcome {animation:kindle 8s ease-in-out infinite}
-  #awakening.entering {animation:enter-realm 1.65s ease-in-out forwards}
-  #awakening.entering button {transition:opacity .8s;opacity:0}
+  #awakening.entering {animation:enter-realm 2s cubic-bezier(.42,0,.3,1) forwards}
+  #awakening.entering .welcome {animation-play-state:paused}
+  #awakening.entering button {animation:answer .75s cubic-bezier(.37,0,.63,1)}
 }
-@keyframes kindle {10% {filter:brightness(1.14) drop-shadow(0 0 15px #ffd87599)} 52%,100% {filter:none}}
-@keyframes enter-realm {to {opacity:0;transform:scale(1.035)}}
+@keyframes kindle {10% {text-shadow:0 0 16px #ffd87580} 52%,100% {text-shadow:0 0 16px transparent}}
+@keyframes answer {40% {filter:brightness(1.14);transform:scale(1.016)}}
+@keyframes enter-realm {to {opacity:0}}
 
 ::view-transition {pointer-events:none}
 :root {
@@ -274,36 +282,33 @@ html:has(#awakening[open]) {overflow:hidden}
   --focus-blur:11px;
   --focus-scale:1.045;
 }
-::view-transition-group(root) {animation:none}
-::view-transition-old(root),::view-transition-new(root) {
-  animation:soft-focus 180ms ease both;mix-blend-mode:plus-lighter
-}
-::view-transition-old(root) {animation-direction:reverse}
+::view-transition-group(root),::view-transition-old(root) {animation:none}
+::view-transition-old(root),::view-transition-new(root) {mix-blend-mode:normal}
+::view-transition-new(root) {animation:soft-focus 180ms ease both}
 @keyframes soft-focus {from {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
   html[data-motion=full] {scroll-behavior:smooth}
-  [data-motion=full]::view-transition-old(root),
-  [data-motion=full]::view-transition-new(root) {
-    animation:depart var(--focus-time) ease-in-out both
+  /* Composite the two snapshots first so both share one continuous lens. */
+  [data-motion=full]::view-transition-image-pair(root) {
+    animation:focus-realm var(--focus-time) cubic-bezier(.37,0,.63,1) both
   }
-  [data-motion=full]::view-transition-new(root) {animation-name:arrive}
+  [data-motion=full]::view-transition-new(root) {
+    animation:arrive var(--focus-time) cubic-bezier(.37,0,.63,1) both
+  }
+  [data-motion=full][data-light-focus]::view-transition-image-pair(root) {animation:none}
+  [data-motion=full][data-light-focus]::view-transition-old(root) {
+    animation:drift var(--focus-time) cubic-bezier(.37,0,.63,1) both
+  }
+  [data-motion=full][data-light-focus]::view-transition-new(root) {animation-name:arrive,drift}
 }
 [data-motion=off]::view-transition-old(root) {display:none}
 [data-motion=off]::view-transition-new(root) {animation:none}
-@keyframes depart {
-  0% {opacity:1;transform:scale(1);filter:blur(0) brightness(1)}
-  41% {opacity:.94}
-  50%,100% {transform:scale(var(--focus-scale));filter:blur(var(--focus-blur)) brightness(.86)}
-  66%,100% {opacity:0}
+@keyframes focus-realm {
+  0%,100% {transform:scale(1);filter:blur(0) brightness(1)}
+  50% {transform:scale(var(--focus-scale));filter:blur(var(--focus-blur)) brightness(.9)}
 }
+@keyframes drift {50% {transform:scale(var(--focus-scale))}}
 @keyframes arrive {
-  0%,41% {opacity:0;transform:scale(var(--focus-scale));filter:blur(var(--focus-blur)) brightness(.86)}
-  66% {opacity:1}
-  100% {transform:scale(1);filter:blur(0) brightness(1)}
+  0%,34% {opacity:0}
+  66%,100% {opacity:1}
 }
-/* Preserve crossfade timing when the compositor cannot sustain both filters. */
-[data-light-focus]::view-transition-old(root),
-[data-light-focus]::view-transition-new(root) {
-  filter:none!important;transform:none!important;mix-blend-mode:normal
-}
-[data-light-focus]::view-transition-old(root) {opacity:1!important}

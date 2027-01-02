@@ -137,3 +137,41 @@ test('landscape menu keeps the final link in reach',async({page})=>{
   await last.focus();
   await expect(last).toBeInViewport({ratio:1});
 });
+
+for (const width of [390,1440]) {
+  test('project cover requests and decoding at '+width, async ({page,baseURL})=>{
+    await page.setViewportSize({width,height:900});
+    const failures:string[] = [];
+    page.on('response',response=>{
+      if (response.status() >= 400) failures.push(response.status()+' '+response.url());
+    });
+    page.on('requestfailed',request=>{
+      if (['image','font','stylesheet','script'].includes(request.resourceType())) failures.push(request.url());
+    });
+    const check = async ()=>{
+      const covers = page.locator('.projects article > img');
+      await expect(covers).toHaveCount(4);
+      for (const id of ['gema','hapiyo','nextock','ai-central']) {
+        const cover = page.locator('#'+id+' > img');
+        await expect(cover).toHaveAttribute('src',new URL('covers/'+id+'.svg',baseURL).pathname);
+        expect(await cover.evaluate(async (image:HTMLImageElement)=>{
+          image.loading='eager';
+          await image.decode();
+          return image.naturalWidth>0 && image.naturalHeight>0;
+        })).toBe(true);
+      }
+      expect(failures).toEqual([]);
+    };
+    await page.goto('./projects/');
+    await check();
+    await page.reload();
+    await check();
+    await page.goto('./about/');
+    if (width < 951) await page.locator('.menu').click();
+    await page.locator('nav a[href$="/projects/"]').click();
+    await check();
+    await page.goBack();
+    await page.goForward();
+    await check();
+  });
+}

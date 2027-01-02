@@ -5,11 +5,16 @@ test('Welcome is modal, keyboard accessible and session scoped', async ({page})=
   await page.goto('./');
   const button = page.getByRole('button',{name:/Welcome/i});
   await expect(button).toBeFocused();
+  await expect(button).toHaveAccessibleName(/welcome.*enter kir’s portfolio/i);
+  await expect(page.locator('#awakening')).not.toContainText(/click to enter/i);
   await page.keyboard.press('Tab');
   await expect(page.locator('header :focus')).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await button.press('Space');
   await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('#awakening')).toBeHidden();
+  await expect(page.locator('#awakening')).not.toHaveClass(/entering/);
+  await expect(page.locator('.hero')).toHaveClass(/visible-scene/);
   await page.reload();
   await expect(button).toBeHidden();
   await page.getByRole('link',{name:'About',exact:true}).click();
@@ -42,7 +47,7 @@ test('full focus timing, interruption and rapid navigation', async ({page})=>{
   await page.locator('nav a').nth(2).click();
   await expect(page).toHaveURL(/journey\/$/);
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().some(a=>
-    a instanceof CSSAnimation && ['depart','arrive'].includes(a.animationName)))).toBe(false);
+    a instanceof CSSAnimation && ['depart','arrive','focus-realm','drift'].includes(a.animationName)))).toBe(false);
   await expect(page.locator('.chronicle')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
 });
@@ -98,4 +103,17 @@ test('browser runs the focus animation and respects Off', async ({page})=>{
   await page.locator('nav a').first().click();
   await expect(page.locator('html')).toHaveAttribute('data-motion','off');
   expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
+});
+
+test('slow-frame fallback keeps the scale and fade until cleanup',async({page})=>{
+  await page.goto('./about/');
+  await page.getByLabel('Motion').selectOption('full');
+  await page.evaluate(()=>sessionStorage.setItem('kir-slow-focus','1'));
+  await page.locator('nav a').nth(1).click();
+  await page.waitForFunction(()=>{
+    const names = document.getAnimations().map(a=>(a as CSSAnimation).animationName);
+    return names.includes('drift') && names.includes('arrive') && !names.includes('focus-realm');
+  },undefined,{timeout:5000});
+  await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
+  await expect(page.locator('.projects')).toBeVisible();
 });
