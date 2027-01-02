@@ -49,11 +49,13 @@ option {background:var(--mid)}
 .scroll {position:absolute;bottom:4%;width:48px;height:48px;display:grid;place-items:center;color:var(--light);font:1.6rem Georgia}
 .scroll::before {content:"";position:absolute;width:29px;height:29px;transform:rotate(45deg);border:1px solid var(--gold)}
 .chapter {width:min(1120px,88%);margin:auto;padding-block:clamp(3rem,5vw,5.5rem)}
-.heading {text-align:center;margin-bottom:2.6rem}
+section.chapter {padding-block:clamp(21px,3.6vw,36px)}
+.heading {text-align:center;margin-bottom:clamp(24px,3vw,32px)}
+.heading .ornament {margin-block:0 14px}
 h2,h3,.inner h1 {font:500 clamp(2rem,4vw,3.7rem)/1.2 var(--display);text-wrap:balance;color:var(--ivory)}
 h3 {font-size:clamp(1.18rem,1.7vw,1.45rem);color:var(--light);line-height:1.4}
 .chapter p {color:var(--silver)}
-.sub {text-align:center;margin:-1.6rem auto 2.7rem;font-size:1.28rem}
+.sub {text-align:center;margin:0 auto 1.75rem;font-size:1.28rem}
 .about {display:grid;grid-template-columns:45% 55%;align-items:center}
 .about .heading {text-align:left;margin-bottom:2rem}
 .about .ornament {justify-content:start}
@@ -71,7 +73,8 @@ h3 {font-size:clamp(1.18rem,1.7vw,1.45rem);color:var(--light);line-height:1.4}
 .pillars li {padding-top:1.6rem;border-top:1px solid var(--rule)}
 .pillars img {margin-bottom:1rem}
 .pillars p,.projects p {margin-top:.7rem}
-.steps {position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:196px;isolation:isolate}
+.steps {position:relative;display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:116px;isolation:isolate}
+@media(min-width:951px) and (max-width:1023px) {.steps {padding-bottom:147px}}
 .steps::before {content:"";position:absolute;inset:37px 10% auto;height:1px;background:var(--rule);z-index:-1}
 summary {display:flex;align-items:center;flex-direction:column;gap:.55rem;font:500 1.12rem var(--display);padding-bottom:.6rem}
 summary::-webkit-details-marker {display:none}
@@ -364,24 +367,18 @@ html:has(#awakening[open]) {overflow:hidden}
 /* Each point has a fixed halo. Only its position and transparency change. */
 .chapter[data-celestial],.folio[data-celestial],.creed [data-celestial],
 .pillars [data-celestial],.steps [data-celestial] {position:relative}
-.embers {position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict}
-.hero .embers {z-index:-1}
+.embers {position:fixed;inset:0;overflow:hidden;pointer-events:none;contain:strict;z-index:2}
 .embers i,[data-celestial]:is(.pillars li,.steps summary,.creed li,.projects article,.folio,.chronicle)::after {
   content:"";position:absolute;pointer-events:none;width:3px;aspect-ratio:1;border-radius:50%;
   background:var(--light);box-shadow:0 0 4px var(--royal),0 0 11px 3px #c6ac7370
 }
-.embers i {top:100%;animation:drift linear infinite}
-.embers i:nth-child(even) {--sway:-1}
-.embers {container-type:size}
-footer .embers {opacity:.65}
+.embers i {animation:drift ease-in-out infinite alternate}
 @keyframes drift {
-  0%,100% {opacity:0}
-  22%,67% {opacity:.72}
-  32% {transform:translate(calc(12px * var(--sway,1)),-32cqh)}
-  71% {transform:translate(calc(-9px * var(--sway,1)),-71cqh)}
-  100% {transform:translate(4px,-100cqh)}
+  0% {opacity:.17;transform:translate(-2vw,6vh)}
+  32% {opacity:.55;transform:translate(2vw,-2vh)}
+  68% {opacity:.28;transform:translate(1vw,-6vh)}
+  100% {opacity:.62;transform:translate(-3vw,1vh)}
 }
-@media(max-width:700px) {.embers i:nth-child(even) {display:none}}
 
 :is(.pillars,.steps,.creed) [data-celestial] img,
 [data-motion=reduced] :is(.pillars,.steps,.creed) img {
@@ -442,4 +439,24 @@ footer .embers {opacity:.65}
 @keyframes astral {
   0%,15% {background-position:100% 0,0 0}
   55%,100% {background-position:0 0,0 0}
+}
+
+.embers i {transition:scale .32s}
+.embers i::after {
+  content:"";position:absolute;inset:-1px;border-radius:50%;opacity:0;
+  background:var(--light);box-shadow:0 0 6px var(--royal);transition:opacity .25s
+}
+.embers i:is([data-phase=attracted],[data-phase=inscription])::after {opacity:1}
+.embers [data-phase=attracted] {scale:1.45}
+.embers [data-phase=inscription] {scale:2}
+:is([data-awaiting],[data-writing]) {
+  -webkit-text-fill-color:currentColor!important;background:none!important;
+  animation:none!important
+}
+[data-awaiting] {color:#c6ac73a6!important}
+[data-writing] span:not(.formed) {color:#c6ac7338}
+[data-writing] .formed {animation:inscribe .3s ease-out}
+@keyframes inscribe {
+  from {color:#c6ac7338;text-shadow:0 0 3px var(--gold)}
+  40% {color:#fff4ca;text-shadow:0 0 12px var(--royal)}
 }

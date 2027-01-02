@@ -82,6 +82,8 @@ test('home remains usable without scripts',async({browser,baseURL})=>{
   const page = await browser.newPage({baseURL,javaScriptEnabled:false});
   await page.goto('./');
   await expect(page.locator('dialog')).toBeHidden();
+  await expect(page.getByRole('heading',{name:'The Pillars of Mastery'})).toBeVisible();
+  await expect(page.locator('.embers,[data-awaiting]')).toHaveCount(0);
   await page.locator('.actions a').first().click();
   await expect(page.locator('#wanderer')).toBeInViewport();
   await page.close();
@@ -215,7 +217,7 @@ test('gold follows visible Arsenal order and stops outside Full',async({page})=>
 test('celestial light moves locally and stops offscreen or outside Full',async({page})=>{
   await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
   await page.goto('./#top');
-  const spark = page.locator('.hero .embers i').first();
+  const spark = page.locator('.embers i').first();
   await expect(spark).toHaveCSS('animation-name','drift');
   const initial = await spark.evaluate(el=>getComputedStyle(el).transform);
   await expect.poll(()=>spark.evaluate(el=>getComputedStyle(el).transform)).not.toBe(initial);
@@ -227,7 +229,8 @@ test('celestial light moves locally and stops offscreen or outside Full',async({
   ]) {
     const item = page.locator(selector).first();
     await item.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
-    await expect(spark).toHaveCount(0);
+    await expect(spark).toBeAttached();
+    await expect(page.locator('.hero')).not.toHaveClass(/visible-scene/);
     await expect(item).toHaveCSS('animation-name','none');
     await expect.poll(()=>item.evaluate(el=>getComputedStyle(el,'::after').animationName)).toBe(name);
     const position = ()=>item.evaluate(el=>getComputedStyle(el,'::after').transform);
@@ -241,4 +244,88 @@ test('celestial light moves locally and stops offscreen or outside Full',async({
     await expect(page.locator('[data-celestial],.embers')).toHaveCount(0);
     await expect(page.locator('.projects article').first()).toHaveCSS('animation-name','none');
   }
+});
+
+test('inscription borrows existing lights, spells a wrapped heading and releases them',async({page})=>{
+  await page.setViewportSize({width:320,height:800});
+  await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
+  await page.goto('./#top');
+  const heading = page.locator('#focus-title');
+  await expect(heading).toHaveAttribute('data-awaiting','');
+  await expect(page.locator('.embers')).toHaveAttribute('aria-hidden','true');
+  const pool = await page.locator('.embers i').elementHandles();
+  expect(pool).toHaveLength(24);
+  await expect(page.locator(".embers")).toHaveCount(1);
+  const result = await heading.evaluate(async title=>{
+    const height = title.clientHeight;
+    const points = [...document.querySelectorAll<HTMLElement>('.embers i')];
+    const start = points.map(p=>p.getBoundingClientRect());
+    const order:string[] = [];
+    let jump = 0, released = false, free = points.length;
+    const launched = new Set<Element>();
+    const observer = new MutationObserver(()=>{
+      const prefix = [...title.querySelectorAll('.formed')].map(n=>n.textContent).join('');
+      if (prefix && prefix!==order.at(-1)) order.push(prefix);
+      points.forEach((p,i)=>{
+        if (p.dataset.phase==='release') released = true;
+        if (p.dataset.phase==='attracted' && !launched.has(p)) {
+          const r = p.getBoundingClientRect();
+          if (launched.size<2) jump = Math.max(jump,Math.hypot(r.x-start[i].x,r.y-start[i].y));
+          launched.add(p);
+        }
+      });
+      free = Math.min(free,points.filter(p=>!p.dataset.phase).length);
+    });
+    observer.observe(title,{attributes:true,subtree:true});
+    observer.observe(points[0].parentElement!,{attributes:true,attributeFilter:['data-phase'],subtree:true});
+    scrollTo({top:title.getBoundingClientRect().top+scrollY-500,behavior:'instant'});
+    await new Promise<void>(resolve=>{
+      function settled() {
+        if (released && !title.hasAttribute('data-writing') && points.every(p=>!p.dataset.phase)) resolve();
+        else requestAnimationFrame(settled);
+      }
+      requestAnimationFrame(settled);
+    });
+    observer.disconnect();
+    return {order,released,jump,free,height,final:title.clientHeight};
+  });
+  const text = 'ThePillarsofMastery';
+  expect(result.order).toEqual(Array.from(text,(_,i)=>text.slice(0,i+1)));
+  expect(result.height).toBeGreaterThan(60);
+  expect(result.height).toBe(result.final);
+  expect(result.jump).toBeLessThan(16);
+  expect(result.free).toBeGreaterThan(0);
+  expect(result.released).toBe(true);
+  await expect(page.locator('.embers [data-phase]')).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'The Pillars of Mastery'})).toBeVisible();
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await page.setViewportSize({width:850,height:390});
+  await heading.scrollIntoViewIfNeeded();
+  await expect(heading.locator('span')).toHaveCount(0);
+  expect(await pool[0].evaluate(p=>p===document.querySelector('.embers i'))).toBe(true);
+});
+
+test('inscription handles rapid scrolling, focus and motion cleanup',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
+  await page.goto('./#top');
+  const title = page.locator('#tools-title');
+  await expect(title).toHaveAttribute('data-awaiting','');
+  await title.evaluate(el=>el.scrollIntoView({behavior:'instant',block:'center'}));
+  await expect(title).toHaveAttribute('data-writing','');
+  await page.setViewportSize({width:390,height:844});
+  await page.locator('.tools a').first().focus();
+  await expect(page.locator('.tools li').first()).toHaveCSS('opacity','1');
+  await expect(title).not.toHaveAttribute('data-writing');
+  for(const id of ['#craft','#creed','#expeditions','#summoning']) {
+    await page.locator(id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));
+  }
+  await expect(page.locator('[data-writing]')).toHaveCount(0);
+  for(const mode of ['reduced','off','full']) {
+    await page.getByLabel('Motion').selectOption(mode);
+    await expect(page.locator('.embers')).toHaveCount(mode==='full'?1:0);
+    if (mode!=='full') await expect(page.locator('[data-awaiting],[data-writing]')).toHaveCount(0);
+  }
+  await page.goto('./#craft');
+  await expect(page.locator('#craft-title')).toHaveText('The Path of Craft');
+  await expect(page.locator('#craft-title span')).toHaveCount(0);
 });

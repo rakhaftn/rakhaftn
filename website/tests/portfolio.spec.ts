@@ -58,6 +58,13 @@ for (const width of [320,390,768,1024,1440,1920]) {
     });
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);
     await expect(page.locator('.tools li')).toHaveCount(11);
+    const gap = await page.evaluate(()=>{
+      const top = document.querySelector('#mastery .ornament')!.getBoundingClientRect().top;
+      return top-document.querySelector('.tools')!.getBoundingClientRect().bottom;
+    });
+    const [min,max] = width<700 ? [36,48] : width<951 ? [48,64] : [64,80];
+    expect(gap).toBeGreaterThanOrEqual(min);
+    expect(gap).toBeLessThanOrEqual(max);
     await expect(page.locator('.projects article')).toHaveCount(4);
     expect(await page.evaluate(brokenFragments)).toEqual([]);
     if(width<951) await page.getByRole('button',{name:'Menu'}).click();
