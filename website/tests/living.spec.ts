@@ -56,3 +56,11 @@ test('chapters track anchors and reserve the desktop gutter',async({page})=>{
   await page.setViewportSize({width:1024,height:768});
   await expect(rail).toBeHidden();
 });
+
+test('horizon returns focus without a new entrance',async({page})=>{
+  await expect(page.locator('footer p')).toContainText('I forge systems that endure.');
+  await page.getByRole('link',{name:/Return to the Beginning/}).press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(0);
+  await expect(page.locator('dialog')).toBeHidden();
+});

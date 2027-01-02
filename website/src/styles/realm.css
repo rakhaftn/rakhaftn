@@ -507,3 +507,10 @@ html:has(#awakening[open]) {overflow:hidden}
     background:var(--night);color:var(--light);font-family:var(--display);border-bottom:1px solid var(--gold)
   }
 }
+
+footer::before {
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 38% 44% at 50% 58%,#d4af371a,transparent)
+}
+footer p {color:#f1e4c4;text-shadow:0 2px 9px black,0 0 14px #c6ac7340}
+footer .link::before {content:"";width:7px;height:7px;rotate:45deg;border:1px solid var(--gold);margin-right:1em;box-shadow:0 0 9px var(--gold)}

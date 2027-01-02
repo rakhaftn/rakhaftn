@@ -5,7 +5,7 @@ const revealed = new WeakSet<Element>();
 const content = [
   '.heading .ornament','.chapter > .sub','#wanderer p','#wanderer .link','#wanderer figure',
   '.tools li','.pillars li','.steps summary','.creed li','.projects article','.folio',
-  '.chronicle li','#viewer','#summoning a','#the-northern-star + p','footer a'
+  '.chronicle li','#viewer','#summoning a','#the-northern-star + p','footer p','footer a'
 ].join(',');
 const artifacts = [
   skies, content, '.crest', '.hero h1', '.chapter:not(#arsenal) .heading h2', '.inner h1',
