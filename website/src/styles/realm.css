@@ -461,3 +461,13 @@ html:has(#awakening[open]) {overflow:hidden}
   from {opacity:0;color:var(--gold);text-shadow:none}
   40% {opacity:1;color:#fff4ca;text-shadow:0 0 12px var(--royal)}
 }
+
+.spark {position:fixed;top:0;left:0;z-index:6;pointer-events:none;opacity:0;width:2px;height:3px;background:var(--light);box-shadow:0 0 5px var(--gold)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  [data-motion=full] :is(summary,#buttons button,.tools li,.folio) {
+    transition:color .4s,border-color .4s,translate .4s ease-out,text-shadow .4s
+  }
+  [data-motion=full] :is(summary,#buttons button,.tools li,.folio):hover {
+    translate:0 -2px;text-shadow:0 0 12px #ffd87566;border-color:var(--gold)
+  }
+}

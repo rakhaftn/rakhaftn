@@ -14,6 +14,7 @@ const artifacts = [
 
 export function goldenFlow(gate:HTMLDialogElement|null) {
   const stopField = gate?.open ? undefined : lightfield();
+  const stopInteraction = gate?.open ? undefined : interaction();
   const order = gate?.open
     ? ['.gate-seal','.welcome','.invitation','p'].map(selector=>gate.querySelector(selector)!)
     : Array.from(document.querySelectorAll('.tools li'));
@@ -102,9 +103,49 @@ export function goldenFlow(gate:HTMLDialogElement|null) {
   return ()=>{
     observer.disconnect();
     stopField?.();
+    stopInteraction?.();
     clearTimeout(timer);
     document.removeEventListener('animationend',faded);
     document.removeEventListener('focusin',focus);
     visible.forEach(deactivate);
+  };
+}
+
+const controls = 'a[href],button,summary';
+
+function interaction() {
+  const sparks:HTMLElement[] = [];
+  let press:Animation|undefined;
+  function activate(event:MouseEvent) {
+    const control = event.target instanceof Element && event.target.closest(controls);
+    if (!control || event.defaultPrevented) return;
+    const box = control.getBoundingClientRect();
+    const x = event.detail ? event.clientX : box.left+box.width/2;
+    const y = event.detail ? event.clientY : box.top+box.height/2;
+    press?.cancel();
+    press = control.animate([
+      {scale:1},{scale:.97,color:'var(--light)',textShadow:'0 0 10px #ffd87599',offset:.2},{scale:1}
+    ],{duration:500,easing:'ease-out'});
+    for (let i=0;i<7;i++) {
+      if (!sparks[i]) {
+        const spark = document.createElement('i');
+        spark.className = 'spark';
+        spark.setAttribute('aria-hidden','true');
+        document.body.append(spark);
+        sparks.push(spark);
+      }
+      const spark = sparks[i];
+      for (const animation of spark.getAnimations()) animation.cancel();
+      spark.animate([
+        {transform:`translate(${x}px,${y}px)`,opacity:.85},
+        {transform:`translate(${x+(i-3)*7}px,${y-12-Math.random()*28}px)`,opacity:0}
+      ],{duration:520+Math.random()*260,easing:'ease-out'});
+    }
+  }
+  document.addEventListener('click',activate);
+  return ()=>{
+    document.removeEventListener('click',activate);
+    press?.cancel();
+    sparks.forEach(s=>s.remove());
   };
 }
