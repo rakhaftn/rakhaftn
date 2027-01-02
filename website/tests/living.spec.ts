@@ -42,3 +42,17 @@ test('artwork moves within its frame and settles on exit',async({page})=>{
   await page.mouse.move(5,5);
   await expect(art).toHaveCSS('translate','none');
 });
+
+test('chapters track anchors and reserve the desktop gutter',async({page})=>{
+  const rail=page.getByRole('navigation',{name:'Chapters'});
+  await expect(rail).toBeHidden();
+  await page.goto('./#craft');
+  await expect(rail.locator('a')).toHaveCount(7);
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#craft');
+  expect((await rail.boundingBox())!.x).toBeGreaterThan(await page.locator('#wanderer figure').evaluate(el=>el.getBoundingClientRect().right));
+  await rail.locator('[href="#arsenal"]').press('Enter');
+  await expect(page.locator('#tools-title')).toBeFocused();
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href','#arsenal');
+  await page.setViewportSize({width:1024,height:768});
+  await expect(rail).toBeHidden();
+});

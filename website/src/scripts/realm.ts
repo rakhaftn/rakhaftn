@@ -79,6 +79,7 @@ picker.onchange = () => {
 };
 system.addEventListener('change',apply);
 document.addEventListener('visibilitychange',apply);
+if (hero) chapters();
 void apply();
 
 const early = window as Window & {kirArrival?:ViewTransition|null};
@@ -108,4 +109,63 @@ function arrive(viewTransition:ViewTransition|null) {
     else syncGold();
   }
   void viewTransition.finished.then(finish,finish);
+}
+
+function chapters() {
+  const rail = document.createElement('nav');
+  rail.className = 'chapters';
+  rail.setAttribute('aria-label','Chapters');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('section.chapter[id]'));
+  const links = sections.map(section=>{
+    const title = section.querySelector('h2')!;
+    const link = document.createElement('a');
+    link.href = '#'+section.id;
+    const label = section.querySelector('.ornament')!.textContent+' — '+title.textContent;
+    link.setAttribute('aria-label',label);
+    link.onclick = event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // Let the native fragment navigation set its scroll destination first.
+      requestAnimationFrame(()=>{
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
+      });
+    };
+    rail.append(link);
+    return link;
+  });
+  document.body.append(rail);
+  const wide = matchMedia('(min-width:1360px) and (min-height:520px)');
+  let active = -1;
+  let tops:number[] = [];
+  function update() {
+    const line = scrollY+innerHeight*.32;
+    const last = scrollY+innerHeight >= document.body.scrollHeight-2;
+    const index = last ? links.length-1 : tops.filter(top=>top<=line).length-1;
+    if (active===index) return;
+    active = index;
+    rail.toggleAttribute('data-visible',index>=0);
+    links.forEach((link,i)=>{
+      if (i===index) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+      link.classList.toggle('read',i<index);
+    });
+  }
+  function measure() {
+    tops = sections.map(section=>section.offsetTop);
+    update();
+  }
+  const observer = new ResizeObserver(measure);
+  function sync() {
+    if (wide.matches) {
+      observer.observe(document.body);
+      sections.forEach(section=>observer.observe(section));
+      window.addEventListener('scroll',update);
+      measure();
+    } else {
+      observer.disconnect();
+      window.removeEventListener('scroll',update);
+    }
+  }
+  wide.addEventListener('change',sync);
+  sync();
 }

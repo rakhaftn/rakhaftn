@@ -483,3 +483,27 @@ html:has(#awakening[open]) {overflow:hidden}
   [data-motion=full] .projects article > img {transition:scale .8s ease-out,clip-path .8s ease-out;clip-path:inset(0)}
   [data-motion=full] .projects article:hover > img {scale:1.02;clip-path:inset(1%)}
 }
+
+.chapters {display:none}
+@media (min-width:1360px) and (min-height:520px) {
+  .chapters {
+    display:flex;position:fixed;z-index:4;right:20px;top:50%;translate:0 -50%;
+    flex-direction:column;gap:0;opacity:0;visibility:hidden;
+    background:linear-gradient(var(--rule),var(--rule)) center / 1px calc(100% - 44px) no-repeat
+  }
+  [data-motion=full] .chapters {transition:opacity .4s,visibility .4s}
+  .chapters[data-visible] {visibility:visible;opacity:1}
+  .chapters:has(a:last-child[aria-current]):not(:hover,:focus-within) {opacity:.55}
+  .chapters a {position:relative;width:44px;justify-content:center}
+  .chapters a::before {
+    content:"";width:9px;height:9px;rotate:45deg;background:var(--night);border:1px solid var(--gold)
+  }
+  .chapters .read::before {background:var(--gold);box-shadow:0 0 6px var(--rule)}
+  .chapters a:is([aria-current],:hover,:focus-visible)::before {
+    background:var(--light);box-shadow:0 0 0 3px var(--night),0 0 0 4px var(--gold),0 0 15px var(--royal)
+  }
+  .chapters a:is(:hover,:focus-visible)::after {
+    content:attr(aria-label);position:absolute;right:100%;white-space:nowrap;padding:.4rem .8rem;
+    background:var(--night);color:var(--light);font-family:var(--display);border-bottom:1px solid var(--gold)
+  }
+}
