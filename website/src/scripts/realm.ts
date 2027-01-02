@@ -39,7 +39,12 @@ function syncGold() {
   stopGold?.();
   stopGold = undefined;
   if (!arriving && !document.hidden && root.dataset.motion === 'full' && !gate?.classList.contains('entering')) {
-    stopGold = goldenFlow(gate);
+    try {
+      stopGold = goldenFlow(gate);
+    } catch (error) {
+      root.removeAttribute('data-priming');
+      console.warn('Lighting unavailable',error);
+    }
   }
 }
 gate?.querySelector('button')?.addEventListener('click',syncGold);
@@ -87,6 +92,7 @@ function arrive(viewTransition:ViewTransition|null) {
   void viewTransition.ready.catch(() => viewTransition.skipTransition());
   if (root.dataset.motion === 'off') return viewTransition.skipTransition();
   arriving = true;
+  if (root.dataset.motion === 'full') root.setAttribute('data-priming','');
   if (hero) void apply();
   else syncGold();
   const interrupt = () => viewTransition.skipTransition();

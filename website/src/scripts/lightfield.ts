@@ -19,6 +19,7 @@ export function lightfield() {
   let writing:ReturnType<typeof prepare>|undefined;
   let frame = 0;
   let disposed = false;
+  let recovery = 0;
   // Rebase paused lights if their viewport-relative drift anchors move.
   function rebase() {
     if (writing) writing.dirty = true;
@@ -34,6 +35,7 @@ export function lightfield() {
 
   function finish() {
     if (!writing) return;
+    clearTimeout(recovery);
     const {heading,original} = writing;
     resize.unobserve(heading);
     heading.replaceChildren(...original);
@@ -95,8 +97,9 @@ export function lightfield() {
         f.dy = (box.top+f.letter.y-f.y)*u-Math.sin(Math.PI*u)*30;
         if (age>=f.duration && point.dataset.phase==='attracted') {
           point.dataset.phase = 'inscription';
+          f.letter.arrivals++;
         }
-        if (writing && f.letter===nextLetter && !f.letter.formed && age>=f.duration) {
+        if (writing && f.letter===nextLetter && !f.letter.formed && f.letter.arrivals===2) {
           f.letter.formed = now;
           f.letter.node.classList.add('formed');
           if (++writing.formed===writing.letters.length) writing.end = now+300;
@@ -136,18 +139,24 @@ export function lightfield() {
           heading.closest(':target:not(body)') || heading.matches(':focus-within')) continue;
       finish();
       writing = prepare(heading);
+      recovery = window.setTimeout(finish,6000);
       resize.observe(heading);
       if (!frame) frame = requestAnimationFrame(tick);
     }
   },{rootMargin:'0px 0px -24% 0px'});
+  // Transfer the pre-paint guard to the individual headings synchronously.
+  for (const heading of headings) {
+    if (!completed.has(heading) && heading.textContent?.trim() && !heading.closest(':target:not(body)')) {
+      heading.setAttribute('data-awaiting','');
+    }
+  }
+  document.documentElement.removeAttribute('data-priming');
   void document.fonts.ready.then(()=>{
     if (disposed) return;
     for (const heading of headings) {
-      if (completed.has(heading) || !heading.textContent?.trim()) continue;
-      observer.observe(heading);
-      heading.setAttribute('data-awaiting','');
+      if (heading.hasAttribute('data-awaiting')) observer.observe(heading);
     }
-  });
+  }).catch(()=>headings.forEach(h=>h.removeAttribute('data-awaiting')));
   return ()=>{
     disposed = true;
     cancelAnimationFrame(frame);
@@ -163,7 +172,7 @@ export function lightfield() {
 }
 
 const completed = new WeakSet<Element>();
-type Letter = {node:HTMLElement,x:number,y:number,formed:number};
+type Letter = {node:HTMLElement,x:number,y:number,arrivals:number,formed:number};
 type Flight = {
   letter:Letter,start:number,duration:number,x:number,y:number,bend:number,
   dx:number,dy:number,release:number
@@ -177,7 +186,7 @@ function prepare(heading:HTMLElement) {
     if (!char.trim()) return char;
     const node = document.createElement('span');
     node.textContent = char;
-    letters.push({node,x:0,y:0,formed:0});
+    letters.push({node,x:0,y:0,arrivals:0,formed:0});
     return node;
   });
   heading.setAttribute('aria-label',heading.textContent!);

@@ -451,12 +451,13 @@ html:has(#awakening[open]) {overflow:hidden}
 .embers [data-phase=inscription] {scale:2}
 :is([data-awaiting],[data-writing]) {
   -webkit-text-fill-color:currentColor!important;background:none!important;
-  animation:none!important
+  animation:none!important;text-shadow:none!important
 }
-[data-awaiting] {color:#c6ac73a6!important}
-[data-writing] span:not(.formed) {color:#c6ac7338}
+[data-motion=full][data-priming] :is(.heading h2,.inner:not(.study) > h1,#the-northern-star),
+[data-awaiting],[data-writing]::before,[data-writing]::after,
+[data-writing] span:not(.formed) {opacity:0;text-shadow:none!important}
 [data-writing] .formed {animation:inscribe .3s ease-out}
 @keyframes inscribe {
-  from {color:#c6ac7338;text-shadow:0 0 3px var(--gold)}
-  40% {color:#fff4ca;text-shadow:0 0 12px var(--royal)}
+  from {opacity:0;color:var(--gold);text-shadow:none}
+  40% {opacity:1;color:#fff4ca;text-shadow:0 0 12px var(--royal)}
 }

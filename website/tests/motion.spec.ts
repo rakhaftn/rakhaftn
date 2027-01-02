@@ -82,6 +82,7 @@ test('home remains usable without scripts',async({browser,baseURL})=>{
   const page = await browser.newPage({baseURL,javaScriptEnabled:false});
   await page.goto('./');
   await expect(page.locator('dialog')).toBeHidden();
+  await expect(page.getByRole('heading',{name:'The Pillars of Mastery'})).toHaveCSS('opacity','1');
   await expect(page.getByRole('heading',{name:'The Pillars of Mastery'})).toBeVisible();
   await expect(page.locator('.embers,[data-awaiting]')).toHaveCount(0);
   await page.locator('.actions a').first().click();
@@ -252,6 +253,10 @@ test('inscription borrows existing lights, spells a wrapped heading and releases
   await page.goto('./#top');
   const heading = page.locator('#focus-title');
   await expect(heading).toHaveAttribute('data-awaiting','');
+  await expect(heading).toHaveCSS('opacity','0');
+  await expect(heading).toHaveCSS('background-image','none');
+  await expect(heading).toHaveCSS('text-shadow','none');
+  await expect(page.getByRole('heading',{name:'The Pillars of Mastery'})).toHaveCount(1);
   await expect(page.locator('.embers')).toHaveAttribute('aria-hidden','true');
   const pool = await page.locator('.embers i').elementHandles();
   expect(pool).toHaveLength(24);
@@ -261,14 +266,23 @@ test('inscription borrows existing lights, spells a wrapped heading and releases
     const points = [...document.querySelectorAll<HTMLElement>('.embers i')];
     const start = points.map(p=>p.getBoundingClientRect());
     const order:string[] = [];
+    let ghost = false, premature = false, visibleLight = false;
     let jump = 0, released = false, free = points.length;
     const launched = new Set<Element>();
     const observer = new MutationObserver(()=>{
       const prefix = [...title.querySelectorAll('.formed')].map(n=>n.textContent).join('');
-      if (prefix && prefix!==order.at(-1)) order.push(prefix);
+      if (prefix && prefix!==order.at(-1)) {
+        if (points.filter(p=>p.dataset.phase==='inscription').length<2) premature = true;
+        order.push(prefix);
+      }
+      for (const letter of title.querySelectorAll('span:not(.formed)')) {
+        const style = getComputedStyle(letter);
+        if (style.opacity!=='0' || style.textShadow!=='none' || style.backgroundImage!=='none') ghost = true;
+      }
       points.forEach((p,i)=>{
         if (p.dataset.phase==='release') released = true;
         if (p.dataset.phase==='attracted' && !launched.has(p)) {
+          if (!prefix && Number(getComputedStyle(p).opacity)>0) visibleLight = true;
           const r = p.getBoundingClientRect();
           if (launched.size<2) jump = Math.max(jump,Math.hypot(r.x-start[i].x,r.y-start[i].y));
           launched.add(p);
@@ -287,10 +301,13 @@ test('inscription borrows existing lights, spells a wrapped heading and releases
       requestAnimationFrame(settled);
     });
     observer.disconnect();
-    return {order,released,jump,free,height,final:title.clientHeight};
+    return {order,released,jump,free,height,final:title.clientHeight,ghost,premature,visibleLight};
   });
   const text = 'ThePillarsofMastery';
   expect(result.order).toEqual(Array.from(text,(_,i)=>text.slice(0,i+1)));
+  expect(result).toMatchObject({ghost:false,premature:false,visibleLight:true});
+  await expect(heading).toHaveCSS('opacity','1');
+  await expect(heading.locator('span')).toHaveCount(0);
   expect(result.height).toBeGreaterThan(60);
   expect(result.height).toBe(result.final);
   expect(result.jump).toBeLessThan(16);
@@ -323,9 +340,47 @@ test('inscription handles rapid scrolling, focus and motion cleanup',async({page
   for(const mode of ['reduced','off','full']) {
     await page.getByLabel('Motion').selectOption(mode);
     await expect(page.locator('.embers')).toHaveCount(mode==='full'?1:0);
-    if (mode!=='full') await expect(page.locator('[data-awaiting],[data-writing]')).toHaveCount(0);
+    if (mode!=='full') {
+      await expect(page.locator('[data-awaiting],[data-writing]')).toHaveCount(0);
+      await expect(page.locator('#focus-title')).toHaveCSS('opacity','1');
+    }
   }
   await page.goto('./#craft');
   await expect(page.locator('#craft-title')).toHaveText('The Path of Craft');
   await expect(page.locator('#craft-title span')).toHaveCount(0);
+});
+
+test('inscription keeps the incoming title blank through navigation until convergence',async({page})=>{
+  await page.addInitScript(()=>{
+    localStorage.setItem('kir-motion','full');
+    if (!location.pathname.endsWith('/journey/')) return;
+    function sample() {
+      const h = document.querySelector('.inner h1');
+      if (h?.querySelector('.formed')) return;
+      if (h && h.getBoundingClientRect().height && getComputedStyle(h).opacity!=='0') {
+        const letters = [...h.querySelectorAll('span')];
+        if (!letters.length || letters.some(l=>getComputedStyle(l).opacity!=='0')) {
+          document.documentElement.setAttribute('data-flash','');
+        }
+      }
+      requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
+  await page.goto('./about/');
+  await page.getByRole('link',{name:'Journey',exact:true}).click();
+  const title = page.getByRole('heading',{name:'The Chronicle',exact:true});
+  await expect(title.locator('.formed').first()).toBeAttached();
+  await expect(page.locator('[data-flash]')).toHaveCount(0);
+  await expect(title).toHaveCount(1);
+  await expect(title.locator('span')).toHaveCount(0);
+  await expect(title).toHaveCSS('opacity','1');
+});
+
+test('inscription fails open if the application module cannot load',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
+  await page.route('**/*',route=>route.request().resourceType()==='script' ? route.abort() : route.continue());
+  await page.goto('./#top');
+  await expect(page.locator('#tools-title')).toHaveCSS('opacity','1');
+  await expect(page.locator('[data-priming],[data-awaiting],.embers')).toHaveCount(0);
 });

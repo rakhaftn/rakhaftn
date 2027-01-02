@@ -23,6 +23,14 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
       try { saved = localStorage.getItem('kir-motion'); } catch {}
       const limited = navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData;
       root.dataset.motion = ['full','off','reduced'].includes(saved) ? saved : limited ? 'reduced' : 'full';
+      // Reserve the title before the first paint, including the incoming snapshot.
+      if (root.dataset.motion === 'full' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        root.setAttribute('data-priming','');
+        document.addEventListener('DOMContentLoaded', () => {
+          if (document.querySelector('.motion select')?.disabled) root.removeAttribute('data-priming');
+        }, {once:true});
+        setTimeout(() => root.removeAttribute('data-priming'), 5000);
+      }
       addEventListener('pagereveal', event => {
         if (!event.viewTransition || root.dataset.motion !== 'full') return;
         const activation = Reflect.get(window,'navigation')?.activation;
