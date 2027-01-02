@@ -64,9 +64,10 @@ async function apply() {
     // The dialog shares the landscape. Decode it before the two layers overlap.
     for (const image of hero.querySelectorAll('img')) void image.decode().catch(()=>{});
   }
+  if (limited) return;
   try {
     const { start } = await import('./light');
-    if (version === current) cleanup = start(hero, Boolean(limited));
+    if (version === current) cleanup = start(hero);
   } catch (error) {
     console.warn('Ambient motion unavailable',error);
   }

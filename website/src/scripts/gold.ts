@@ -119,9 +119,9 @@ function interaction() {
   function activate(event:MouseEvent) {
     const control = event.target instanceof Element && event.target.closest(controls);
     if (!control || (event.defaultPrevented && !control.matches('footer a[href="#top"]'))) return;
-    const box = control.getBoundingClientRect();
-    const x = event.detail ? event.clientX : box.left+box.width/2;
-    const y = event.detail ? event.clientY : box.top+box.height/2;
+    const box = event.detail ? null : control.getBoundingClientRect();
+    const x = box ? box.left+box.width/2 : event.clientX;
+    const y = box ? box.top+box.height/2 : event.clientY;
     press?.cancel();
     press = control.animate([
       {scale:1},{scale:.97,color:'var(--light)',textShadow:'0 0 10px #ffd87599',offset:.2},{scale:1}
