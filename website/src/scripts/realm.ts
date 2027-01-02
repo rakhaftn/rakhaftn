@@ -1,3 +1,4 @@
+import { goldenFlow } from './gold';
 const menu = document.querySelector<HTMLButtonElement>('.menu')!;
 const nav = document.querySelector('nav')!;
 function close() { menu.setAttribute('aria-expanded','false'); }
@@ -33,6 +34,16 @@ if (!gate) {
   try { sessionStorage.setItem('kir-visited','1'); } catch {}
 }
 let arriving = false;
+let stopGold: (()=>void) | undefined;
+function syncGold() {
+  stopGold?.();
+  stopGold = undefined;
+  if (!arriving && !document.hidden && root.dataset.motion === 'full' && !gate?.classList.contains('entering')) {
+    stopGold = goldenFlow(gate);
+  }
+}
+gate?.querySelector('button')?.addEventListener('click',syncGold);
+gate?.addEventListener('close',syncGold);
 async function apply() {
   const current = ++version;
   cleanup?.();
@@ -42,6 +53,7 @@ async function apply() {
   root.dataset.motion = active ? 'full' : picker.value === 'off' ? 'off' : 'reduced';
   if (system.matches && picker.value === "full") picker.value = "reduced";
   if (gate?.open && picker.value !== 'full') gate.close();
+  syncGold();
   if (!active || !hero || arriving) return;
   if (gate?.open) {
     // The dialog shares the landscape. Decode it before the two layers overlap.
@@ -76,6 +88,7 @@ function arrive(viewTransition:ViewTransition|null) {
   if (root.dataset.motion === 'off') return viewTransition.skipTransition();
   arriving = true;
   if (hero) void apply();
+  else syncGold();
   const interrupt = () => viewTransition.skipTransition();
   const controller = new AbortController();
   for (const type of ['pointerdown','keydown','wheel']) {
@@ -83,8 +96,10 @@ function arrive(viewTransition:ViewTransition|null) {
   }
   function finish() {
     controller.abort();
+    delete root.dataset.direction;
     arriving = false;
     if (hero) void apply();
+    else syncGold();
   }
   void viewTransition.finished.then(finish,finish);
 }

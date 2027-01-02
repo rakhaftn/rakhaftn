@@ -91,7 +91,7 @@ details[open] img,.tools li:hover img {filter:drop-shadow(0 0 10px #ffc25780) br
 .projects ul {margin-top:1.4rem;color:#d0c8e8;font-size:.92rem}
 .link {color:var(--gold);text-decoration:underline;text-underline-offset:6px}
 footer {padding:clamp(9rem,18vw,20rem) 6% 4rem}
-.horizon {position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;mask-image:linear-gradient(transparent,black 32%,#0006 78%,transparent)}
+.horizon {position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;--sky:linear-gradient(transparent,black 32%,#0006 78%,transparent);mask-image:var(--sky)}
 footer p {margin-bottom:1.3rem;text-shadow:0 2px 9px black}
 .study {padding-top:10rem;max-width:70ch}
 .study :is(p,h2,h1) {margin:1.5rem 0}
@@ -136,10 +136,8 @@ footer p {margin-bottom:1.3rem;text-shadow:0 2px 9px black}
 .hero {overflow:clip}
 #craft {background:radial-gradient(ellipse at center,#45355538,transparent 70%)}
 @media (prefers-reduced-motion:no-preference) {
-  [data-motion=full] .visible-scene .crest {animation:aura 13s ease-in-out -1s infinite}
   [data-motion=full] .visible-scene .crest::after {animation:orbit 27s linear infinite}
   [data-motion=full] .visible-scene .mist {animation:haze 18s ease-in-out infinite}
-  [data-motion=full] .visible-scene h1 {animation:metal 10.5s ease-in-out -3s infinite}
   [data-motion=full] .visible-scene figure::after {animation:haze 12s ease-in-out -5s infinite}
   [data-motion=full] details[open] p {animation:read .45s ease-out}
   [data-motion=full] :is(.plaque,nav a,.link,.lit,.tools img) {transition:color .3s,filter .45s,border-color .4s,translate .32s,text-shadow .32s}
@@ -148,12 +146,7 @@ footer p {margin-bottom:1.3rem;text-shadow:0 2px 9px black}
     [data-motion=full] :is(nav a,.link):hover {text-shadow:0 0 12px #ffd87566}
   }
 }
-@keyframes aura {
-  10%,68% {box-shadow:0 0 16px 4px #ffdf86ba,0 0 56px 13px #f9ac36aa,inset 0 0 9px #ffecad}
-  48%,60%,100% {box-shadow:0 0 22px #ffc86780}
-}
 @keyframes orbit {to {transform:rotate(405deg)}}
-@keyframes metal {17%,76%{filter:brightness(1.23) drop-shadow(0 1px 15px #ffd87580)}45%,58%{filter:brightness(1)}}
 @keyframes haze {0%,100%{opacity:.35}45%{opacity:1;transform:scale(1.08)}}
 @keyframes read {from {opacity:.65;translate:0 5px}}
 @media (scripting:none) {
@@ -252,7 +245,6 @@ html:has(#awakening[open]) {overflow:hidden}
 #awakening button {padding:1rem;letter-spacing:inherit}
 #awakening button:focus-visible {outline:none}
 #awakening button:focus-visible .invitation {outline:2px solid currentColor;outline-offset:.5em}
-#awakening ~ main .hero :is(.crest,h1) {animation-delay:0s}
 #awakening[open] ~ main .hero .mist {opacity:.35}
 #awakening[open] ~ main .hero :is(.crest,.mist,h1),
 #awakening[open] ~ main .hero .crest::after {animation:none}
@@ -266,13 +258,10 @@ html:has(#awakening[open]) {overflow:hidden}
 #awakening p {margin-top:3vh;color:var(--gold)}
 @media (forced-colors:active) {#awakening .welcome {color:ButtonText}}
 @media (prefers-reduced-motion:no-preference) {
-  #awakening[open] .welcome {animation:kindle 8s ease-in-out infinite}
   [data-motion=full] #awakening.entering ~ main .hero {animation:awaken var(--entrance) cubic-bezier(.37,0,.63,1)}
   #awakening.entering {animation:enter-realm var(--entrance) cubic-bezier(.42,0,.3,1) forwards}
-  #awakening.entering .welcome {animation-play-state:paused}
   #awakening.entering button {animation:answer 1s cubic-bezier(.37,0,.63,1) forwards}
 }
-@keyframes kindle {10% {text-shadow:0 0 16px #ffd87580} 52%,100% {text-shadow:0 0 16px transparent}}
 @keyframes answer {30% {filter:brightness(1.14)} to {opacity:0;transform:scale(1.035)}}
 @keyframes awaken {
   from {transform:scale(var(--arrival-scale));filter:blur(var(--focus-blur))}
@@ -296,6 +285,15 @@ html:has(#awakening[open]) {overflow:hidden}
 @keyframes soft-focus {from {opacity:0}}
 @media (prefers-reduced-motion:no-preference) {
   html[data-motion=full] {scroll-behavior:smooth}
+  [data-direction=reverse] {--focus-scale:.935;--arrival-scale:1.045}
+  [data-motion=full] .passage {
+    position:fixed;top:0;left:0;width:1px;height:1px;pointer-events:none;view-transition-name:passage
+  }
+  ::view-transition-group(passage) {
+    width:100%;height:100%;pointer-events:none;background:#000;z-index:1;
+    animation:darken var(--focus-time) cubic-bezier(.37,0,.63,1) both
+  }
+  ::view-transition-image-pair(passage) {display:none}
   /* Move the snapshots independently through one shared blur. */
   [data-motion=full]::view-transition-image-pair(root),
   [data-motion=full]::view-transition-old(root),
@@ -322,4 +320,72 @@ html:has(#awakening[open]) {overflow:hidden}
   0%,34% {opacity:0}
   62%,100% {opacity:1}
   100% {transform:scale(1)}
+}
+@keyframes darken {
+  0%,24%,72%,100% {opacity:0}
+  48% {opacity:.45}
+}
+
+.invitation {position:relative}
+.gate-seal {
+  position:absolute;left:50%;bottom:calc(100% + 1.5em);
+  transform:translateX(-50%);width:min(64px,12vh);border-radius:50%;opacity:0;pointer-events:none
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-motion=full] {
+    --radiance:55%;
+    --pulse:1.5s cubic-bezier(.25,.1,.25,1)
+  }
+  #awakening {--radiance:85%}
+  .hero {--radiance:80%}
+  .tools,.steps,.projects {--radiance:65%}
+  .creed,.chronicle {--radiance:50%}
+  #wanderer,#viewer,.inner {--radiance:45%}
+  .shelf {--radiance:40%}
+  #summoning,footer {--radiance:60%}
+  [data-gold] {
+    --shine:color-mix(in srgb,var(--light) var(--radiance),transparent);
+    --aura:color-mix(in srgb,var(--royal) var(--radiance),transparent);
+    animation:gold-type var(--pulse)
+  }
+  .horizon[data-gold] {
+    mask-image:var(--sky),
+      radial-gradient(ellipse 24% 45% at 18% 65%,rgb(0 0 0 / var(--west)),transparent),
+      radial-gradient(ellipse 24% 45% at 50% 65%,rgb(0 0 0 / var(--center)),transparent),
+      radial-gradient(ellipse 24% 45% at 82% 65%,rgb(0 0 0 / var(--east)),transparent);
+    animation:gold-horizon 3.3s ease-out
+  }
+  .gate-seal[data-gold] {animation-name:gold-seal}
+  :is(.lit,.folio,.crest,.plaque,figure,button,.pillars li)[data-gold] {animation-name:gold-frame}
+  :is(.hero h1,.welcome,.ornament)[data-gold],
+  :is(.tools,.steps,.pillars,.creed) [data-gold] img {animation:gold-metal var(--pulse)}
+  .chronicle li[data-gold] {animation:none}
+  .chronicle li[data-gold]::before {animation:gold-frame var(--pulse)}
+  :is(.chronicle li,.lit,.folio,.pillars li)[data-gold] :is(h2,h3) {animation:gold-type var(--pulse)}
+  [data-motion=full] :is(.lit,.plaque,#buttons button):is(:hover,:focus-visible) {box-shadow:0 0 14px #c6ac7333}
+}
+@keyframes gold-type {
+  13.333% {color:var(--light);text-shadow:0 0 12px var(--aura)}
+}
+@keyframes gold-frame {
+  13.333% {border-color:var(--gold);box-shadow:0 0 13px -4px var(--aura),inset 0 0 16px -7px var(--shine)}
+}
+@keyframes gold-metal {
+  13.333% {filter:brightness(1.18) drop-shadow(0 0 8px var(--shine))}
+}
+@keyframes gold-seal {
+  13.333% {opacity:.85;filter:drop-shadow(0 0 13px var(--aura))}
+}
+
+@property --west {syntax:"<number>";inherits:false;initial-value:0}
+@property --center {syntax:"<number>";inherits:false;initial-value:0}
+@property --east {syntax:"<number>";inherits:false;initial-value:0}
+@keyframes gold-horizon {
+  6.06% {--west:.36}
+  27.27% {--center:0}
+  33.33% {--center:.36}
+  45.45% {--west:0}
+  54.55% {--east:0}
+  60.61% {--east:.36}
+  72.73% {--center:0}
 }

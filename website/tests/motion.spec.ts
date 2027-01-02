@@ -52,7 +52,7 @@ test('full focus timing, interruption and rapid navigation', async ({page})=>{
   await page.locator('nav a').nth(2).click();
   await expect(page).toHaveURL(/journey\/$/);
   await expect.poll(()=>page.evaluate(()=>document.getAnimations().some(a=>
-    a instanceof CSSAnimation && ['depart','arrive','focus-realm'].includes(a.animationName)))).toBe(false);
+    a instanceof CSSAnimation && ['depart','arrive','focus-realm','darken'].includes(a.animationName)))).toBe(false);
   await expect(page.locator('.chronicle')).toBeVisible();
   await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
 });
@@ -121,9 +121,11 @@ test('Full retains blur, scale and fade across visits despite the old slow-frame
     await page.getByRole('link',{name:destination,exact:true}).click();
     await page.waitForFunction(()=>document.getAnimations().some(a=>
       (a as CSSAnimation).animationName === 'focus-realm'),undefined,{timeout:5000});
+    const reverse = destination === 'About';
+    await expect(page.locator('html')).toHaveAttribute('data-direction',reverse?'reverse':'forward');
     const samples = await page.evaluate(()=>{
       const animations = document.getAnimations() as CSSAnimation[];
-      const tracks = animations.filter(a=>['depart','arrive','focus-realm'].includes(a.animationName));
+      const tracks = animations.filter(a=>['depart','arrive','focus-realm','darken'].includes(a.animationName));
       // Freeze the common timeline while reading each snapshot's computed transform.
       tracks.forEach(a=>a.pause());
       const samples = [0,24,36,48,60,72,85,100].map(percent=>{
@@ -132,6 +134,7 @@ test('Full retains blur, scale and fade across visits despite the old slow-frame
         const filter = style('image-pair').filter;
         return {
           blur:filter==='none' ? 0 : parseFloat(filter.slice(5)),
+          darkness:Number(getComputedStyle(document.documentElement,'::view-transition-group(passage)').opacity),
           outgoing:new DOMMatrix(style('old').transform).a,
           incoming:new DOMMatrix(style('new').transform).a,
           opacity:Number(style('new').opacity)
@@ -142,15 +145,20 @@ test('Full retains blur, scale and fade across visits despite the old slow-frame
     });
     const expectedBlur = [0,0,5.5,11,5.5,0,0,0];
     samples.forEach((sample,i)=>expect(sample.blur).toBeCloseTo(expectedBlur[i],3));
+    expect(samples[3].darkness).toBeCloseTo(.45,3);
+    expect(samples[0].darkness).toBe(0);
+    expect(samples[7].darkness).toBe(0);
     expect(samples[3].opacity).toBeCloseTo(.5,2);
     expect(samples[0].outgoing).toBeCloseTo(1,3);
-    expect(samples[5].outgoing).toBeCloseTo(1.065,3);
-    expect(samples[0].incoming).toBeCloseTo(.955,3);
+    expect(samples[5].outgoing).toBeCloseTo(reverse ? .935 : 1.065,3);
+    expect(samples[0].incoming).toBeCloseTo(reverse ? 1.045 : .955,3);
     expect(samples[7].incoming).toBeCloseTo(1,3);
     for (let i=1;i<samples.length;i++) {
-      expect(samples[i].incoming).toBeGreaterThan(samples[i-1].incoming);
-      expect(samples[i].outgoing).toBeGreaterThanOrEqual(samples[i-1].outgoing);
+      const direction = reverse ? -1 : 1;
+      expect(direction*(samples[i].incoming-samples[i-1].incoming)).toBeGreaterThan(0);
+      expect(direction*(samples[i].outgoing-samples[i-1].outgoing)).toBeGreaterThanOrEqual(0);
     }
+    await expect(page.locator('html')).not.toHaveAttribute('data-direction');
     await expect.poll(filter).toBe('none');
     await expect(page.locator('html')).not.toHaveAttribute('data-light-focus','');
   }
@@ -165,4 +173,38 @@ test('Reduced navigation stays free of blur',async({page})=>{
     getComputedStyle(document.documentElement,'::view-transition-image-pair(root)').filter
   )).toBe('none');
   await expect(page.locator('.projects')).toBeVisible();
+});
+
+test('depth and history determine passage direction',async({page})=>{
+  await page.goto('./projects/');
+  await page.getByLabel('Motion').selectOption('full');
+  async function passage(direction:string) {
+    await expect(page.locator('html')).toHaveAttribute('data-direction',direction);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('html')).not.toHaveAttribute('data-direction');
+  }
+  await page.locator('#gema a').first().click();
+  await passage('forward');
+  await page.locator('.crumbs').getByText('Projects').click();
+  await passage('reverse');
+  await page.goBack();
+  await passage('reverse');
+  await page.goForward();
+  await passage('forward');
+});
+
+test('gold follows visible Arsenal order and stops outside Full',async({page})=>{
+  await page.addInitScript(()=>localStorage.setItem('kir-motion','full'));
+  await page.goto('./#arsenal');
+  await page.evaluate(()=>document.querySelector('#arsenal')!.scrollIntoView({behavior:'instant'}));
+  for (const title of ['Rust','TypeScript','Python']) {
+    await expect(page.locator('.tools [data-gold]').last()).toHaveText(title);
+  }
+  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+  await expect(page.locator('.tools [data-gold]')).toHaveCount(0);
+  await expect(page.locator('.crest[data-gold]')).toBeAttached();
+  for (const mode of ['reduced','off']) {
+    await page.getByLabel('Motion').selectOption(mode);
+    await expect(page.locator('[data-gold]')).toHaveCount(0);
+  }
 });

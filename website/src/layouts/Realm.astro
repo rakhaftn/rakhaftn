@@ -23,6 +23,24 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
       try { saved = localStorage.getItem('kir-motion'); } catch {}
       const limited = navigator.hardwareConcurrency <= 2 || navigator.connection?.saveData;
       root.dataset.motion = ['full','off','reduced'].includes(saved) ? saved : limited ? 'reduced' : 'full';
+      addEventListener('pagereveal', event => {
+        if (!event.viewTransition || root.dataset.motion !== 'full') return;
+        const activation = Reflect.get(window,'navigation')?.activation;
+        const from = activation?.from;
+        if (!from?.url) return;
+        const depth = path => path.split('/').filter(Boolean).length;
+        const delta = depth(location.pathname) - depth(new URL(from.url).pathname);
+        let reverse = delta < 0;
+        if (activation.navigationType === 'traverse') {
+          reverse = activation.entry.index < from.index;
+        } else if (!delta) {
+          try {
+            reverse = sessionStorage.getItem('kir-peer') === 'reverse';
+            sessionStorage.setItem('kir-peer', reverse ? 'forward' : 'reverse');
+          } catch { reverse = activation.entry.index % 2 === 0; }
+        }
+        root.dataset.direction = reverse ? 'reverse' : 'forward';
+      });
       window.onpagereveal = event => { window.kirArrival = event.viewTransition; };
     })();
   </script>
@@ -46,7 +64,10 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
   {url.pathname===home && <>
     <dialog id="awakening" aria-label="A realm awaits" style={{backgroundImage:`linear-gradient(#08091999,#080919e6),url(${home}profile/gate.webp)`}}>
       <button type="button">
-        <span class="invitation">A REALM AWAITS</span>
+        <span class="invitation">
+          <img class="gate-seal" src={home+'profile/seal.webp'} width="64" height="64" alt=""/>
+          A REALM AWAITS
+        </span>
         <span class="welcome">WELCOME</span>
         <span class="sr-only">Enter KIR’s portfolio</span>
       </button>
@@ -98,6 +119,7 @@ const links = [['about/','About'],['projects/','Projects'],['journey/','Journey'
     <p>Through study, design, and code — I forge systems that endure.</p>
     <a class="link" href="#top">Return to top ↑</a>
   </footer>
+  <div class="passage" aria-hidden="true"></div>
   <script>import '../scripts/realm';</script>
 </body>
 </html>
