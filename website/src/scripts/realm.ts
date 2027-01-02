@@ -80,22 +80,24 @@ picker.onchange = () => {
 system.addEventListener('change',apply);
 document.addEventListener('visibilitychange',apply);
 if (hero) chapters();
-void apply();
 
 const early = window as Window & {kirArrival?:ViewTransition|null};
 window.onpagereveal = event => arrive(event.viewTransition);
 if (early.kirArrival) arrive(early.kirArrival);
+else void apply();
 delete early.kirArrival;
 
 function arrive(viewTransition:ViewTransition|null) {
   if (!viewTransition) return;
   // If the browser cannot capture a snapshot, show the live destination.
   void viewTransition.ready.catch(() => viewTransition.skipTransition());
-  if (root.dataset.motion === 'off') return viewTransition.skipTransition();
+  if (root.dataset.motion === 'off') {
+    viewTransition.skipTransition();
+    return void apply();
+  }
   arriving = true;
   if (root.dataset.motion === 'full') root.setAttribute('data-priming','');
-  if (hero) void apply();
-  else syncGold();
+  void apply();
   const interrupt = () => viewTransition.skipTransition();
   const controller = new AbortController();
   for (const type of ['pointerdown','keydown','wheel']) {

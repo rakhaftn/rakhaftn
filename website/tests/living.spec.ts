@@ -89,3 +89,43 @@ test('pointer proximity leaves assigned lights and the reserve alone',async({pag
   expect(await page.locator('.embers i:not([data-phase])').count()).toBeGreaterThanOrEqual(4);
   await expect(page.locator('#focus-title')).not.toHaveAttribute('data-writing','',{timeout:7000});
 });
+
+test('early passage defers the first light pool until arrival finishes',async({page})=>{
+  await page.addInitScript(()=>{
+    let finish!:()=>void;
+    const finished = new Promise<void>(resolve=>{finish=resolve});
+    Object.defineProperty(window,'kirArrival',{configurable:true,
+      get:()=>({ready:Promise.resolve(),finished,skipTransition:finish}),set:()=>{}
+    });
+    window.addEventListener('finish-test',finish);
+    new MutationObserver(records=>{
+      for (const record of records) for (const node of record.addedNodes) {
+        if (node instanceof Element && node.matches('.embers')) {
+          const root = document.documentElement;
+          root.dataset.pools = String(Number(root.dataset.pools || 0)+1);
+        }
+      }
+    }).observe(document,{childList:true,subtree:true});
+  });
+  await page.reload();
+  await expect(page.locator('.embers')).toHaveCount(0);
+  await page.evaluate(()=>window.dispatchEvent(new Event('finish-test')));
+  await expect(page.locator('.embers i')).toHaveCount(24);
+  await expect(page.locator('html')).toHaveAttribute('data-pools','1');
+});
+
+test('pointer bursts commit only the latest artwork position per frame',async({page})=>{
+  const writes = await page.locator('.hero').evaluate(async hero=>{
+    const mist = hero.querySelector('.mist')!;
+    let count = 0;
+    const observer = new MutationObserver(records=>{ count+=records.length; });
+    observer.observe(mist,{attributes:true,attributeFilter:['style']});
+    for (let x=100;x<=500;x+=10) hero.dispatchEvent(new PointerEvent('pointermove',{
+      bubbles:true,clientX:x,clientY:300,pointerType:'mouse'
+    }));
+    await new Promise(requestAnimationFrame);
+    observer.disconnect();
+    return count;
+  });
+  expect(writes).toBe(1);
+});

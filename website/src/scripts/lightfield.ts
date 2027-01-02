@@ -205,6 +205,8 @@ function celestialPointer(pool:HTMLElement[]) {
   halo.className = 'halo';
   halo.setAttribute('aria-hidden','true');
   let idle = 0;
+  let pending:PointerEvent|null = null;
+  let frame = 0;
   let next = 0;
   let nearby:HTMLElement[] = [];
   let art:HTMLElement|null = null;
@@ -215,6 +217,8 @@ function celestialPointer(pool:HTMLElement[]) {
     art = null;
   }
   function hide() {
+    cancelAnimationFrame(frame);
+    pending = null;
     resetArt();
     clearTimeout(idle);
     halo.style.opacity = '0';
@@ -226,15 +230,21 @@ function celestialPointer(pool:HTMLElement[]) {
   }
   function move(event:PointerEvent) {
     if (event.pointerType==='touch') return hide();
+    if (!pending) frame = requestAnimationFrame(render);
+    pending = event;
+  }
+  function render() {
+    const event = pending!;
+    pending = null;
     const {clientX:x,clientY:y,timeStamp:now} = event;
     const target = event.target instanceof Element ? event.target : null;
     const scene = target?.closest('.hero,#wanderer figure');
     const layer = scene ? scene.querySelector<HTMLElement>(':scope > .mist,:scope > img:not(.landscape)') : null;
     if (layer!==art || (art && offset!==scrollY)) {
-      resetArt();
-      art = layer;
+      if (scene && layer) bounds = scene.getBoundingClientRect();
       offset = scrollY;
-      if (scene && art) bounds = scene.getBoundingClientRect();
+      if (layer!==art) resetArt();
+      art = layer;
     }
     if (art) {
       const dx = displacement(x-bounds.left,bounds.width);
